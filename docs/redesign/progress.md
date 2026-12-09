@@ -8,11 +8,13 @@ This document tracks the state of the SEBS Labs V4 redesign project across all p
 
 ## Current status
 
-**Phase:** Pre-Phase 01 (Project audit complete — awaiting owner approval to begin Phase 01)
+**Phase:** Complete Homepage Sections Redesign — Checkpoint A in progress (Hero & Navbar locked)
 
-**Branch:** `master` (redesign branch `redesign/futuristic-ai-v4` not yet created — awaiting Phase 01 prompt)
+**Branch:** `redesign/futuristic-ai-v4` (created from `master` at `b36cd38`)
 
-**Last action:** Project audit completed. Master specification saved. Progress tracker created.
+**Recovery checkpoint:** Phase 01 committed locally on `redesign/futuristic-ai-v4`.
+
+**Last action:** Owner approved preserving Phase 01 hero (`HeroSection.tsx`), NEX (`RobotScene.tsx`), and floating glass navbar (`GlassNav.tsx`) verbatim, and authorized full UI/UX redesign of all homepage sections below the hero across Checkpoints A–D. Starting Checkpoint A (About, Our Services, Selected Work).
 
 ---
 
@@ -183,21 +185,25 @@ Route (app)
 
 ---
 
-## 2. CRITICAL DISCREPANCY — Color palette
+## 2. Color palette — RESOLVED (Option B approved)
 
-### Issue
+### Owner decision (2026-12-09)
 
-The master specification (Section 6) documents an **approved brand palette**:
+**Option B approved.** The actual existing codebase palette is the locked approved palette. The previously documented Neon Lime and Olive palette is no longer applicable. No palette migration is required.
 
-| Name | Hex |
-|---|---|
-| Carbon Black | `#0B0B0F` |
-| Neon Lime | `#DCFF50` |
-| Dark Olive | `#20251A` |
-| Olive Green | `#91B52C` |
-| Soft Sage | `#DDE4CE` |
+### Approved locked colors
 
-However, the **actual project codebase** uses a completely different palette:
+| Name | Hex | Role |
+|---|---|---|
+| Primary black | `#000000` | Dominant website background |
+| Electric blue | `#2563FF` | Primary accent color |
+| Deep electric blue | `#1744C9` | Secondary accent |
+| Dark blue | `#050B19` | Dark surface / hero background |
+| Soft light blue | `#EEF3FF` | Light accent / contrast |
+| White | `#FFFFFF` | Text and necessary uses |
+| Dark grey | `#111111` | Surface / sections |
+
+### Token locations (unchanged)
 
 | Location | Token | Hex |
 |---|---|---|
@@ -210,26 +216,9 @@ However, the **actual project codebase** uses a completely different palette:
 | `design-tokens.ts` | `darkGrey` / `surface` | `#111111` |
 | `globals.css` `@theme` | `--color-background` | `#000000` |
 | `globals.css` `@theme` | `--color-electric-blue` | `#2563FF` |
-| `homepage.css` `:root` | `--sebs-black` | `#000000` |
-| `homepage.css` `:root` | `--sebs-blue` | `#2563FF` |
-| `homepage.css` `:root` | `--sebs-deep-blue` | `#1744C9` |
-| `homepage.css` `:root` | `--sebs-near-black` | `#050B19` |
-| `homepage.css` `:root` | `--sebs-blue-white` | `#EEF3FF` |
-| `homepage.css` `:root` | `--sebs-white` | `#FFFFFF` |
-| `homepage.css` `:root` | `--sebs-grey` | `#111111` |
-| `RobotScene.tsx` materials | glass | `#FFFFFF` |
-| `RobotScene.tsx` materials | body | `#111111` |
-| `RobotScene.tsx` materials | blue/emissive | `#2563FF` |
+| `homepage.css` `:root` | `--sebs-black` through `--sebs-grey` | Matching values |
 
-### Status
-
-**REPORTED — awaiting owner decision.** The documented approved palette (Carbon Black, Neon Lime, Dark Olive, Olive Green, Soft Sage) does not exist anywhere in the project codebase. The project currently uses a blue-dominant dark palette (`#000000`, `#2563FF`, `#1744C9`, `#050B19`, `#EEF3FF`, `#FFFFFF`, `#111111`).
-
-Per the master specification: *"If the actual project palette differs from the documented palette, report the discrepancy before making any color-related changes."*
-
-**Owner decision required:** Which palette is the locked approved palette for the redesign?
-- **Option A:** The documented palette (Carbon Black `#0B0B0F`, Neon Lime `#DCFF50`, Dark Olive `#20251A`, Olive Green `#91B52C`, Soft Sage `#DDE4CE`) — requires a full palette migration.
-- **Option B:** The current codebase palette (`#000000`, `#2563FF`, `#1744C9`, `#050B19`, `#EEF3FF`, `#FFFFFF`, `#111111`) — the documented palette in the spec is aspirational and the current colors should be locked.
+Black remains the dominant background. Electric blue remains the primary accent. No pure white section backgrounds. Existing white text preserved.
 
 ---
 
@@ -259,8 +248,12 @@ The master specification requires **Poppins** as the sole UI font, replacing Bar
 | Phase | Description | Status | Started | Completed |
 |---|---|---|---|---|
 | Pre-01 | Project audit, Git protection, documentation | Complete | 2026-12-09 | 2026-12-09 |
-| 01 | Design system, floating navbar, hero prototype | Not started — awaiting owner prompt | — | — |
-| 02 | Production-quality NEX model and advanced interactions | Not started | — | — |
+| 01 | Design system, floating navbar, hero prototype | Complete (Hero & Navbar locked by owner) | 2026-12-09 | 2026-12-09 |
+| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | In progress | 2026-12-09 | — |
+| HP-B | Homepage Redesign Checkpoint B: Industries, Technology, Products | Not started | — | — |
+| HP-C | Homepage Redesign Checkpoint C: Process, FAQ, Consultation CTA, Footer | Not started | — | — |
+| HP-D | Homepage Redesign Checkpoint D: QA, Accessibility, Performance, Report | Not started | — | — |
+| 02 | Production-quality NEX model and advanced interactions | Deferred by owner | — | — |
 | 03 | About section and interactive services | Not started | — | — |
 | 04 | Industries and technology ecosystem | Not started | — | — |
 | 05 | Products, FAQ, consultation CTA and footer | Not started | — | — |
@@ -278,42 +271,41 @@ The master specification requires **Poppins** as the sole UI font, replacing Bar
 |---|---|---|---|
 | 2026-12-09 | Master specification saved to `docs/redesign/master-specification.md` | Owner | Done |
 | 2026-12-09 | Progress tracker created at `docs/redesign/progress.md` | Owner | Done |
-| 2026-12-09 | Color palette discrepancy reported — awaiting owner decision (Option A vs Option B) | Reported | **BLOCKING** — awaiting owner |
-| — | Redesign branch `redesign/futuristic-ai-v4` creation | — | Awaiting Phase 01 prompt |
-| — | Poppins font installation | — | Awaiting Phase 01 |
-| — | NEX 3D model — Blender availability check | — | Awaiting Phase 02 |
-| — | shadcn/ui installation decision | — | Awaiting Phase 01 |
+| 2026-12-09 | Color palette discrepancy reported | Reported | Done |
+| 2026-12-09 | **Option B approved** — codebase palette (`#000000`, `#2563FF`, `#1744C9`, `#050B19`, `#EEF3FF`, `#FFFFFF`, `#111111`) is the locked palette. No migration required. | Owner | Resolved |
+| 2026-12-09 | Redesign branch `redesign/futuristic-ai-v4` created with recovery checkpoint commit | Implemented | Done |
+| 2026-12-09 | Blender 5.3.0 verified installed at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (not in default PATH) — procedural Three.js NEX prototype used for Phase 01; Blender production model scheduled for Phase 02 | Checked | Verified |
+| 2026-12-09 | Poppins font locally hosted (WOFF2, weights 400/500/600/700, SIL OFL) and verified loaded in Chromium | Implemented | Done |
+| — | NEX 3D model — production-quality GLB asset | — | Awaiting Phase 02 |
+| — | shadcn/ui installation decision | — | Deferred — not needed for Phase 01 |
 | — | Backend service activation (Supabase, OpenRouter, Resend, Calendly) | — | Awaiting Phase 08 |
 
 ---
 
 ## 6. Known issues and limitations
 
-1. **Color palette discrepancy (BLOCKING)** — Documented approved palette does not match codebase. Owner decision required before color-related changes.
-2. **Blender availability** — Blender is not confirmed available in the development environment. If unavailable, a clearly labeled procedural Three.js prototype will be used for the NEX model until a production-quality GLB asset can be produced.
-3. **No existing product screenshots** — `public/images/` is empty. WhatsFlow AI and InsuBuddy screenshots are not available. Concept previews will be used until actual screenshots are provided.
-4. **No verified contact details** — `siteConfig.contact.email`, `.phone`, `.whatsapp` are all empty strings (environment-variable driven, not configured).
-5. **No verified social media URLs** — `siteConfig.social.linkedin`, `.facebook`, `.instagram` are all empty strings.
-6. **No Calendly URL** — `siteConfig.calendly.url` is empty. Consultation booking shows an unconfigured status message.
-7. **No testimonials** — No verified customer testimonials exist. The testimonials section will be hidden.
-8. **No job vacancies** — No positions to display. Careers page will show an empty state.
-9. **No blog articles** — No content published. Insights page will show an empty/coming-soon state.
-10. **No existing 3D models** — `public/models/` is empty. The current robot is procedural Three.js geometry.
-11. **Prior-phase docs** — `docs/` contains documentation from a prior "Fuzz reproduction" direction. These are preserved but superseded by `docs/redesign/`.
+1. **Blender 5.3.0 available for Phase 02, procedural prototype used for Phase 01** — `where blender` does not find `blender` in the default Windows `PATH`, but Blender 5.3.0 is installed at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. Per Phase 01 scope, a temporary procedural Three.js prototype is used now, with production-quality GLB creation in Phase 02.
+2. **No existing product screenshots** — `public/images/` is empty. WhatsFlow AI and InsuBuddy screenshots are not available. Concept previews will be used until actual screenshots are provided.
+3. **No verified contact details** — `siteConfig.contact.email`, `.phone`, `.whatsapp` are all empty strings (environment-variable driven, not configured).
+4. **No verified social media URLs** — `siteConfig.social.linkedin`, `.facebook`, `.instagram` are all empty strings.
+5. **No Calendly URL** — `siteConfig.calendly.url` is empty. Consultation booking shows an unconfigured status message.
+6. **No testimonials** — No verified customer testimonials exist. The testimonials section will be hidden.
+7. **No job vacancies** — No positions to display. Careers page will show an empty state.
+8. **No blog articles** — No content published. Insights page will show an empty/coming-soon state.
+9. **No existing 3D models** — `public/models/` is empty. The robot is procedural Three.js geometry.
+10. **Prior-phase docs** — `docs/` contains documentation from a prior "Fuzz reproduction" direction. These are preserved but superseded by `docs/redesign/`.
+11. **Navigation routes not yet implemented** — `/about`, `/products`, `/insights`, `/careers`, `/contact` do not exist. Phase 01 navbar uses section anchors or temporary states for unimplemented destinations.
 
 ---
 
-## 7. Remaining work before Phase 01 can begin
+## 7. Pending owner inputs
 
-- [ ] Owner resolves color palette discrepancy (Option A or B)
-- [ ] Owner issues Phase 01 implementation prompt
-- [ ] Create `redesign/futuristic-ai-v4` branch
-- [ ] Install Poppins font files
-- [ ] Define design system tokens (spacing scale, border radius, typography clamp values) in code
-- [ ] Build floating glass navigation component
-- [ ] Build hero prototype with poster fallback + async 3D load
-- [ ] Record Phase 01 deliverables in this document
+- Product screenshots for WhatsFlow AI and InsuBuddy
+- Verified company contact email and phone
+- Verified social media URLs (LinkedIn, Facebook, Instagram)
+- Calendly consultation booking URL
+- Decision on Blender installation for Phase 02 NEX model production
 
 ---
 
-*Last updated: 2026-12-09*
+*Last updated: 2026-12-09 — Phase 01 in progress*

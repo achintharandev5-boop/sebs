@@ -1,38 +1,23 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import './homepage.css';
+import '@/styles/design-system.css';
+import '@/styles/glass-nav.css';
+import '@/styles/hero.css';
 import { siteConfig } from '@/config/site';
+import { MotionProvider } from '@/components/providers/MotionProvider';
 
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
+const poppins = localFont({
+  src: [
+    { path: './fonts/poppins/Poppins-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/poppins/Poppins-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins/Poppins-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins/Poppins-700.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-poppins',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
-
-const anton = localFont({
-  src: './fonts/Anton-Regular.ttf',
-  variable: '--font-anton',
-  weight: '400',
-  display: 'swap',
-  preload: false,
-});
-
-const barlowCondensed = localFont({
-  src: './fonts/BarlowCondensed-Bold.ttf',
-  variable: '--font-barlow-condensed',
-  weight: '700',
-  display: 'swap',
-});
-
-const oswald = localFont({
-  src: './fonts/Oswald-Variable.ttf',
-  variable: '--font-oswald',
-  weight: '200 700',
-  display: 'swap',
-  preload: false,
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -81,9 +66,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${anton.variable} ${barlowCondensed.variable} ${oswald.variable}`}>
+    <html lang="en" className={poppins.variable}>
       <body className="min-h-screen bg-background text-white">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

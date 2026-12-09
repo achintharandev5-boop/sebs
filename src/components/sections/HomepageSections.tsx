@@ -202,7 +202,7 @@ export function TechnologySection() {
 
 export function FAQSection() {
   return (
-    <section className="faq-section" aria-labelledby="faq-heading">
+    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
       <div className="section-shell faq-section__grid">
         <div className="faq-section__intro">
           <SectionLabel>Good to know</SectionLabel>

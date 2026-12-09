@@ -5,7 +5,7 @@
   min-height: 100vh;
   background: var(--lab-ink);
   color: var(--lab-paper);
-  font-family: var(--font-inter), Inter, sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
 }
 
 .typography-lab .intro,
@@ -124,10 +124,10 @@
   width: min(100%, 850px);
   margin: 20px 0 0;
   color: var(--lab-paper);
-  font-size: 108px;
-  line-height: 0.9;
-  letter-spacing: normal;
-  text-transform: uppercase;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 .typography-lab .hero-heading span {
@@ -152,11 +152,11 @@
   max-width: 100%;
   margin: 14px 0 0;
   color: var(--lab-paper);
-  font-size: 88px;
-  line-height: 0.92;
-  letter-spacing: normal;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .typography-lab .sample-heading--infrastructure,

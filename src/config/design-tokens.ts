@@ -14,61 +14,82 @@ export const colors = {
 
 export const typography = {
   fonts: {
-    anton: 'var(--font-anton), sans-serif',
-    barlowCondensed: 'var(--font-barlow-condensed), sans-serif',
-    oswald: 'var(--font-oswald), sans-serif',
-    display: 'var(--font-barlow-condensed), sans-serif',
-    body: 'var(--font-inter), Inter, sans-serif',
+    poppins: 'var(--font-poppins), Poppins, sans-serif',
+    display: 'var(--font-poppins), Poppins, sans-serif',
+    body: 'var(--font-poppins), Poppins, sans-serif',
   },
   sizes: {
-    heroDesktop: '108px',
-    heroTablet: '96px',
-    heroCompact: '74px',
-    sectionDesktop: '88px',
-    sectionCompact: '52px',
-    projectDesktop: '36px',
-    projectCompact: '26px',
-    navigationDesktop: '13px',
-    navigationMobile: '13px',
-    body: '17px',
+    heroDesktop: 'clamp(64px, 8vw, 88px)',
+    heroTablet: 'clamp(44px, 7vw, 64px)',
+    heroMobile: 'clamp(34px, 9vw, 44px)',
+    sectionDesktop: 'clamp(40px, 5vw, 56px)',
+    sectionMobile: 'clamp(28px, 6vw, 36px)',
+    componentDesktop: '28px',
+    componentMobile: '24px',
+    body: '18px',
+    bodyMobile: '16px',
     bodyCompact: '15px',
-    heroDescription: '17px',
-    heroDescriptionCompact: '15px',
+    navigation: '14px',
+    button: '15px',
+    sectionLabel: '12px',
+    heroDescription: '18px',
+    heroDescriptionMobile: '16px',
+  },
+  weights: {
+    regular: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
   },
   lineHeights: {
-    hero: 0.9,
-    navigationMobile: 0.92,
-    body: 1.2,
+    hero: 1.1,
+    section: 1.15,
+    component: 1.3,
+    body: 1.6,
+    navigation: 1.4,
   },
   letterSpacings: {
     normal: 'normal',
-    navigation: '0.78px',
-    cta: '0.52px',
+    tight: '-0.02em',
+    tightest: '-0.03em',
+    sectionLabel: '0.08em',
+    navigation: 'normal',
   },
 } as const;
 
 export const spacing = {
   container: {
-    max: '1920px',
-    desktopPadding: '44px',
-    mobilePadding: '20px',
+    max: '1440px',
+    largeDesktopPadding: '80px',
+    desktopPadding: '64px',
+    tabletPadding: '32px',
+    mobilePadding: '24px',
+    smallMobilePadding: '20px',
   },
   section: {
-    desktopPadding: '128px',
-    mobilePadding: '72px',
+    desktop: '128px',
+    tablet: '88px',
+    mobile: '64px',
   },
   hero: {
     paddingBottom: '48px',
     compactPadding: '32px',
     desktopTopPadding: '120px',
     mobileTopPadding: '84px',
-    minimumHeight: '844px',
   },
   button: {
-    minimumHeight: '44px',
-    horizontalPadding: '22px',
+    minimumHeight: '48px',
+    horizontalPadding: '28px',
     borderRadius: '999px',
   },
+} as const;
+
+export const radius = {
+  small: '8px',
+  standard: '12px',
+  large: '16px',
+  xl: '24px',
+  pill: '999px',
 } as const;
 
 export const breakpoints = {
@@ -80,9 +101,13 @@ export const breakpoints = {
 
 export const animation = {
   durations: {
-    normal: 0.8,
+    fast: 0.3,
+    normal: 0.6,
+    slow: 0.8,
   },
   easing: {
     reveal: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    magnetic: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    smooth: 'cubic-bezier(0.4, 0, 0.2, 1)',
   },
 } as const;

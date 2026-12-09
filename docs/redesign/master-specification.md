@@ -108,19 +108,25 @@ Every section should have a distinct purpose and visual composition while belong
 
 Preserve the current project color palette exactly.
 
-**Previously approved brand colors:**
+**Owner decision (Option B):** The actual existing codebase palette is the approved locked palette. The previously documented Neon Lime and Olive palette is no longer applicable.
 
-- Carbon Black: `#0B0B0F`
-- Neon Lime: `#DCFF50`
-- Dark Olive: `#20251A`
-- Olive Green: `#91B52C`
-- Soft Sage: `#DDE4CE`
+**Approved locked colors:**
 
-Inspect the actual existing project tokens before implementation. Do not replace, migrate or regenerate the current palette. Do not introduce additional brand colors. Do not change existing color distribution without owner approval. Do not introduce pure white UI backgrounds or pure white UI typography.
+- `#000000` — Primary black (dominant background)
+- `#2563FF` — Electric blue (primary accent)
+- `#1744C9` — Deep electric blue
+- `#050B19` — Dark blue
+- `#EEF3FF` — Soft light blue
+- `#FFFFFF` — White (existing text and necessary uses)
+- `#111111` — Dark grey (surface)
+
+Do not replace, migrate or regenerate the current palette. Do not introduce additional brand colors. Do not change existing color distribution without owner approval.
+
+Black must remain the dominant website background. Electric blue must be the primary accent color. Avoid pure white section backgrounds. Existing white text and other necessary uses may remain.
 
 Authentic product screenshots, third-party logos and necessary semantic status indicators may retain their original colors.
 
-> **DISCREPANCY REPORTED:** The documented approved palette (Carbon Black, Neon Lime, Dark Olive, Olive Green, Soft Sage) does **not** match the actual palette currently in the project codebase. The project currently uses `#000000`, `#2563FF`, `#1744C9`, `#050B19`, `#EEF3FF`, `#FFFFFF` and `#111111`. This discrepancy has been reported in `progress.md` and must be resolved by the owner before any color-related changes proceed.
+> **RESOLVED:** The color palette discrepancy was reported during the project audit and resolved by the owner on 2026-12-09. Option B was approved — the current codebase palette is locked. No palette migration is required.
 
 ## 7. Typography system
 

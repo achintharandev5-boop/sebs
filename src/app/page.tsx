@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CustomCursor } from '@/components/ui/CustomCursor';
-import { Navigation } from '@/components/layout/Navigation';
+import { GlassNav } from '@/components/layout/GlassNav';
 import {
   CapabilitiesSection,
   CompanySection,
@@ -25,7 +25,7 @@ export default function HomePage() {
   return (
     <>
       <a className="skip-to-content" href="#main-content">Skip to content</a>
-      <Navigation />
+      <GlassNav />
       <main id="main-content">
         <HeroSection />
         <CompanySection />
