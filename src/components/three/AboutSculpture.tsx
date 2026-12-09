@@ -14,8 +14,8 @@ function SculptureMesh({
   scrollProgress: React.MutableRefObject<number>;
 }) {
   const rootRef = useRef<THREE.Group>(null);
-  const outerRingRef = useRef<THREE.Mesh>(null);
-  const innerRingRef = useRef<THREE.Mesh>(null);
+  const glassRingsRef = useRef<THREE.Group>(null);
+  const structureRef = useRef<THREE.Group>(null);
   const coreRef = useRef<THREE.Mesh>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const elapsedRef = useRef(0);
@@ -30,45 +30,52 @@ function SculptureMesh({
   }, []);
 
   const materials = useMemo(() => {
-    const glassShell = new THREE.MeshPhysicalMaterial({
-      color: '#081229',
-      metalness: 0.08,
-      roughness: 0.08,
-      transmission: 0.56,
-      thickness: 0.6,
-      ior: 1.5,
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: '#EEF3FF',
+      metalness: 0.22,
+      roughness: 0.2,
+      transmission: 0.34,
+      thickness: 0.2,
+      ior: 1.42,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.48,
       clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      envMapIntensity: 0.9,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 1.4,
       depthWrite: false,
     });
 
-    const darkMetal = new THREE.MeshStandardMaterial({
-      color: '#111827',
-      metalness: 0.85,
-      roughness: 0.22,
+    const steel = new THREE.MeshStandardMaterial({
+      color: '#EEF3FF',
+      metalness: 0.76,
+      roughness: 0.24,
+      envMapIntensity: 1.35,
     });
 
-    const electricCore = new THREE.MeshStandardMaterial({
+    const darkMetal = new THREE.MeshStandardMaterial({
+      color: '#111111',
+      metalness: 0.72,
+      roughness: 0.28,
+    });
+
+    const blue = new THREE.MeshStandardMaterial({
       color: '#2563FF',
       emissive: '#2563FF',
-      emissiveIntensity: 2.0,
-      metalness: 0.1,
-      roughness: 0.15,
+      emissiveIntensity: 1.25,
+      metalness: 0.35,
+      roughness: 0.24,
       toneMapped: false,
     });
 
-    const deepRing = new THREE.MeshStandardMaterial({
+    const deepBlue = new THREE.MeshStandardMaterial({
       color: '#1744C9',
       emissive: '#1744C9',
-      emissiveIntensity: 1.2,
-      metalness: 0.4,
-      roughness: 0.25,
+      emissiveIntensity: 0.7,
+      metalness: 0.5,
+      roughness: 0.28,
     });
 
-    return { glassShell, darkMetal, electricCore, deepRing };
+    return { glass, steel, darkMetal, blue, deepBlue };
   }, []);
 
   useEffect(() => {
@@ -83,54 +90,84 @@ function SculptureMesh({
     const t = elapsedRef.current;
 
     if (rootRef.current) {
-      const targetY = t * 0.22 + pointer.current.x * 0.28 + scrollProgress.current * 0.65;
-      const targetX = -pointer.current.y * 0.16 + scrollProgress.current * 0.22;
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetY, 0.06);
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetX, 0.06);
+      const targetY = t * 0.12 + pointer.current.x * 0.22 + scrollProgress.current * 0.35;
+      const targetX = -pointer.current.y * 0.14 + scrollProgress.current * 0.12;
+      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetY, 0.045);
+      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetX, 0.045);
       rootRef.current.position.y = Math.sin(t * 0.9) * 0.06;
     }
 
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.z = t * 0.18;
-      outerRingRef.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.4) * 0.15;
+    if (glassRingsRef.current) {
+      glassRingsRef.current.rotation.z = Math.sin(t * 0.28) * 0.08;
+      glassRingsRef.current.rotation.y = Math.sin(t * 0.22) * 0.1;
     }
 
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.y = -t * 0.28;
-      innerRingRef.current.rotation.z = -Math.PI / 4 + Math.cos(t * 0.5) * 0.12;
+    if (structureRef.current) {
+      structureRef.current.rotation.y = -t * 0.08;
     }
 
     if (coreRef.current) {
       const mat = coreRef.current.material as THREE.MeshStandardMaterial;
-      mat.emissiveIntensity = 1.7 + Math.sin(t * 2) * 0.4;
+      mat.emissiveIntensity = 0.9 + Math.sin(t * 1.7) * 0.18;
     }
   });
 
   return (
-    <group ref={rootRef}>
-      {/* Central dark metallic & electric core */}
-      <mesh ref={coreRef} material={materials.electricCore}>
-        <octahedronGeometry args={[0.36, 0]} />
-      </mesh>
-      <pointLight position={[0, 0, 0]} intensity={2.2} distance={3.5} color="#2563FF" />
+    <group ref={rootRef} scale={0.88}>
+      <group ref={glassRingsRef}>
+        <mesh material={materials.glass} rotation={[Math.PI / 2.45, 0.2, 0]}>
+          <torusGeometry args={[0.94, 0.075, 24, 144]} />
+        </mesh>
+        <mesh material={materials.glass} rotation={[0.12, Math.PI / 2.4, 0.5]}>
+          <torusGeometry args={[0.83, 0.065, 24, 144]} />
+        </mesh>
+        <mesh material={materials.glass} rotation={[0.88, 0.4, Math.PI / 2.2]}>
+          <torusGeometry args={[0.74, 0.055, 24, 144]} />
+        </mesh>
+        <mesh material={materials.blue} rotation={[Math.PI / 2.45, 0.2, 0]}>
+          <torusGeometry args={[0.94, 0.012, 10, 144, Math.PI * 1.3]} />
+        </mesh>
+        <mesh material={materials.deepBlue} rotation={[0.12, Math.PI / 2.4, 0.5]}>
+          <torusGeometry args={[0.83, 0.01, 10, 144, Math.PI * 1.2]} />
+        </mesh>
+      </group>
 
-      {/* Dark metallic structural cage */}
-      <mesh material={materials.darkMetal} rotation={[0.4, 0.2, 0]}>
-        <icosahedronGeometry args={[0.72, 0]} />
-      </mesh>
+      <group ref={structureRef}>
+        <mesh material={materials.steel} rotation={[0.32, 0.7, 0]}>
+          <icosahedronGeometry args={[0.49, 1]} />
+          <meshBasicMaterial attach="material" color="#111111" wireframe transparent opacity={0.94} />
+        </mesh>
+        <mesh material={materials.steel} rotation={[0.32, 0.7, 0]} scale={0.84}>
+          <icosahedronGeometry args={[0.49, 1]} />
+          <meshBasicMaterial attach="material" color="#EEF3FF" wireframe transparent opacity={0.5} />
+        </mesh>
+        {Array.from({ length: 8 }, (_, index) => {
+          const angle = (index / 8) * Math.PI * 2;
+          const position: [number, number, number] = [
+            Math.cos(angle) * 0.68,
+            Math.sin(angle) * 0.68,
+            (index % 2 === 0 ? 1 : -1) * 0.32,
+          ];
+          return (
+            <group key={index} position={position} rotation={[angle * 0.25, 0, angle]}>
+              <mesh material={materials.steel}>
+                <cylinderGeometry args={[0.025, 0.04, 0.34, 12]} />
+              </mesh>
+              <mesh material={materials.blue} position={[0, 0.19, 0]}>
+                <sphereGeometry args={[0.038, 16, 16]} />
+              </mesh>
+            </group>
+          );
+        })}
+      </group>
 
-      {/* Interconnected orbital glass & metallic rings */}
-      <mesh ref={outerRingRef} material={materials.darkMetal} rotation={[Math.PI / 3, 0.2, 0]}>
-        <torusGeometry args={[1.28, 0.032, 16, 64]} />
+      <mesh ref={coreRef} material={materials.blue} rotation={[0.2, 0.3, 0]}>
+        <octahedronGeometry args={[0.22, 1]} />
       </mesh>
-      <mesh ref={innerRingRef} material={materials.deepRing} rotation={[-Math.PI / 4, 0.5, 0]}>
-        <torusGeometry args={[0.98, 0.018, 12, 56]} />
+      <mesh material={materials.steel} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.3, 0.012, 10, 64]} />
       </mesh>
-
-      {/* Outer faceted smoked-glass prism shell */}
-      <mesh material={materials.glassShell} rotation={[0.2, 0.5, 0.1]} renderOrder={2}>
-        <icosahedronGeometry args={[1.05, 1]} />
-      </mesh>
+      <pointLight position={[0, 0, 0]} intensity={1.5} distance={3.5} color="#2563FF" />
     </group>
   );
 }
@@ -173,9 +210,14 @@ export function AboutSculpture({ onError }: { onError?: () => void }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="about-v4__canvas" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className="about-v4__canvas"
+      data-scene-visible={isVisible}
+      aria-hidden="true"
+    >
       <Canvas
-        camera={{ position: [0, 0, 4.1], fov: 40 }}
+        camera={{ position: [0, 0, 4.25], fov: 39 }}
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         frameloop={reduceMotion || !isVisible ? 'demand' : 'always'}
         gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
@@ -183,14 +225,15 @@ export function AboutSculpture({ onError }: { onError?: () => void }) {
           if (!gl) onError?.();
         }}
       >
-        <ambientLight intensity={0.32} color="#EEF3FF" />
-        <directionalLight position={[3, 4, 4]} intensity={0.75} color="#EEF3FF" />
-        <pointLight position={[-3, 1.5, 3]} intensity={1.8} color="#2563FF" distance={9} />
-        <pointLight position={[2.5, -2, 2]} intensity={1.1} color="#1744C9" distance={8} />
+        <ambientLight intensity={0.62} color="#EEF3FF" />
+        <directionalLight position={[0, 3, 5]} intensity={1.8} color="#EEF3FF" />
+        <directionalLight position={[-4, 1, -2]} intensity={1.3} color="#2563FF" />
+        <pointLight position={[3, -2, 2]} intensity={1.1} color="#1744C9" distance={8} />
 
-        <Environment resolution={128}>
-          <Lightformer form="ring" intensity={2.1} color="#2563FF" position={[-2.5, 2, 2]} scale={3} />
-          <Lightformer form="rect" intensity={1.1} color="#EEF3FF" position={[3, 2, -1]} scale={[3, 3, 1]} />
+        <Environment resolution={256}>
+          <Lightformer form="rect" intensity={2.8} color="#EEF3FF" position={[0, 3, 4]} scale={[5, 2, 1]} />
+          <Lightformer form="ring" intensity={2.5} color="#2563FF" position={[-3, 1, -2]} scale={3} />
+          <Lightformer form="rect" intensity={1.6} color="#EEF3FF" position={[3, 1, -1]} scale={[2, 4, 1]} />
         </Environment>
 
         <SculptureMesh reduceMotion={reduceMotion} scrollProgress={scrollProgress} />

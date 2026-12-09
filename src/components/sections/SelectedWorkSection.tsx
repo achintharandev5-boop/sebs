@@ -64,15 +64,18 @@ function EditorialWorkCard({
       onMouseLeave={handleMouseLeave}
     >
       <div className="work-v4__visual-wrap">
-        <div className="work-v4__visual-inner">
+        <motion.div
+          className="work-v4__visual-inner"
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
           <ProjectVisual design={item.visual} title={item.name} />
-        </div>
+        </motion.div>
         <div className="work-v4__badges">
           <span className="work-v4__badge work-v4__badge--classification">
             {item.classification}
-          </span>
-          <span className="work-v4__badge work-v4__badge--status">
-            {item.status}
           </span>
         </div>
       </div>
@@ -114,27 +117,10 @@ export function SelectedWorkSection() {
           <SectionHeading id="work-heading" eyebrow="SELECTED WORK">
             Ideas engineered into reality.
           </SectionHeading>
-
-          <div className="work-v4__classification-note">
-            <div className="work-v4__legend" aria-label="Work classification key">
-              <span className="work-v4__legend-item">
-                <i className="work-v4__legend-dot work-v4__legend-dot--concept" aria-hidden="true" />
-                Concept projects (4)
-              </span>
-              <span className="work-v4__legend-item">
-                <i className="work-v4__legend-dot work-v4__legend-dot--product" aria-hidden="true" />
-                Internal products (below)
-              </span>
-              <span className="work-v4__legend-item">
-                <i className="work-v4__legend-dot work-v4__legend-dot--client" aria-hidden="true" />
-                Completed client case studies (pending owner verification)
-              </span>
-            </div>
-            <p className="work-v4__disclaimer">
-              Illustrative concept work only. No client names, delivery dates, or unverified metrics are implied.
-            </p>
-          </div>
         </div>
+        <p className="work-v4__intro">
+          Explore selected concepts and digital experiences that demonstrate our approach to solving complex technology challenges.
+        </p>
 
         <div className="work-v4__grid" id="project-concepts">
           {selectedWorkItems.map((item, index) => (

@@ -9,6 +9,372 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 type VisualKey = ServiceCategory['visualKey'];
 
+function useServiceMaterials() {
+  return useMemo(() => ({
+    glass: new THREE.MeshPhysicalMaterial({
+      color: '#050B19',
+      metalness: 0.18,
+      roughness: 0.2,
+      transmission: 0.42,
+      thickness: 0.18,
+      ior: 1.38,
+      transparent: true,
+      opacity: 0.52,
+      clearcoat: 1,
+      clearcoatRoughness: 0.12,
+      depthWrite: false,
+      envMapIntensity: 1.2,
+    }),
+    dark: new THREE.MeshStandardMaterial({
+      color: '#111111',
+      metalness: 0.72,
+      roughness: 0.3,
+      envMapIntensity: 1.1,
+    }),
+    steel: new THREE.MeshStandardMaterial({
+      color: '#EEF3FF',
+      metalness: 0.68,
+      roughness: 0.26,
+      envMapIntensity: 1.25,
+    }),
+    blue: new THREE.MeshStandardMaterial({
+      color: '#2563FF',
+      emissive: '#2563FF',
+      emissiveIntensity: 0.9,
+      metalness: 0.28,
+      roughness: 0.24,
+    }),
+    deepBlue: new THREE.MeshStandardMaterial({
+      color: '#1744C9',
+      emissive: '#1744C9',
+      emissiveIntensity: 0.58,
+      metalness: 0.42,
+      roughness: 0.3,
+    }),
+  }), []);
+}
+
+function Beam({
+  from,
+  to,
+  material,
+  radius = 0.018,
+}: {
+  from: THREE.Vector3;
+  to: THREE.Vector3;
+  material: THREE.Material;
+  radius?: number;
+}) {
+  const direction = new THREE.Vector3().subVectors(to, from);
+  const length = direction.length();
+  const midpoint = new THREE.Vector3().addVectors(from, to).multiplyScalar(0.5);
+  const quaternion = new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    direction.normalize(),
+  );
+
+  return (
+    <mesh position={midpoint} quaternion={quaternion} material={material}>
+      <cylinderGeometry args={[radius, radius, length, 8]} />
+    </mesh>
+  );
+}
+
+function CodeModules({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  return (
+    <group>
+      {[-0.32, 0.2].map((x, index) => (
+        <group key={x} position={[x, index ? -0.15 : 0.18, index ? -0.18 : 0.12]} rotation={[0.06, index ? -0.2 : 0.14, index ? -0.06 : 0.04]}>
+          <mesh material={materials.dark}>
+            <boxGeometry args={[1.48, 0.94, 0.09]} />
+          </mesh>
+          <mesh material={materials.glass} position={[0, 0, 0.055]}>
+            <boxGeometry args={[1.44, 0.9, 0.035]} />
+          </mesh>
+          <mesh material={materials.steel} position={[-0.54, 0.31, 0.09]}>
+            <boxGeometry args={[0.1, 0.1, 0.025]} />
+          </mesh>
+          {[0, 1, 2, 3].map((row) => (
+            <group key={row} position={[-0.39 + (row % 2) * 0.08, 0.13 - row * 0.15, 0.085]}>
+              <mesh material={row === 0 ? materials.blue : materials.steel}>
+                <boxGeometry args={[0.32 + (row % 2) * 0.12, 0.035, 0.018]} />
+              </mesh>
+              <mesh material={materials.deepBlue} position={[0.43, 0, 0]}>
+                <boxGeometry args={[0.24, 0.035, 0.018]} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ))}
+      <Beam from={new THREE.Vector3(-0.15, 0.15, 0)} to={new THREE.Vector3(0.15, -0.12, 0)} material={materials.blue} />
+      <mesh material={materials.steel} position={[0, 0, -0.3]}>
+        <torusGeometry args={[0.18, 0.025, 12, 48]} />
+      </mesh>
+    </group>
+  );
+}
+
+function DeviceModels({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  return (
+    <group>
+      <group position={[-0.18, 0.05, -0.12]} rotation={[0.04, -0.1, -0.04]}>
+        <mesh material={materials.dark}>
+          <boxGeometry args={[2, 1.25, 0.1]} />
+        </mesh>
+        <mesh material={materials.steel} position={[0, 0, 0.056]}>
+          <boxGeometry args={[1.88, 1.13, 0.018]} />
+        </mesh>
+        <mesh material={materials.glass} position={[0, 0, 0.07]}>
+          <boxGeometry args={[1.84, 1.09, 0.014]} />
+        </mesh>
+        <mesh material={materials.blue} position={[-0.48, 0.32, 0.085]}>
+          <boxGeometry args={[0.62, 0.09, 0.016]} />
+        </mesh>
+        {[0, 1, 2].map((row) => (
+          <mesh key={row} material={row === 0 ? materials.deepBlue : materials.steel} position={[-0.4, 0.06 - row * 0.19, 0.085]}>
+            <boxGeometry args={[0.8 - row * 0.13, 0.035, 0.016]} />
+          </mesh>
+        ))}
+        <mesh material={materials.dark} position={[0, -0.72, -0.05]} rotation={[0.08, 0, 0]}>
+          <boxGeometry args={[2.35, 0.1, 0.6]} />
+        </mesh>
+      </group>
+      <group position={[0.85, -0.3, 0.52]} rotation={[0, -0.28, 0.06]}>
+        <mesh material={materials.steel}>
+          <boxGeometry args={[0.55, 1.05, 0.1]} />
+        </mesh>
+        <mesh material={materials.dark} position={[0, 0, 0.056]}>
+          <boxGeometry args={[0.49, 0.96, 0.018]} />
+        </mesh>
+        <mesh material={materials.blue} position={[0, 0.22, 0.07]}>
+          <boxGeometry args={[0.38, 0.21, 0.018]} />
+        </mesh>
+        {[0, 1, 2].map((row) => (
+          <mesh key={row} material={materials.steel} position={[0, 0.02 - row * 0.13, 0.07]}>
+            <boxGeometry args={[0.3 - row * 0.04, 0.025, 0.012]} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+function Processor({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  return (
+    <group>
+      <mesh material={materials.dark}>
+        <boxGeometry args={[1.35, 1.35, 0.28]} />
+      </mesh>
+      <mesh material={materials.steel} position={[0, 0, 0.15]}>
+        <boxGeometry args={[1.16, 1.16, 0.08]} />
+      </mesh>
+      <mesh material={materials.glass} position={[0, 0, 0.205]}>
+        <boxGeometry args={[1.05, 1.05, 0.05]} />
+      </mesh>
+      <mesh material={materials.blue} position={[0, 0, 0.245]}>
+        <octahedronGeometry args={[0.34, 1]} />
+      </mesh>
+      <mesh material={materials.steel} position={[0, 0, 0.37]} rotation={[0, 0, Math.PI / 4]}>
+        <torusGeometry args={[0.54, 0.018, 10, 64]} />
+      </mesh>
+      <mesh material={materials.deepBlue} position={[0, 0, 0.39]} rotation={[Math.PI / 2, 0.2, 0.1]}>
+        <torusGeometry args={[0.72, 0.014, 10, 64]} />
+      </mesh>
+      {Array.from({ length: 20 }, (_, index) => {
+        const side = Math.floor(index / 5);
+        const step = (index % 5) - 2;
+        const offset = step * 0.19;
+        const coords: [number, number, number] =
+          side === 0 ? [-0.76, offset, 0] :
+          side === 1 ? [0.76, offset, 0] :
+          side === 2 ? [offset, -0.76, 0] : [offset, 0.76, 0];
+        const rotation: [number, number, number] =
+          side < 2 ? [0, 0, Math.PI / 2] : [0, 0, 0];
+        return (
+          <mesh key={index} material={materials.steel} position={coords} rotation={rotation}>
+            <cylinderGeometry args={[0.025, 0.025, 0.18, 8]} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+function CloudInfrastructure({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  const nodes = [
+    new THREE.Vector3(-0.82, -0.2, 0.15),
+    new THREE.Vector3(-0.28, 0.5, 0),
+    new THREE.Vector3(0.42, 0.48, -0.12),
+    new THREE.Vector3(0.88, -0.15, 0.08),
+    new THREE.Vector3(0.05, -0.55, 0.2),
+  ];
+
+  return (
+    <group>
+      <group>
+        {[[-0.45, 0.05, 0], [0, 0.32, 0], [0.42, 0.04, 0]].map((position, index) => (
+          <mesh key={index} material={materials.glass} position={position as [number, number, number]} scale={index === 1 ? 1 : 0.8}>
+            <sphereGeometry args={[0.46, 32, 24]} />
+          </mesh>
+        ))}
+        <mesh material={materials.dark} position={[0, -0.18, 0]}>
+          <boxGeometry args={[1.35, 0.42, 0.7]} />
+        </mesh>
+        <mesh material={materials.blue} position={[0, -0.1, 0.37]}>
+          <boxGeometry args={[0.7, 0.045, 0.025]} />
+        </mesh>
+      </group>
+      {nodes.slice(0, -1).map((node, index) => (
+        <Beam key={index} from={node} to={nodes[index + 1]} material={index % 2 ? materials.steel : materials.blue} radius={0.012} />
+      ))}
+      {nodes.map((node, index) => (
+        <mesh key={index} material={index % 2 ? materials.steel : materials.blue} position={node}>
+          <sphereGeometry args={[0.075, 18, 18]} />
+        </mesh>
+      ))}
+      <mesh material={materials.deepBlue} rotation={[Math.PI / 2.8, 0.3, 0]}>
+        <torusGeometry args={[1.28, 0.014, 8, 80]} />
+      </mesh>
+    </group>
+  );
+}
+
+function ServerRack({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  return (
+    <group>
+      {[-0.72, 0, 0.72].map((x, rackIndex) => (
+        <group key={rackIndex} position={[x, 0, rackIndex === 1 ? 0.12 : -0.16]} rotation={[0, rackIndex === 1 ? 0 : -0.08, 0]}>
+          <mesh material={materials.steel}>
+            <boxGeometry args={[0.62, 1.7, 0.58]} />
+          </mesh>
+          <mesh material={materials.dark} position={[0, 0, 0.3]}>
+            <boxGeometry args={[0.54, 1.62, 0.04]} />
+          </mesh>
+          {[-0.58, -0.2, 0.18, 0.56].map((y, slot) => (
+            <group key={slot} position={[0, y, 0.33]}>
+              <mesh material={materials.dark}>
+                <boxGeometry args={[0.48, 0.28, 0.06]} />
+              </mesh>
+              <mesh material={slot % 2 ? materials.deepBlue : materials.blue} position={[-0.16, 0, 0.04]}>
+                <boxGeometry args={[0.06, 0.06, 0.02]} />
+              </mesh>
+              {[0, 1, 2].map((light) => (
+                <mesh key={light} material={light === 0 ? materials.steel : materials.deepBlue} position={[0.02 + light * 0.07, 0, 0.04]}>
+                  <sphereGeometry args={[0.018, 8, 8]} />
+                </mesh>
+              ))}
+            </group>
+          ))}
+        </group>
+      ))}
+      <Beam from={new THREE.Vector3(-1.04, 0.94, 0)} to={new THREE.Vector3(1.04, 0.94, 0)} material={materials.blue} radius={0.024} />
+      <Beam from={new THREE.Vector3(-1.04, -0.94, 0)} to={new THREE.Vector3(1.04, -0.94, 0)} material={materials.steel} radius={0.02} />
+    </group>
+  );
+}
+
+function Shield({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  const shieldGeometry = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0.95);
+    shape.lineTo(0.75, 0.62);
+    shape.lineTo(0.68, -0.18);
+    shape.quadraticCurveTo(0.55, -0.68, 0, -1);
+    shape.quadraticCurveTo(-0.55, -0.68, -0.68, -0.18);
+    shape.lineTo(-0.75, 0.62);
+    shape.closePath();
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.09, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.05, bevelThickness: 0.04 });
+    geometry.center();
+    return geometry;
+  }, []);
+
+  useEffect(() => () => shieldGeometry.dispose(), [shieldGeometry]);
+
+  return (
+    <group>
+      <mesh geometry={shieldGeometry} material={materials.glass} scale={1.18} />
+      <mesh geometry={shieldGeometry} material={materials.blue} scale={1.04} position={[0, 0, -0.04]}>
+        <meshBasicMaterial attach="material" color="#2563FF" wireframe transparent opacity={0.62} />
+      </mesh>
+      <mesh material={materials.steel} position={[0, 0.08, 0.12]}>
+        <octahedronGeometry args={[0.32, 1]} />
+      </mesh>
+      <mesh material={materials.blue} position={[0, 0.08, 0.16]}>
+        <torusGeometry args={[0.34, 0.026, 10, 48]} />
+      </mesh>
+      <Beam from={new THREE.Vector3(0, -0.35, 0.2)} to={new THREE.Vector3(0, 0.02, 0.2)} material={materials.blue} radius={0.035} />
+    </group>
+  );
+}
+
+function SupportMechanism({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  return (
+    <group>
+      <mesh material={materials.dark} rotation={[Math.PI / 2.5, 0.3, 0]}>
+        <torusGeometry args={[0.72, 0.12, 18, 64]} />
+      </mesh>
+      <mesh material={materials.steel} rotation={[0.6, Math.PI / 2.7, 0.2]}>
+        <torusGeometry args={[0.54, 0.055, 14, 56]} />
+      </mesh>
+      <mesh material={materials.blue} rotation={[0.2, 0.2, Math.PI / 2]}>
+        <torusGeometry args={[0.34, 0.028, 10, 48]} />
+      </mesh>
+      <mesh material={materials.steel}>
+        <cylinderGeometry args={[0.28, 0.36, 0.48, 12]} />
+      </mesh>
+      {Array.from({ length: 8 }, (_, index) => {
+        const angle = (index / 8) * Math.PI * 2;
+        const position: [number, number, number] = [Math.cos(angle) * 0.8, Math.sin(angle) * 0.8, 0.08];
+        return (
+          <group key={index} position={position} rotation={[0, 0, angle]}>
+            <mesh material={materials.steel} position={[0, 0.1, 0]}>
+              <boxGeometry args={[0.22, 0.3, 0.12]} />
+            </mesh>
+            <mesh material={materials.blue} position={[0, 0.26, 0]}>
+              <sphereGeometry args={[0.055, 12, 12]} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
+function StrategyNetwork({ materials }: { materials: ReturnType<typeof useServiceMaterials> }) {
+  const nodes = [
+    new THREE.Vector3(0, 0.1, 0.12),
+    new THREE.Vector3(-0.88, 0.5, -0.1),
+    new THREE.Vector3(0.88, 0.5, -0.1),
+    new THREE.Vector3(-0.72, -0.58, 0.18),
+    new THREE.Vector3(0.72, -0.58, 0.18),
+    new THREE.Vector3(0, 0.9, -0.32),
+    new THREE.Vector3(0, -0.92, -0.28),
+  ];
+  const edges = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 6], [1, 2], [3, 4]];
+
+  return (
+    <group>
+      {edges.map(([a, b], index) => (
+        <Beam key={index} from={nodes[a]} to={nodes[b]} material={index % 3 === 0 ? materials.blue : materials.steel} radius={0.012} />
+      ))}
+      {nodes.map((node, index) => (
+        <group key={index} position={node}>
+          <mesh material={index === 0 ? materials.blue : materials.glass}>
+            <icosahedronGeometry args={[index === 0 ? 0.2 : 0.13, 1]} />
+          </mesh>
+          <mesh material={materials.steel}>
+            <sphereGeometry args={[index === 0 ? 0.11 : 0.07, 16, 16]} />
+          </mesh>
+          <pointLight color="#2563FF" intensity={index === 0 ? 0.55 : 0.18} distance={0.8} />
+        </group>
+      ))}
+      <mesh material={materials.deepBlue} rotation={[0.8, 0.1, 0.2]}>
+        <torusGeometry args={[1.18, 0.013, 8, 64]} />
+      </mesh>
+    </group>
+  );
+}
+
 function ServiceArtifact({
   visualKey,
   reduceMotion,
@@ -17,248 +383,40 @@ function ServiceArtifact({
   reduceMotion: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
-  const pulseRef = useRef<THREE.Mesh>(null);
+  const materials = useServiceMaterials();
   const elapsedRef = useRef(0);
 
-  const materials = useMemo(() => {
-    const glass = new THREE.MeshPhysicalMaterial({
-      color: '#071127',
-      metalness: 0.08,
-      roughness: 0.08,
-      transmission: 0.55,
-      thickness: 0.45,
-      ior: 1.48,
-      transparent: true,
-      opacity: 0.48,
-      clearcoat: 1,
-      clearcoatRoughness: 0.05,
-      depthWrite: false,
-    });
-    const darkMetal = new THREE.MeshStandardMaterial({
-      color: '#111827',
-      metalness: 0.85,
-      roughness: 0.22,
-    });
-    const blueGlow = new THREE.MeshStandardMaterial({
-      color: '#2563FF',
-      emissive: '#2563FF',
-      emissiveIntensity: 2.0,
-      metalness: 0.1,
-      roughness: 0.15,
-      toneMapped: false,
-    });
-    const deepBlue = new THREE.MeshStandardMaterial({
-      color: '#1744C9',
-      emissive: '#1744C9',
-      emissiveIntensity: 1.25,
-      metalness: 0.35,
-      roughness: 0.25,
-    });
-    const crisp = new THREE.MeshStandardMaterial({
-      color: '#EEF3FF',
-      emissive: '#2563FF',
-      emissiveIntensity: 0.45,
-      metalness: 0.2,
-      roughness: 0.3,
-    });
-
-    return { glass, darkMetal, blueGlow, deepBlue, crisp };
-  }, []);
-
   useEffect(() => {
-    return () => {
-      Object.values(materials).forEach((m) => m.dispose());
-    };
+    return () => Object.values(materials).forEach((material) => material.dispose());
   }, [materials]);
 
-  useFrame((_, delta) => {
-    if (reduceMotion) return;
-    elapsedRef.current += Math.min(delta, 0.05);
-    const t = elapsedRef.current;
-
+  useEffect(() => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(t * 0.55) * 0.28 + t * 0.22;
-      groupRef.current.rotation.x = Math.cos(t * 0.4) * 0.08;
-      groupRef.current.position.y = Math.sin(t * 1.1) * 0.05;
+      groupRef.current.scale.setScalar(0.92);
+      groupRef.current.rotation.y += 0.22;
     }
-    if (pulseRef.current) {
-      const mat = pulseRef.current.material as THREE.MeshStandardMaterial;
-      mat.emissiveIntensity = 1.65 + Math.sin(t * 2.4) * 0.45;
-    }
+  }, [visualKey]);
+
+  useFrame((_, delta) => {
+    if (reduceMotion || !groupRef.current) return;
+    elapsedRef.current += Math.min(delta, 0.05);
+    const time = elapsedRef.current;
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, Math.sin(time * 0.26) * 0.16, 0.025);
+    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, Math.cos(time * 0.22) * 0.06, 0.025);
+    groupRef.current.position.y = Math.sin(time * 0.7) * 0.045;
+    groupRef.current.scale.lerp(new THREE.Vector3(1, 1, 1), 0.04);
   });
 
   return (
-    <group ref={groupRef}>
-      {visualKey === 'software' && (
-        <group>
-          {/* Floating glass code modules */}
-          <mesh material={materials.glass} position={[-0.25, 0.25, 0.2]} rotation={[0.1, 0.2, 0]} renderOrder={2}>
-            <boxGeometry args={[1.1, 0.65, 0.08]} />
-          </mesh>
-          <mesh material={materials.glass} position={[0.25, -0.2, -0.18]} rotation={[-0.08, -0.15, 0]} renderOrder={2}>
-            <boxGeometry args={[1.0, 0.6, 0.08]} />
-          </mesh>
-          <mesh ref={pulseRef} material={materials.blueGlow} position={[-0.35, 0.32, 0.26]}>
-            <boxGeometry args={[0.42, 0.06, 0.02]} />
-          </mesh>
-          <mesh material={materials.crisp} position={[-0.2, 0.16, 0.26]}>
-            <boxGeometry args={[0.68, 0.045, 0.02]} />
-          </mesh>
-          <mesh material={materials.deepBlue} position={[0.25, -0.2, -0.12]}>
-            <boxGeometry args={[0.56, 0.06, 0.02]} />
-          </mesh>
-          <mesh material={materials.darkMetal} position={[0, 0, -0.02]}>
-            <boxGeometry args={[0.18, 0.9, 0.18]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'digital' && (
-        <group>
-          {/* Interconnected desktop & mobile glass frames */}
-          <mesh material={materials.darkMetal} position={[-0.12, 0.06, -0.1]}>
-            <boxGeometry args={[1.35, 0.88, 0.05]} />
-          </mesh>
-          <mesh material={materials.glass} position={[-0.12, 0.06, -0.04]} renderOrder={2}>
-            <boxGeometry args={[1.24, 0.78, 0.03]} />
-          </mesh>
-          <mesh ref={pulseRef} material={materials.blueGlow} position={[-0.32, 0.16, 0]}>
-            <boxGeometry args={[0.45, 0.12, 0.02]} />
-          </mesh>
-          <mesh material={materials.darkMetal} position={[0.55, -0.18, 0.28]} rotation={[0, -0.25, 0]}>
-            <boxGeometry args={[0.44, 0.84, 0.06]} />
-          </mesh>
-          <mesh material={materials.deepBlue} position={[0.55, -0.18, 0.32]} rotation={[0, -0.25, 0]}>
-            <boxGeometry args={[0.34, 0.64, 0.02]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'ai' && (
-        <group>
-          {/* Illuminated AI processor */}
-          <mesh material={materials.darkMetal}>
-            <boxGeometry args={[0.92, 0.92, 0.22]} />
-          </mesh>
-          <mesh material={materials.glass} position={[0, 0, 0.06]} renderOrder={2}>
-            <boxGeometry args={[1.12, 1.12, 0.34]} />
-          </mesh>
-          <mesh ref={pulseRef} material={materials.blueGlow} position={[0, 0, 0.12]}>
-            <octahedronGeometry args={[0.28, 0]} />
-          </mesh>
-          <mesh material={materials.deepBlue} rotation={[0, 0, Math.PI / 4]}>
-            <torusGeometry args={[0.68, 0.02, 12, 40]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'cloud' && (
-        <group>
-          {/* Orbital cloud infrastructure */}
-          <mesh ref={pulseRef} material={materials.blueGlow}>
-            <icosahedronGeometry args={[0.3, 1]} />
-          </mesh>
-          <mesh material={materials.glass} renderOrder={2}>
-            <sphereGeometry args={[0.62, 32, 32]} />
-          </mesh>
-          <mesh material={materials.darkMetal} rotation={[Math.PI / 3, 0.2, 0]}>
-            <torusGeometry args={[0.98, 0.024, 12, 48]} />
-          </mesh>
-          <mesh material={materials.deepBlue} rotation={[-Math.PI / 3, -0.2, 0]}>
-            <torusGeometry args={[1.12, 0.016, 12, 48]} />
-          </mesh>
-          <mesh material={materials.blueGlow} position={[0.85, 0.38, 0.2]}>
-            <sphereGeometry args={[0.09, 16, 16]} />
-          </mesh>
-          <mesh material={materials.blueGlow} position={[-0.85, -0.35, -0.2]}>
-            <sphereGeometry args={[0.09, 16, 16]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'networking' && (
-        <group>
-          {/* Stacked server blades & network nodes */}
-          {[-0.36, 0, 0.36].map((yPos, idx) => (
-            <group key={yPos} position={[0, yPos, 0]}>
-              <mesh material={materials.darkMetal}>
-                <boxGeometry args={[1.15, 0.2, 0.65]} />
-              </mesh>
-              <mesh
-                ref={idx === 1 ? pulseRef : undefined}
-                material={idx === 1 ? materials.blueGlow : materials.deepBlue}
-                position={[-0.38, 0, 0.34]}
-              >
-                <boxGeometry args={[0.2, 0.04, 0.02]} />
-              </mesh>
-            </group>
-          ))}
-          <mesh material={materials.glass} renderOrder={2}>
-            <boxGeometry args={[1.28, 1.15, 0.78]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'cybersecurity' && (
-        <group>
-          {/* Protective glass shield */}
-          <mesh material={materials.darkMetal} rotation={[0, 0, Math.PI / 4]}>
-            <octahedronGeometry args={[0.68, 0]} />
-          </mesh>
-          <mesh ref={pulseRef} material={materials.blueGlow}>
-            <sphereGeometry args={[0.24, 24, 24]} />
-          </mesh>
-          <mesh material={materials.deepBlue}>
-            <torusGeometry args={[0.85, 0.022, 12, 48]} />
-          </mesh>
-          <mesh material={materials.glass} scale={[0.92, 1.18, 0.52]} renderOrder={2}>
-            <octahedronGeometry args={[0.98, 1]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'managed' && (
-        <group>
-          {/* Interlocking diagnostic rings */}
-          <mesh material={materials.darkMetal} rotation={[0.4, 0.3, 0]}>
-            <torusGeometry args={[0.72, 0.09, 16, 40]} />
-          </mesh>
-          <mesh material={materials.deepBlue} rotation={[-0.5, 0.6, 0]}>
-            <torusGeometry args={[0.52, 0.045, 14, 36]} />
-          </mesh>
-          <mesh ref={pulseRef} material={materials.blueGlow}>
-            <sphereGeometry args={[0.22, 24, 24]} />
-          </mesh>
-          <mesh material={materials.glass} renderOrder={2}>
-            <sphereGeometry args={[0.92, 32, 32]} />
-          </mesh>
-        </group>
-      )}
-
-      {visualKey === 'consulting' && (
-        <group>
-          {/* Strategic constellation network */}
-          <mesh ref={pulseRef} material={materials.blueGlow}>
-            <sphereGeometry args={[0.18, 24, 24]} />
-          </mesh>
-          {[
-            [0.72, 0.42, 0.15],
-            [-0.72, 0.32, -0.2],
-            [0.52, -0.58, -0.15],
-            [-0.58, -0.45, 0.3],
-          ].map((pos) => (
-            <mesh key={pos.join(',')} material={materials.deepBlue} position={pos as [number, number, number]}>
-              <sphereGeometry args={[0.11, 18, 18]} />
-            </mesh>
-          ))}
-          <mesh material={materials.darkMetal} rotation={[0.5, 0.5, 0]}>
-            <icosahedronGeometry args={[0.88, 0]} />
-          </mesh>
-          <mesh material={materials.glass} renderOrder={2}>
-            <sphereGeometry args={[1.05, 32, 32]} />
-          </mesh>
-        </group>
-      )}
+    <group ref={groupRef} scale={0.92}>
+      {visualKey === 'software' && <CodeModules materials={materials} />}
+      {visualKey === 'digital' && <DeviceModels materials={materials} />}
+      {visualKey === 'ai' && <Processor materials={materials} />}
+      {visualKey === 'cloud' && <CloudInfrastructure materials={materials} />}
+      {visualKey === 'networking' && <ServerRack materials={materials} />}
+      {visualKey === 'cybersecurity' && <Shield materials={materials} />}
+      {visualKey === 'managed' && <SupportMechanism materials={materials} />}
+      {visualKey === 'consulting' && <StrategyNetwork materials={materials} />}
     </group>
   );
 }
@@ -272,136 +430,48 @@ export function ServicePreviewScene({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-
   const isMobile = useMediaQuery('(max-width: 900px)');
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const element = containerRef.current;
+    if (!element || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) {
-          setIsVisible(entries[0].isIntersecting);
-        }
-      },
-      { threshold: 0.05, rootMargin: '120px' },
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.01, rootMargin: '140px' },
     );
-    observer.observe(el);
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={containerRef} className="services-v4__canvas" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className="services-v4__canvas"
+      data-scene-visible={isVisible}
+      aria-hidden="true"
+    >
       <Canvas
-        camera={{ position: [0, 0, 3.6], fov: 40 }}
-        dpr={isMobile ? [1, 1.4] : [1, 1.75]}
+        camera={{ position: [0, 0, 4.4], fov: 36 }}
+        dpr={isMobile ? [1, 1.25] : [1, 1.6]}
         frameloop={reduceMotion || !isVisible ? 'demand' : 'always'}
         gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           if (!gl) onError?.();
         }}
       >
-        <ambientLight intensity={0.35} color="#EEF3FF" />
-        <directionalLight position={[3, 4, 4]} intensity={0.75} color="#EEF3FF" />
-        <pointLight position={[-3, 2, 3]} intensity={1.8} color="#2563FF" distance={9} />
-        <pointLight position={[2.5, -2, 2]} intensity={1.1} color="#1744C9" distance={8} />
-
-        <Environment resolution={128}>
-          <Lightformer form="ring" intensity={2} color="#2563FF" position={[-2.5, 2, 2]} scale={3} />
-          <Lightformer form="rect" intensity={1} color="#EEF3FF" position={[3, 2, -1]} scale={[3, 3, 1]} />
+        <ambientLight intensity={0.65} color="#EEF3FF" />
+        <directionalLight position={[0, 3, 5]} intensity={1.6} color="#EEF3FF" />
+        <directionalLight position={[-4, 1, -2]} intensity={1.2} color="#2563FF" />
+        <pointLight position={[3, -2, 3]} intensity={0.9} color="#1744C9" distance={8} />
+        <Environment resolution={192}>
+          <Lightformer form="rect" intensity={2.2} color="#EEF3FF" position={[0, 3, 4]} scale={[5, 2, 1]} />
+          <Lightformer form="ring" intensity={1.8} color="#2563FF" position={[-3, 1, -2]} scale={3} />
+          <Lightformer form="rect" intensity={1.3} color="#EEF3FF" position={[3, 1, -1]} scale={[2, 4, 1]} />
         </Environment>
-
         <ServiceArtifact visualKey={visualKey} reduceMotion={reduceMotion} />
       </Canvas>
-    </div>
-  );
-}
-
-export function ServiceStaticVisual({
-  visualKey,
-  label,
-}: {
-  visualKey: VisualKey;
-  label: string;
-}) {
-  return (
-    <div className="services-v4__static-visual" data-testid={`service-static-${visualKey}`}>
-      <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <radialGradient id={`svcGlow-${visualKey}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#2563FF" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#050B19" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="120" cy="80" r="68" fill={`url(#svcGlow-${visualKey})`} />
-        {visualKey === 'software' && (
-          <>
-            <rect x="52" y="34" width="96" height="58" rx="10" fill="#050B19" stroke="#2563FF" strokeOpacity="0.6" />
-            <rect x="92" y="68" width="96" height="58" rx="10" fill="#111111" stroke="#1744C9" />
-            <rect x="66" y="48" width="46" height="6" rx="3" fill="#2563FF" />
-            <rect x="66" y="62" width="66" height="5" rx="2.5" fill="#EEF3FF" fillOpacity="0.55" />
-          </>
-        )}
-        {visualKey === 'digital' && (
-          <>
-            <rect x="44" y="36" width="112" height="74" rx="10" fill="#050B19" stroke="#1744C9" />
-            <rect x="136" y="54" width="48" height="76" rx="10" fill="#111111" stroke="#2563FF" />
-            <rect x="58" y="52" width="54" height="10" rx="4" fill="#2563FF" />
-          </>
-        )}
-        {visualKey === 'ai' && (
-          <>
-            <rect x="76" y="36" width="88" height="88" rx="16" fill="#050B19" stroke="#2563FF" strokeOpacity="0.65" />
-            <polygon points="120,52 146,80 120,108 94,80" fill="#2563FF" fillOpacity="0.85" />
-            <circle cx="120" cy="80" r="10" fill="#EEF3FF" />
-          </>
-        )}
-        {visualKey === 'cloud' && (
-          <>
-            <circle cx="120" cy="80" r="46" stroke="#1744C9" strokeWidth="1.5" strokeDasharray="5 5" />
-            <circle cx="120" cy="80" r="22" fill="#2563FF" fillOpacity="0.85" />
-            <circle cx="76" cy="64" r="8" fill="#EEF3FF" />
-            <circle cx="164" cy="96" r="8" fill="#2563FF" />
-          </>
-        )}
-        {visualKey === 'networking' && (
-          <>
-            <rect x="64" y="36" width="112" height="22" rx="6" fill="#050B19" stroke="#1744C9" />
-            <rect x="64" y="68" width="112" height="22" rx="6" fill="#050B19" stroke="#2563FF" />
-            <rect x="64" y="100" width="112" height="22" rx="6" fill="#050B19" stroke="#1744C9" />
-            <rect x="76" y="76" width="24" height="6" rx="3" fill="#2563FF" />
-          </>
-        )}
-        {visualKey === 'cybersecurity' && (
-          <>
-            <path d="M120 28L166 48V82C166 108 146 126 120 134C94 126 74 108 74 82V48L120 28Z" fill="#050B19" stroke="#2563FF" strokeWidth="2" />
-            <circle cx="120" cy="80" r="16" fill="#2563FF" fillOpacity="0.85" />
-          </>
-        )}
-        {visualKey === 'managed' && (
-          <>
-            <circle cx="120" cy="80" r="42" stroke="#1744C9" strokeWidth="6" />
-            <circle cx="120" cy="80" r="24" stroke="#2563FF" strokeWidth="3" strokeDasharray="8 6" />
-            <circle cx="120" cy="80" r="10" fill="#EEF3FF" />
-          </>
-        )}
-        {visualKey === 'consulting' && (
-          <>
-            <line x1="76" y1="54" x2="120" y2="80" stroke="#2563FF" strokeWidth="1.5" />
-            <line x1="164" y1="54" x2="120" y2="80" stroke="#2563FF" strokeWidth="1.5" />
-            <line x1="84" y1="112" x2="120" y2="80" stroke="#1744C9" strokeWidth="1.5" />
-            <line x1="158" y1="112" x2="120" y2="80" stroke="#1744C9" strokeWidth="1.5" />
-            <circle cx="120" cy="80" r="13" fill="#2563FF" />
-            <circle cx="76" cy="54" r="7" fill="#EEF3FF" />
-            <circle cx="164" cy="54" r="7" fill="#EEF3FF" />
-            <circle cx="84" cy="112" r="7" fill="#1744C9" />
-            <circle cx="158" cy="112" r="7" fill="#1744C9" />
-          </>
-        )}
-      </svg>
-      <span>{label}</span>
     </div>
   );
 }

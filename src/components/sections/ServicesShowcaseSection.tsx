@@ -12,8 +12,9 @@ import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { serviceCategories } from '@/config/homepage-redesign';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ServiceStaticVisual } from '@/components/three/ServicePreviewScene';
+import { ServiceStaticVisual } from '@/components/three/ServiceStaticVisual';
 import { WebGLErrorBoundary, useWebGLSupport } from '@/lib/webgl';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const ServicePreviewScene = lazy(() =>
   import('@/components/three/ServicePreviewScene').then((m) => ({
@@ -25,6 +26,7 @@ export function ServicesShowcaseSection() {
   const [activeId, setActiveId] = useState<string>(serviceCategories[0].id);
   const [webglFailed, setWebglFailed] = useState(false);
   const webglSupported = useWebGLSupport();
+  const isSmallMobile = useMediaQuery('(max-width: 680px)');
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeService =
@@ -52,7 +54,7 @@ export function ServicesShowcaseSection() {
             Technology without limits.
           </SectionHeading>
           <p className="services-v4__intro">
-            Select any capability below to inspect how we architect, engineer, and support systems built for real business demands.
+            Explore the capabilities that turn complex requirements into reliable technology.
           </p>
         </div>
 
@@ -137,38 +139,33 @@ export function ServicesShowcaseSection() {
           </div>
 
           <div className="services-v4__preview-col">
-            <div className="services-v4__preview-stage glass-surface glass-surface--card">
-              <div className="services-v4__preview-meta">
-                <span className="services-v4__preview-badge">{activeService.number}</span>
-                <span className="services-v4__preview-label">{activeService.title}</span>
-              </div>
-
-              <div className="services-v4__preview-viewport">
-                {!webglFailed && webglSupported ? (
-                  <WebGLErrorBoundary onError={() => setWebglFailed(true)}>
-                    <Suspense
-                      fallback={
-                        <ServiceStaticVisual
-                          visualKey={activeService.visualKey}
-                          label={activeService.title}
-                        />
-                      }
-                    >
-                      <ServicePreviewScene
+            <p className="services-v4__preview-label" aria-live="polite">
+              <span>{activeService.number}</span>
+              {activeService.title}
+            </p>
+            <div className="services-v4__preview-viewport">
+              {!webglFailed && webglSupported && !isSmallMobile ? (
+                <WebGLErrorBoundary onError={() => setWebglFailed(true)}>
+                  <Suspense
+                    fallback={
+                      <ServiceStaticVisual
                         visualKey={activeService.visualKey}
-                        onError={() => setWebglFailed(true)}
+                        label={activeService.title}
                       />
-                    </Suspense>
-                  </WebGLErrorBoundary>
-                ) : (
-                  <ServiceStaticVisual
-                    visualKey={activeService.visualKey}
-                    label={activeService.title}
-                  />
-                )}
-              </div>
-
-              <p className="services-v4__preview-caption">{activeService.summary}</p>
+                    }
+                  >
+                    <ServicePreviewScene
+                      visualKey={activeService.visualKey}
+                      onError={() => setWebglFailed(true)}
+                    />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              ) : (
+                <ServiceStaticVisual
+                  visualKey={activeService.visualKey}
+                  label={activeService.title}
+                />
+              )}
             </div>
           </div>
         </div>

@@ -8,13 +8,13 @@ This document tracks the state of the SEBS Labs V4 redesign project across all p
 
 ## Current status
 
-**Phase:** Complete Homepage Sections Redesign — Checkpoint A in progress (Hero & Navbar locked)
+**Phase:** Checkpoint A visual refinement validated; awaiting owner visual approval. Checkpoint B has not started.
 
-**Branch:** `redesign/futuristic-ai-v4` (created from `master` at `b36cd38`)
+**Branch:** `redesign/futuristic-ai-v4`
 
-**Recovery checkpoint:** Phase 01 committed locally on `redesign/futuristic-ai-v4`.
+**Recovery base:** `815336c`. A new local recovery commit will be recorded after final validation.
 
-**Last action:** Revised scope approved: preserve Phase 01 hero (`HeroSection.tsx`), NEX (`RobotScene.tsx`), and floating glass navbar (`GlassNav.tsx`) verbatim; redesign all homepage sections below the hero. Baseline hero/navbar screenshots captured before implementation. Checkpoint A implementation (About, Our Services, Selected Work) is now active; implementation will pause for owner visual approval before Checkpoint B.
+**Last action:** Refined About, Services, and Selected Work only. Lint, typecheck, all 14 tests, production build, and the nine-width overflow checks passed. The protected hero, navbar, NEX, global colors, and font setup remain unchanged. Some screenshot captures have viewport/scroll artifacts; missing full-homepage captures and other limitations are documented in `docs/redesign/homepage-redesign/checkpoint-a-report.md`. Pause for owner approval before Checkpoint B.
 
 ---
 
@@ -92,7 +92,7 @@ src/
 └── types/                           — (empty directory)
 ```
 
-### 1.4 Git status
+### 1.4 Git status (initial audit snapshot)
 
 | Property | Value |
 |---|---|
@@ -104,7 +104,9 @@ src/
 | Other branches | None |
 | Uncommitted changes | Yes — see below |
 
-### 1.5 Uncommitted changes
+> This table records the initial audit snapshot, not the current branch state. Current branch: `redesign/futuristic-ai-v4`; Checkpoint A is based on recovery commit `815336c`.
+
+### 1.5 Uncommitted changes (initial audit snapshot)
 
 **Modified (tracked):**
 - `README.md`
@@ -125,7 +127,7 @@ src/
 - `src/lib/` (utils)
 - `tests/` (homepage content tests)
 
-> **NOTE:** All uncommitted changes are owner work and must be preserved. The `docs/` directory contains prior-phase documentation (including a previous master specification and phase completion reports from a prior "Fuzz reproduction" direction). The new `docs/redesign/` directory is separate.
+> This file list describes the initial audit, not the current Checkpoint A change set. See the Checkpoint A report for the current implementation files and validation state.
 
 ### 1.6 Reusable components and assets
 
@@ -222,24 +224,16 @@ Black remains the dominant background. Electric blue remains the primary accent.
 
 ---
 
-## 3. Typography — current state
+## 3. Typography — current locked state
 
-### Current fonts
+Poppins is locally hosted and is the approved UI font. The current Checkpoint A changes preserve the existing Poppins setup and do not alter global typography rules.
 
-The project currently loads **4 fonts** via Next.js font system:
-
-| Font | Loader | Variable | Usage |
-|---|---|---|---|
-| Inter | `next/font/google` | `--font-inter` | Body text |
-| Anton | `next/font/local` | `--font-anton` | Display (unused in production UI) |
-| Barlow Condensed Bold | `next/font/local` | `--font-barlow-condensed` | Display headings (hero title, section headings, project titles, footer wordmark) |
-| Oswald Variable | `next/font/local` | `--font-oswald` | Display (unused in production UI, only in typography lab) |
-
-### Redesign requirement
-
-The master specification requires **Poppins** as the sole UI font, replacing Barlow Condensed and all other display fonts. Poppins is not currently installed or loaded.
-
-**Action needed in Phase 01:** Install Poppins font files (locally hosted, SIL OFL licensed) and configure via `next/font/local` or `next/font/google`.
+| Weight | Usage |
+|---|---|
+| 400 | Body text |
+| 500 | Labels and supporting titles |
+| 600 | Section headings and buttons |
+| 700 | Main display headings |
 
 ---
 
@@ -249,7 +243,7 @@ The master specification requires **Poppins** as the sole UI font, replacing Bar
 |---|---|---|---|---|
 | Pre-01 | Project audit, Git protection, documentation | Complete | 2026-12-09 | 2026-12-09 |
 | 01 | Design system, floating navbar, hero prototype | Complete (Hero & Navbar locked by owner) | 2026-12-09 | 2026-12-09 |
-| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | Awaiting owner visual approval | 2026-12-09 | — |
+| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | Awaiting owner visual approval (refinement validated; screenshot limitations documented) | 2026-12-09 | 2026-12-09 |
 | HP-B | Homepage Redesign Checkpoint B: Industries, Technology, Products | Not started | — | — |
 | HP-C | Homepage Redesign Checkpoint C: Process, FAQ, Consultation CTA, Footer | Not started | — | — |
 | HP-D | Homepage Redesign Checkpoint D: QA, Accessibility, Performance, Report | Not started | — | — |
@@ -308,4 +302,4 @@ The master specification requires **Poppins** as the sole UI font, replacing Bar
 
 ---
 
-*Last updated: 2026-12-09 — Phase 01 in progress*
+*Last updated: 2026-12-09 — Checkpoint A validated; awaiting owner visual approval*

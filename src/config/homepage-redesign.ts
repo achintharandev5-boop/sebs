@@ -144,7 +144,6 @@ export interface SelectedWorkItem {
   name: string;
   category: string;
   classification: 'Concept project' | 'Internal product' | 'Completed client project';
-  status: string;
   description: string;
   highlights: readonly string[];
   visual: 'clinic' | 'assistant' | 'field' | 'operations';
@@ -159,7 +158,6 @@ export const selectedWorkItems: readonly SelectedWorkItem[] = [
     name: 'Clinic booking',
     category: 'Web platforms',
     classification: 'Concept project',
-    status: 'Illustrative concept',
     description:
       'An illustrative appointment journey for a neighborhood healthcare practice, focused on clarity, calm scheduling, and zero friction for patients.',
     highlights: ['Self-service scheduling flow', 'Practitioner availability matrix', 'Accessible mobile check-in'],
@@ -173,7 +171,6 @@ export const selectedWorkItems: readonly SelectedWorkItem[] = [
     name: 'AI service assistant',
     category: 'AI and automation',
     classification: 'Concept project',
-    status: 'Illustrative concept',
     description:
       'A conversational support concept combining guided triage with structured context handoff to a human teammate when nuanced judgment is required.',
     highlights: ['Context-aware intent routing', 'Human-in-the-loop escalation', 'Structured summary generation'],
@@ -186,7 +183,6 @@ export const selectedWorkItems: readonly SelectedWorkItem[] = [
     name: 'Field service planning',
     category: 'Mobile applications',
     classification: 'Concept project',
-    status: 'Illustrative concept',
     description:
       'A mobile-first daily schedule concept engineered for technicians and field teams operating across changing locations and connectivity.',
     highlights: ['Offline-resilient job checklists', 'Dispatch route sequencing', 'Real-time completion sign-off'],
@@ -199,7 +195,6 @@ export const selectedWorkItems: readonly SelectedWorkItem[] = [
     name: 'Connected operations',
     category: 'Enterprise software',
     classification: 'Concept project',
-    status: 'Illustrative concept',
     description:
       'A unified operations workspace concept connecting inventory, approvals, and live telemetry across previously siloed internal business systems.',
     highlights: ['Unified operational telemetry', 'Role-scoped workflow approvals', 'Cross-system API bridge'],
