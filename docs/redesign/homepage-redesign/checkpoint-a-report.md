@@ -79,7 +79,7 @@ The service 05–08 captures were taken after selecting each accordion item and 
 
 - Branch: `redesign/futuristic-ai-v4`
 - Base comparison: `815336c`
-- Recovery commit: to be recorded after the final local commit.
+- Recovery commit: `9864e21` (`refactor: refine checkpoint A homepage visuals`), local only; not pushed.
 - Preview: `http://localhost:3003/`
 
 Checkpoint A is ready for owner visual approval. Do not begin Checkpoint B until approval is received.

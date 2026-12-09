@@ -12,7 +12,7 @@ This document tracks the state of the SEBS Labs V4 redesign project across all p
 
 **Branch:** `redesign/futuristic-ai-v4`
 
-**Recovery base:** `815336c`. A new local recovery commit will be recorded after final validation.
+**Recovery base:** `815336c`. Checkpoint A refinement is saved in local commit `9864e21` (not pushed).
 
 **Last action:** Refined About, Services, and Selected Work only. Lint, typecheck, all 14 tests, production build, and the nine-width overflow checks passed. The protected hero, navbar, NEX, global colors, and font setup remain unchanged. Some screenshot captures have viewport/scroll artifacts; missing full-homepage captures and other limitations are documented in `docs/redesign/homepage-redesign/checkpoint-a-report.md`. Pause for owner approval before Checkpoint B.
 
