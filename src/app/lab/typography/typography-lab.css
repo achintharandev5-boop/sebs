@@ -1,0 +1,316 @@
+.typography-lab {
+  --lab-ink: #050b19;
+  --lab-paper: #eef3ff;
+  --lab-accent: #8faaff;
+  min-height: 100vh;
+  background: var(--lab-ink);
+  color: var(--lab-paper);
+  font-family: var(--font-inter), Inter, sans-serif;
+}
+
+.typography-lab .intro,
+.typography-lab .preview-intro {
+  width: min(100% - 88px, 1352px);
+  margin: 0 auto;
+  padding: 64px 0 52px;
+}
+
+.typography-lab .eyebrow,
+.typography-lab .sample-label {
+  margin: 0;
+  color: var(--lab-accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.78px;
+  text-transform: uppercase;
+}
+
+.typography-lab .page-title {
+  max-width: 900px;
+  margin: 22px 0 14px;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.typography-lab .description {
+  max-width: 620px;
+  margin: 0;
+  color: #eef3ffd1;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.typography-lab .candidate-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 30px;
+}
+
+.typography-lab .candidate-nav a,
+.typography-lab .back-link {
+  color: var(--lab-paper);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: underline;
+  text-decoration-color: #2563ff80;
+  text-underline-offset: 4px;
+}
+
+.typography-lab .candidate-nav a:hover,
+.typography-lab .back-link:hover {
+  color: var(--lab-accent);
+}
+
+.typography-lab .back-link {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+.typography-lab .specimens {
+  border-top: 1px solid #eef3ff30;
+}
+
+.typography-lab .specimen {
+  width: min(100% - 88px, 1352px);
+  margin: 0 auto;
+  padding: 52px 0 76px;
+  border-bottom: 1px solid #eef3ff30;
+}
+
+.typography-lab .specimen-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #eef3ff30;
+}
+
+.typography-lab .specimen-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.typography-lab .specimen-header h2 span {
+  color: #eef3ff9c;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.typography-lab .specimen-header p {
+  margin: 0;
+  color: #eef3ff9c;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.typography-lab .hero-sample {
+  padding: 44px 0 48px;
+}
+
+.typography-lab .hero-heading {
+  width: min(100%, 850px);
+  margin: 20px 0 0;
+  color: var(--lab-paper);
+  font-size: 108px;
+  line-height: 0.9;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.typography-lab .hero-heading span {
+  display: block;
+}
+
+.typography-lab .heading-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  row-gap: 34px;
+}
+
+.typography-lab .section-sample,
+.typography-lab .wordmark-sample {
+  min-width: 0;
+  padding-top: 24px;
+  border-top: 1px solid #eef3ff30;
+}
+
+.typography-lab .sample-heading {
+  max-width: 100%;
+  margin: 14px 0 0;
+  color: var(--lab-paper);
+  font-size: 88px;
+  line-height: 0.92;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.typography-lab .sample-heading--infrastructure,
+.typography-lab .sample-heading--intelligence {
+  white-space: nowrap;
+}
+
+.typography-lab .specimen--oswald .sample-heading--infrastructure {
+  font-size: 86px;
+}
+
+.typography-lab .specimen--inter-medium .sample-heading--infrastructure,
+.typography-lab .specimen--inter-semibold .sample-heading--infrastructure {
+  font-size: 66px;
+}
+
+.typography-lab .specimen--inter-medium .sample-heading--intelligence,
+.typography-lab .specimen--inter-semibold .sample-heading--intelligence {
+  font-size: 84px;
+}
+
+.typography-lab .wordmark-sample .sample-heading {
+  font-size: 100px;
+  line-height: 0.88;
+}
+
+.typography-lab .color-previews {
+  border-top: 1px solid #eef3ff30;
+}
+
+.typography-lab .preview-intro {
+  padding-top: 72px;
+}
+
+@media (max-width: 809px) {
+  .typography-lab .intro,
+  .typography-lab .preview-intro,
+  .typography-lab .specimen {
+    width: calc(100% - 40px);
+  }
+
+  .typography-lab .intro {
+    padding: 42px 0 38px;
+  }
+
+  .typography-lab .page-title {
+    margin-top: 18px;
+    font-size: 42px;
+  }
+
+  .typography-lab .description {
+    font-size: 15px;
+  }
+
+  .typography-lab .candidate-nav {
+    gap: 12px 18px;
+    margin-top: 24px;
+  }
+
+  .typography-lab .specimen {
+    padding: 34px 0 48px;
+  }
+
+  .typography-lab .specimen-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 22px;
+  }
+
+  .typography-lab .specimen-header p {
+    text-align: left;
+  }
+
+  .typography-lab .hero-sample {
+    padding: 30px 0 34px;
+  }
+
+  .typography-lab .hero-heading {
+    width: 100%;
+    margin-top: 16px;
+    font-size: 74px;
+    line-height: 0.9;
+  }
+
+  .typography-lab .specimen--anton .hero-heading {
+    font-size: min(63px, calc((100vw - 40px) * 0.18));
+  }
+
+  .typography-lab .specimen--barlow .hero-heading {
+    font-size: min(64px, calc((100vw - 40px) * 0.183));
+  }
+
+  .typography-lab .specimen--oswald .hero-heading {
+    font-size: min(60px, calc((100vw - 40px) * 0.171));
+  }
+
+  .typography-lab .specimen--inter-medium .hero-heading {
+    font-size: min(44px, calc((100vw - 40px) * 0.126));
+  }
+
+  .typography-lab .specimen--inter-semibold .hero-heading {
+    font-size: min(43px, calc((100vw - 40px) * 0.123));
+  }
+
+  .typography-lab .heading-samples {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .typography-lab .section-sample,
+  .typography-lab .wordmark-sample {
+    padding-top: 18px;
+  }
+
+  .typography-lab .sample-heading {
+    margin-top: 12px;
+    font-size: 52px;
+  }
+
+  .typography-lab .specimen--anton .sample-heading--infrastructure {
+    font-size: 50px;
+  }
+
+  .typography-lab .specimen--barlow .sample-heading--infrastructure {
+    font-size: 49px;
+  }
+
+  .typography-lab .specimen--oswald .sample-heading--infrastructure {
+    font-size: 43px;
+  }
+
+  .typography-lab .specimen--inter-medium .sample-heading--infrastructure,
+  .typography-lab .specimen--inter-semibold .sample-heading--infrastructure {
+    font-size: 34px;
+  }
+
+  .typography-lab .specimen--inter-medium .sample-heading--intelligence,
+  .typography-lab .specimen--inter-semibold .sample-heading--intelligence {
+    font-size: 43px;
+  }
+
+  .typography-lab .wordmark-sample .sample-heading {
+    font-size: 62px;
+  }
+
+  .typography-lab .preview-intro {
+    padding-top: 46px;
+    padding-bottom: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  .typography-lab .hero-heading {
+    font-size: 69px;
+  }
+}
