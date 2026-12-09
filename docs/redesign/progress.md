@@ -8,13 +8,13 @@ This document tracks the state of the SEBS Labs V4 redesign project across all p
 
 ## Current status
 
-**Phase:** Checkpoint A visual refinement validated; awaiting owner visual approval. Checkpoint B has not started.
+**Phase:** Checkpoint A technically complete; awaiting owner visual approval. Checkpoint B has not started.
 
 **Branch:** `redesign/futuristic-ai-v4`
 
 **Recovery base:** `815336c`. Checkpoint A refinement is saved in local commit `9864e21` (not pushed).
 
-**Last action:** Refined About, Services, and Selected Work only. Lint, typecheck, all 14 tests, production build, and the nine-width overflow checks passed. The protected hero, navbar, NEX, global colors, and font setup remain unchanged. Some screenshot captures have viewport/scroll artifacts; missing full-homepage captures and other limitations are documented in `docs/redesign/homepage-redesign/checkpoint-a-report.md`. Pause for owner approval before Checkpoint B.
+**Last action:** Completed Checkpoint A validation for About, Services, and Selected Work only. Lint, typecheck, all 14 tests, production build, and fresh nine-width browser checks passed. Fixed-viewport section, project-preview, and full-homepage screenshots and desktop/mobile Lighthouse measurements are recorded in `docs/redesign/homepage-redesign/checkpoint-a-report.md`. Protected hero, navbar, NEX, global colors, and font setup remain unchanged. Pause for owner approval before Checkpoint B.
 
 ---
 
@@ -243,7 +243,7 @@ Poppins is locally hosted and is the approved UI font. The current Checkpoint A 
 |---|---|---|---|---|
 | Pre-01 | Project audit, Git protection, documentation | Complete | 2026-12-09 | 2026-12-09 |
 | 01 | Design system, floating navbar, hero prototype | Complete (Hero & Navbar locked by owner) | 2026-12-09 | 2026-12-09 |
-| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | Awaiting owner visual approval (refinement validated; screenshot limitations documented) | 2026-12-09 | 2026-12-09 |
+| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | Technically complete; awaiting owner visual approval | 2026-12-09 | 2026-12-09 |
 | HP-B | Homepage Redesign Checkpoint B: Industries, Technology, Products | Not started | — | — |
 | HP-C | Homepage Redesign Checkpoint C: Process, FAQ, Consultation CTA, Footer | Not started | — | — |
 | HP-D | Homepage Redesign Checkpoint D: QA, Accessibility, Performance, Report | Not started | — | — |
@@ -302,4 +302,4 @@ Poppins is locally hosted and is the approved UI font. The current Checkpoint A 
 
 ---
 
-*Last updated: 2026-12-09 — Checkpoint A validated; awaiting owner visual approval*
+*Last updated: 2026-12-09 — Checkpoint A technically complete; awaiting owner visual approval*
