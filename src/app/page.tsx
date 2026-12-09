@@ -3,17 +3,16 @@ import { CustomCursor } from '@/components/ui/CustomCursor';
 import { GlassNav } from '@/components/layout/GlassNav';
 import {
   CapabilitiesSection,
-  CompanySection,
   ConsultationSection,
   FAQSection,
   ProcessSection,
-  ServicesMarquee,
-  ServicesSection,
   SiteFooter,
   TechnologySection,
-  WorkSection,
 } from '@/components/sections/HomepageSections';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { AboutSection } from '@/components/sections/AboutSection';
+import { ServicesShowcaseSection } from '@/components/sections/ServicesShowcaseSection';
+import { SelectedWorkSection } from '@/components/sections/SelectedWorkSection';
 
 export const metadata: Metadata = {
   title: "Building What's Next",
@@ -28,10 +27,9 @@ export default function HomePage() {
       <GlassNav />
       <main id="main-content">
         <HeroSection />
-        <CompanySection />
-        <WorkSection />
-        <ServicesSection />
-        <ServicesMarquee />
+        <AboutSection />
+        <ServicesShowcaseSection />
+        <SelectedWorkSection />
         <CapabilitiesSection />
         <ProcessSection />
         <TechnologySection />

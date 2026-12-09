@@ -5,6 +5,7 @@ import './homepage.css';
 import '@/styles/design-system.css';
 import '@/styles/glass-nav.css';
 import '@/styles/hero.css';
+import '@/styles/homepage-redesign.css';
 import { siteConfig } from '@/config/site';
 import { MotionProvider } from '@/components/providers/MotionProvider';
 

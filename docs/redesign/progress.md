@@ -14,7 +14,7 @@ This document tracks the state of the SEBS Labs V4 redesign project across all p
 
 **Recovery checkpoint:** Phase 01 committed locally on `redesign/futuristic-ai-v4`.
 
-**Last action:** Owner approved preserving Phase 01 hero (`HeroSection.tsx`), NEX (`RobotScene.tsx`), and floating glass navbar (`GlassNav.tsx`) verbatim, and authorized full UI/UX redesign of all homepage sections below the hero across Checkpoints A–D. Starting Checkpoint A (About, Our Services, Selected Work).
+**Last action:** Revised scope approved: preserve Phase 01 hero (`HeroSection.tsx`), NEX (`RobotScene.tsx`), and floating glass navbar (`GlassNav.tsx`) verbatim; redesign all homepage sections below the hero. Baseline hero/navbar screenshots captured before implementation. Checkpoint A implementation (About, Our Services, Selected Work) is now active; implementation will pause for owner visual approval before Checkpoint B.
 
 ---
 
@@ -249,7 +249,7 @@ The master specification requires **Poppins** as the sole UI font, replacing Bar
 |---|---|---|---|---|
 | Pre-01 | Project audit, Git protection, documentation | Complete | 2026-12-09 | 2026-12-09 |
 | 01 | Design system, floating navbar, hero prototype | Complete (Hero & Navbar locked by owner) | 2026-12-09 | 2026-12-09 |
-| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | In progress | 2026-12-09 | — |
+| HP-A | Homepage Redesign Checkpoint A: About, Services, Selected Work | Awaiting owner visual approval | 2026-12-09 | — |
 | HP-B | Homepage Redesign Checkpoint B: Industries, Technology, Products | Not started | — | — |
 | HP-C | Homepage Redesign Checkpoint C: Process, FAQ, Consultation CTA, Footer | Not started | — | — |
 | HP-D | Homepage Redesign Checkpoint D: QA, Accessibility, Performance, Report | Not started | — | — |
