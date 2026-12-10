@@ -19,18 +19,18 @@
   position: absolute;
   z-index: 0;
   top: 50%;
-  right: -6%;
-  width: 58vw;
-  height: 58vw;
-  max-width: 820px;
-  max-height: 820px;
-  transform: translateY(-50%);
+  left: 100%;
+  width: min(80vw, 1000px);
+  height: min(80vw, 1000px);
+  transform: translate(-50%, -50%);
+  --solar-tone: #FFB800;
   background: radial-gradient(
     circle,
-    rgba(37, 99, 255, 0.2) 0%,
-    rgba(23, 68, 201, 0.08) 42%,
+    color-mix(in srgb, var(--solar-tone) 20%, transparent) 0%,
+    color-mix(in srgb, var(--solar-tone) 8%, transparent) 42%,
     transparent 72%
   );
+  animation: solar-color-cycle 30s linear infinite;
   pointer-events: none;
 }
 
@@ -47,13 +47,127 @@
   pointer-events: none;
 }
 
-#home.hero--v4 .hero__robot-wrap {
+#home.hero--v4 .hero__starfield {
   position: absolute;
   z-index: 1;
-  top: 0;
-  right: 0;
-  width: 48%;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#home.hero--v4 .hero__starfield-stars {
+  position: absolute;
+  inset: -1%;
+  transform: translate3d(var(--star-parallax-x, 0px), var(--star-parallax-y, 0px), 0);
+  animation: hero-starfield-drift 72s ease-in-out infinite alternate;
+}
+
+#home.hero--v4 .hero__star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 5px rgba(238, 243, 255, 0.5);
+  opacity: var(--star-min-opacity);
+  animation: hero-star-twinkle ease-in-out infinite;
+}
+
+#home.hero--v4 .hero__star--desktop {
+  display: none;
+}
+
+#home.hero--v4 .hero__shooting-stars {
+  position: absolute;
+  inset: 0;
+}
+
+#home.hero--v4 .hero__shooting-star {
+  position: absolute;
+  width: 78px;
+  height: 1px;
+  transform: rotate(-32deg);
+  transform-origin: left center;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(238, 243, 255, 0.62), transparent);
+  animation: hero-shooting-star linear infinite;
+}
+
+#home.hero--v4 .hero__starfield.is-paused .hero__starfield-stars,
+#home.hero--v4 .hero__starfield.is-paused .hero__star,
+#home.hero--v4 .hero__starfield.is-paused .hero__shooting-star {
+  animation-play-state: paused;
+}
+
+#home.hero--v4 .hero__solar-wrap {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  --solar-tone: #FFB800;
+  animation: solar-color-cycle 30s linear infinite;
+}
+
+#home.hero--v4 .hero__sun {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 100%;
+  width: clamp(280px, 27vw, 380px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid color-mix(in srgb, var(--solar-tone) 42%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 37% 34%, rgba(255, 242, 196, 0.28) 0%, transparent 14%),
+    radial-gradient(circle at 38% 36%, color-mix(in srgb, var(--solar-tone) 70%, white) 0%, var(--solar-tone) 58%, color-mix(in srgb, var(--solar-tone) 76%, #000000) 100%);
+  box-shadow:
+    0 0 46px color-mix(in srgb, var(--solar-tone) 24%, transparent),
+    0 0 110px color-mix(in srgb, var(--solar-tone) 13%, transparent);
+}
+
+#home.hero--v4 .hero__sun::before,
+#home.hero--v4 .hero__sun::after {
+  position: absolute;
+  inset: -10%;
+  border: 1px solid color-mix(in srgb, var(--solar-tone) 35%, transparent);
+  border-radius: 50%;
+  content: '';
+}
+
+#home.hero--v4 .hero__sun::after {
+  inset: -20%;
+  opacity: 0.55;
+}
+
+#home.hero--v4 .hero-solar-system {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#home.hero--v4 .hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 132px var(--shell-gutter) 96px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+#home.hero--v4 .hero__primary {
+  width: 100%;
+  max-width: min(56%, 720px);
+  min-width: 0;
   pointer-events: auto;
 }
 
@@ -73,25 +187,6 @@
   display: block;
   width: 100%;
   height: 100%;
-}
-
-#home.hero--v4 .hero__content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 132px var(--shell-gutter) 96px;
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-
-#home.hero--v4 .hero__primary {
-  width: 100%;
-  max-width: min(56%, 720px);
-  min-width: 0;
-  pointer-events: auto;
 }
 
 #home.hero--v4 .hero__eyebrow {
@@ -236,9 +331,6 @@
     font-size: clamp(46px, 4.9vw, 64px);
   }
 
-  #home.hero--v4 .hero__robot-wrap {
-    width: 46%;
-  }
 }
 
 /* Tablet Portrait (768px - 1023px) & Compact Laptop (1024px) */
@@ -249,12 +341,6 @@
 
   #home.hero--v4 .hero__title {
     font-size: clamp(36px, 4.4vw, 52px);
-  }
-
-  #home.hero--v4 .hero__robot-wrap {
-    width: 45%;
-    right: -2%;
-    opacity: 0.92;
   }
 
   #home.hero--v4 .hero__content {
@@ -272,27 +358,30 @@
   }
 
   #home.hero--v4 .hero__bg-glow {
-    top: 28%;
-    right: 50%;
-    transform: translate(50%, -50%);
-    width: 85vw;
-    height: 85vw;
+    display: none;
   }
 
-  #home.hero--v4 .hero__robot-wrap {
+  #home.hero--v4 .hero__solar-wrap {
     position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
+    order: 2;
+    inset: auto;
     width: 100%;
-    height: clamp(270px, 42svh, 380px);
-    margin-top: 76px;
+    height: clamp(230px, 30svh, 300px);
+    margin-top: 12px;
     opacity: 1;
   }
 
+  #home.hero--v4 .hero__sun {
+    width: clamp(230px, 65vw, 300px);
+  }
+
   #home.hero--v4 .hero__content {
-    padding: 8px var(--shell-gutter) 44px;
-    align-items: flex-end;
+    order: 1;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 112px var(--shell-gutter) 20px;
+    align-items: stretch;
   }
 
   #home.hero--v4 .hero__primary {
@@ -328,15 +417,22 @@
     justify-content: center;
   }
 
+  #home.hero--v4 .hero__shooting-star:nth-child(3) {
+    display: none;
+  }
+
   #home.hero--v4 .hero__scroll-hint {
     display: none;
   }
 }
 
 @media (max-width: 380px) {
-  #home.hero--v4 .hero__robot-wrap {
-    height: clamp(220px, 36svh, 300px);
-    margin-top: 72px;
+  #home.hero--v4 .hero__solar-wrap {
+    height: clamp(210px, 27svh, 260px);
+  }
+
+  #home.hero--v4 .hero__sun {
+    width: clamp(210px, 68vw, 260px);
   }
 
   #home.hero--v4 .hero__title {
@@ -348,6 +444,113 @@
   #home.hero--v4,
   #home.hero--v4 .hero__scroll-line {
     transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+@property --solar-tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #FFB800;
+}
+
+#home.hero--v4 .solar-system-svg {
+  --solar-parallax-x: 0px;
+  --solar-parallax-y: 0px;
+}
+
+#home.hero--v4 .solar-system-parallax {
+  transform: translate(var(--solar-parallax-x, 0px), var(--solar-parallax-y, 0px));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes solar-color-cycle {
+  0%, 100% { --solar-tone: #FFB800; }
+  16.666% { --solar-tone: #FF783E; }
+  33.333% { --solar-tone: #F45BAA; }
+  50% { --solar-tone: #9B65FF; }
+  66.666% { --solar-tone: #2563FF; }
+  83.333% { --solar-tone: #38D9E6; }
+}
+
+@keyframes hero-star-twinkle {
+  0%, 100% { opacity: var(--star-min-opacity); }
+  50% { opacity: var(--star-max-opacity); }
+}
+
+@keyframes hero-starfield-drift {
+  from { transform: translate(-0.4%, -0.3%); }
+  to { transform: translate(0.4%, 0.3%); }
+}
+
+@keyframes hero-shooting-star {
+  0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-32deg); }
+  92% { opacity: 0.58; }
+  100% { opacity: 0; transform: translate(180px, 115px) rotate(-32deg); }
+}
+
+#home.hero--v4 .solar-planet-float {
+  animation-name: solar-planet-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes solar-planet-float {
+  0%, 100% { transform: translateY(-2.5px); }
+  50% { transform: translateY(2.5px); }
+}
+
+#home.hero--v4 .solar-planet-scale {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#home.hero--v4 .solar-moon-orbit {
+  animation-name: solar-moon-rotate;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes solar-moon-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#home.hero--v4 .hero__solar-wrap.is-paused,
+#home.hero--v4 .solar-system-svg.is-paused .solar-planet-float,
+#home.hero--v4 .solar-system-svg.is-paused .solar-moon-orbit {
+  animation-play-state: paused;
+}
+
+@media (min-width: 811px) {
+  #home.hero--v4 .hero__star--desktop {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home.hero--v4 .hero__starfield-stars {
+    animation: none !important;
+  }
+
+  #home.hero--v4 .hero__star,
+  #home.hero--v4 .hero__shooting-star {
+    animation: none !important;
+  }
+
+  #home.hero--v4 .hero__shooting-star {
+    display: none;
+  }
+
+  #home.hero--v4 .solar-system-parallax {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #home.hero--v4 .hero__solar-wrap,
+  #home.hero--v4 .hero__bg-glow,
+  #home.hero--v4 .solar-planet-float,
+  #home.hero--v4 .solar-moon-orbit {
     animation: none !important;
   }
 }
