@@ -3,57 +3,54 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-const root = process.cwd();
+const read = (file) => fs.readFileSync(path.resolve(file), 'utf8');
 
-test('locked Option B color tokens are preserved in design-tokens.ts and globals.css', () => {
-  const tokensSource = fs.readFileSync(path.join(root, 'src/config/design-tokens.ts'), 'utf8');
-  const globalsSource = fs.readFileSync(path.join(root, 'src/app/globals.css'), 'utf8');
+test('global CSS owns the enterprise palette and exposes it to Tailwind', () => {
+  const globals = read('src/app/globals.css');
 
-  for (const hex of ['#000000', '#2563FF', '#1744C9', '#050B19', '#EEF3FF', '#FFFFFF', '#111111']) {
-    assert.ok(tokensSource.includes(hex), `Expected design-tokens.ts to contain ${hex}`);
-    assert.ok(globalsSource.includes(hex), `Expected globals.css to contain ${hex}`);
+  for (const hex of ['#000000', '#080808', '#111111', '#161616', '#FFFFFF', '#A1A1AA', '#71717A', '#DCFF50', '#7C3AED', '#262626']) {
+    assert.ok(globals.includes(hex), `Expected global CSS to contain ${hex}`);
   }
+  assert.match(globals, /--color-border-purple:\s*var\(--enterprise-purple-border\)/);
 });
 
-test('local Poppins WOFF2 font weights 400-700 and license exist and layout configures Poppins', () => {
-  const fontDir = path.join(root, 'src/app/fonts/poppins');
-  for (const file of [
-    'Poppins-400.woff2',
-    'Poppins-500.woff2',
-    'Poppins-600.woff2',
-    'Poppins-700.woff2',
-    'LICENSE-Poppins-OFL.txt',
+test('the global layout and typography lab use locally hosted Geist', () => {
+  const layout = read('src/app/layout.tsx');
+  assert.match(layout, /Geist-Latin\.woff2/);
+  assert.match(layout, /className=\{geist\.variable\}/);
+  assert.ok(fs.existsSync('src/app/fonts/geist/Geist-Latin.woff2'));
+  assert.ok(fs.existsSync('src/app/fonts/geist/OFL.txt'));
+
+  const lab = read('src/app/lab/typography/page.tsx');
+  assert.match(lab, /Geist type study/);
+  assert.doesNotMatch(lab, /next\/font|font-poppins/);
+});
+
+test('enterprise navigation includes the requested links and existing consultation destination', () => {
+  const nav = read('src/components/layout/EnterpriseNav.tsx');
+  for (const label of ['SEBS LABS', 'Home', 'About', 'Services', 'Contact', 'Build With Us']) {
+    assert.ok(nav.includes(label), `Missing nav item ${label}`);
+  }
+  assert.match(nav, /href="\/#consultation"/);
+  assert.match(nav, /aria-expanded=\{isOpen\}/);
+  assert.match(nav, /label: 'Insights', href: '\/insights'/);
+  assert.doesNotMatch(nav, /label: '(Products|Solutions|Industries|Careers)'/);
+  assert.ok(fs.existsSync('src/app/careers/page.tsx'));
+  assert.ok(fs.existsSync('src/app/insights/page.tsx'));
+});
+
+test('the enterprise hero uses the approved copy, working anchors and no animated objects', () => {
+  const hero = read('src/components/sections/HeroSection.tsx');
+  for (const copy of [
+    'YOUR TECHNOLOGY PARTNER',
+    'Technology for enterprises',
+    'Intelligent software, AI and infrastructure solutions built for modern businesses.',
+    'Build With Us',
+    'Explore Services',
   ]) {
-    assert.ok(fs.existsSync(path.join(fontDir, file)), `Missing font asset ${file}`);
+    assert.ok(hero.replace(/\s+/g, ' ').includes(copy), `Missing hero copy ${copy}`);
   }
-
-  const layoutSource = fs.readFileSync(path.join(root, 'src/app/layout.tsx'), 'utf8');
-  assert.ok(layoutSource.includes("Poppins-400.woff2"));
-  assert.ok(layoutSource.includes("Poppins-700.woff2"));
-  assert.ok(!layoutSource.includes('BarlowCondensed'));
-  assert.ok(!layoutSource.includes('Inter'));
-});
-
-test('homepage sections avoid pure white section backgrounds', () => {
-  const homepageCss = fs.readFileSync(path.join(root, 'src/app/homepage.css'), 'utf8');
-  assert.ok(!/\.process-section,\s*\.faq-section\s*\{\s*background:\s*var\(--sebs-white\)/m.test(homepageCss));
-  assert.ok(homepageCss.includes('background: var(--sebs-blue-white);'));
-});
-
-test('GlassNav includes all required navigation labels and temporary route handling', () => {
-  const navSource = fs.readFileSync(path.join(root, 'src/components/layout/GlassNav.tsx'), 'utf8');
-  for (const label of ['SEBS Labs', 'Home', 'About', 'Products', 'Insights', 'Careers', 'Contact', 'Build With Us']) {
-    assert.ok(navSource.includes(label), `Missing nav item ${label}`);
-  }
-});
-
-test('HeroSection includes approved headline, description, CTAs, and static fallback', () => {
-  const heroSource = fs.readFileSync(path.join(root, 'src/components/sections/HeroSection.tsx'), 'utf8');
-  assert.ok(heroSource.includes('We build technology'));
-  assert.ok(heroSource.includes('beyond imagination.'));
-  assert.ok(heroSource.includes('Transforming ambitious ideas into intelligent software and extraordinary digital experiences.'));
-  assert.ok(heroSource.includes('Build With Us'));
-  assert.ok(heroSource.includes('Explore Our Capabilities'));
-  assert.ok(heroSource.includes('href="#services"'));
-  assert.ok(heroSource.includes('StaticNexFallback'));
+  assert.match(hero, /href="#consultation"/);
+  assert.match(hero, /href="#services"/);
+  assert.doesNotMatch(hero, /SolarSystem|Starfield|RobotScene|gsap|use client/);
 });

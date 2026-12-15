@@ -1,0 +1,49 @@
+Compare n8n, Make and Zapier against one real workflow. Evaluate how each handles integrations, credentials, exceptions, usage and team ownership. The right choice depends on operational fit and provider terms at the time of purchase.
+
+## Compare using one representative workflow
+
+Use a common scenario such as accepting a web form, writing an approved record and notifying an operations queue. Build an ordinary case and a failed case in each tool. Record setup effort, how credentials are scoped and how an operator finds a failed run.
+
+Do not compare platforms by their connector counts alone. Check the precise actions needed, the permissions users must grant and how the tool handles a provider error. The connector you need may have limits unrelated to the automation platform itself.
+
+## Work backwards from failures
+
+Read official product documentation on failed runs and recovery. n8n documents error workflows. Make describes error handling for scenarios. Zapier documents custom error handling for applicable workflows. These features are useful only if a team can use them to find the original record and decide whether a retry is safe.
+
+Create a controlled failure such as an expired sandbox credential. Check whether the operator can see enough detail without exposing secrets. Then simulate a partial write and verify how the workflow tracks the resulting record. Document which recovery steps would need manual approval.
+
+## Compare operational ownership
+
+Ask who will maintain integrations, respond to failures and move the automation between environments. A managed service can reduce infrastructure maintenance, while a self-managed deployment requires people responsible for patching, backup and monitoring. Verify current hosting options, plans and licence requirements directly with vendors.
+
+Compare how the tool stores execution data and who can view or export it. Test separate development and live credentials. Check whether support staff can troubleshoot without gaining access to customer data outside their role.
+
+## Evaluate total cost for your own usage
+
+Estimate normal and peak runs with realistic branches and failed attempts. Check current provider billing units and plan limits instead of assuming a task, operation or execution is equivalent across tools. Add maintenance hours, hosting where applicable and time spent reviewing errors.
+
+Document the reason for your decision. A team with simple integrations might prioritize easier handover. A team working across several internal systems might put more weight on deployment control and testability. Revisit the choice if workflow volume or governance requirements change.
+
+<Table>
+<caption>What to verify in a workflow-platform trial</caption>
+<thead><tr><th scope="col">Platform</th><th scope="col">Pilot check</th></tr></thead>
+<tbody>
+<tr><th scope="row">n8n</th><td>Test an error workflow and decide who owns hosting and credentials.</td></tr>
+<tr><th scope="row">Make</th><td>Test scenario error handling and whether operators can recover a partial run.</td></tr>
+<tr><th scope="row">Zapier</th><td>Test the needed connector actions and recovery options for the expected plan.</td></tr>
+</tbody>
+</Table>
+
+## Run a small procurement trial
+
+Have the same person implement a short process in each tool and ask a different operator to troubleshoot it. For example, take an approved request, enrich it with a reference lookup and write a record to an internal service. Use a synthetic dataset with missing fields and duplicate events. Note how much of the recovery is visible in the interface and how much requires knowledge that only the builder has.
+
+Check both ends of a failure. If an external action timed out, does the platform know whether the action actually completed? Who can check the external system and resolve the ambiguity? A tool that shows failure clearly may still need the workflow designer to add a request ID, retry policy and reconciliation step.
+
+### Ask questions that affect ongoing cost
+
+Does the team need separate environments and who can manage them? What is the expected volume when traffic peaks, including retries and branched steps? Which diagnostic details are available to the support team and for how long? Confirm vendor limits directly for the plan under consideration. Use one model for expected work and one for unusual events to test your budget.
+
+### What if the tools all support the same connectors?
+
+Compare the exact operation you need, how much data it moves and how error handling works. A connector may support creating a record but lack a needed update or lookup. If all candidates meet the technical need, compare day-to-day ownership and the ease of handing over to another person. Record how you would export workflows, credentials references and execution evidence if you switch tools later.

@@ -1,0 +1,97 @@
+.technology-ecosystem { background: #000; text-align: center; }
+.technology-ecosystem .section-heading__description { margin-inline: auto; }
+.technology-ecosystem__art {
+  margin-top: var(--heading-content-gap);
+  background: radial-gradient(ellipse at center, rgb(76 29 149 / 0.19), transparent 74%);
+}
+.technology-ecosystem__row {
+  --logo-size: calc(100cqw / 6);
+  --logo-duration: 104s;
+  container-type: inline-size;
+  overflow: hidden;
+  position: relative;
+}
+.technology-ecosystem__row + .technology-ecosystem__row { --logo-duration: 95s; margin-top: 8px; }
+.technology-ecosystem__row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #000, transparent 8%, transparent 92%, #000);
+}
+.technology-ecosystem__track { display: flex; width: max-content; animation: ecosystem-loop var(--logo-duration) linear infinite; }
+.technology-ecosystem__row + .technology-ecosystem__row .technology-ecosystem__track { animation-direction: reverse; }
+.technology-ecosystem__logos { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.technology-ecosystem__logos li {
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: clamp(66px, 8vw, 96px);
+  padding-inline: clamp(9px, 1.8vw, 31px);
+}
+.technology-ecosystem__mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-areas: 'mark';
+  align-items: center;
+  width: min(100%, 148px);
+  transition: transform var(--hover-duration) var(--ease-out);
+}
+.technology-ecosystem__mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -14px -10px;
+  background: radial-gradient(ellipse, rgb(124 58 237 / .28), transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--hover-duration) var(--ease-out);
+}
+.technology-ecosystem__logos li:hover .technology-ecosystem__mark::before { opacity: 1; }
+.technology-ecosystem__mark img {
+  grid-area: mark;
+  width: 100%;
+  height: clamp(30px, 4.5vw, 51px);
+  object-fit: contain;
+  transition: opacity var(--hover-duration) var(--ease-out);
+}
+.technology-ecosystem__mark .technology-ecosystem__color { opacity: 0; }
+[data-logo='odoo']:hover img:not(.technology-ecosystem__color),
+.technology-ecosystem__marquee:focus-visible [data-logo='odoo'] img:not(.technology-ecosystem__color) { opacity: 0; }
+[data-logo='odoo']:hover .technology-ecosystem__color,
+.technology-ecosystem__marquee:focus-visible [data-logo='odoo'] .technology-ecosystem__color { opacity: 1; }
+.technology-ecosystem__logos li:hover .technology-ecosystem__mark { transform: scale(1.07); }
+[data-logo='aruba'] .technology-ecosystem__mark,
+[data-logo='huawei'] .technology-ecosystem__mark,
+[data-logo='red-hat'] .technology-ecosystem__mark,
+[data-logo='fortinet'] .technology-ecosystem__mark {
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #eee;
+}
+[data-logo='aruba'] img,
+[data-logo='huawei'] img,
+[data-logo='red-hat'] img,
+[data-logo='fortinet'] img { height: clamp(22px, 2.8vw, 34px); }
+[data-logo='hp'] .technology-ecosystem__mark {
+  width: clamp(32px, 4.5vw, 52px);
+  aspect-ratio: 1;
+  padding: clamp(1.25px, 0.16vw, 2px);
+  border-radius: 50%;
+  background: #fff;
+}
+[data-logo='hp'] img { height: auto; }
+.technology-ecosystem__marquee:is(:hover, :focus-within) .technology-ecosystem__track,
+.technology-ecosystem__marquee[data-paused='true'] .technology-ecosystem__track,
+.technology-ecosystem[data-motion-visible='false'] .technology-ecosystem__track { animation-play-state: paused; }
+@keyframes ecosystem-loop { to { transform: translateX(-50%); } }
+@media (max-width: 1023px) { .technology-ecosystem__row { --logo-size: calc(100cqw / 4.5); } }
+@media (max-width: 599px) { .technology-ecosystem__row { --logo-size: calc(100cqw / 2.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .technology-ecosystem__track { width: 100%; animation: none; }
+  .technology-ecosystem__logos { width: 100%; flex-wrap: wrap; justify-content: center; }
+  .technology-ecosystem__logos[aria-hidden], .technology-ecosystem__row::after { display: none; }
+  .technology-ecosystem__mark, .technology-ecosystem__mark::before, .technology-ecosystem__mark img { transition: none; }
+  .technology-ecosystem__logos li:hover .technology-ecosystem__mark { transform: none; }
+}

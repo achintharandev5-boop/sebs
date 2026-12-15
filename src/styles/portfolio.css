@@ -1,0 +1,205 @@
+.portfolio {
+  --portfolio-gap: var(--card-gap);
+  --portfolio-edge: max(var(--enterprise-gutter), calc((100% - var(--enterprise-container)) / 2));
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 26%, rgb(124 58 237 / 0.075), transparent 67%), var(--enterprise-black);
+}
+
+.portfolio__header {
+  margin-bottom: var(--heading-content-gap);
+  text-align: center;
+}
+
+.portfolio__track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--portfolio-gap) - 40px) / 3);
+  gap: var(--portfolio-gap);
+  margin: 0;
+  padding: 6px var(--portfolio-edge);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--portfolio-edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  cursor: grab;
+}
+
+.portfolio__track:focus-visible {
+  outline-offset: -3px;
+}
+
+.portfolio__track:is([data-dragging], [data-scrubbing]) {
+  scroll-snap-type: none;
+}
+
+.portfolio__track[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.portfolio__slide,
+.portfolio__reveal {
+  display: grid;
+  min-width: 0;
+}
+
+.portfolio__slide {
+  scroll-snap-align: start;
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: clip;
+}
+
+.portfolio-card__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--enterprise-purple-border);
+  background: var(--enterprise-secondary);
+}
+
+.portfolio-card__image img {
+  object-fit: contain;
+  transition: transform 300ms var(--ease-out);
+}
+
+.portfolio-card__body {
+  padding: var(--card-padding);
+}
+
+.portfolio-card__category {
+  margin: 6px 0 0;
+  color: var(--enterprise-purple-light);
+}
+
+.portfolio-card__heading,
+.portfolio-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.portfolio-card__heading h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-card__heading .portfolio-card__open {
+  flex: none;
+  border-color: transparent;
+  background: transparent;
+  color: var(--enterprise-muted);
+}
+
+.portfolio-card__heading .portfolio-card__open:is(:hover, :focus-visible) {
+  color: var(--enterprise-accent);
+}
+
+.portfolio-card__description {
+  margin: 6px 0 0;
+}
+
+.portfolio__progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--portfolio-gap);
+  color: var(--enterprise-muted);
+  margin-top: 12px;
+}
+
+.portfolio__progress input {
+  --portfolio-fill: calc(7% + var(--portfolio-progress, 0%) * 0.93);
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: linear-gradient(90deg, var(--enterprise-accent) var(--portfolio-fill), var(--enterprise-border) var(--portfolio-fill)) center / 100% 2px no-repeat;
+  cursor: ew-resize;
+}
+
+.portfolio__progress input:disabled {
+  visibility: hidden;
+}
+
+.portfolio__progress input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  appearance: none;
+  border: 0;
+  background: transparent;
+}
+
+.portfolio__progress input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.portfolio-dialog {
+  inset: 0;
+  width: min(620px, calc(100% - 2 * var(--enterprise-gutter)));
+  max-height: min(85dvh, 640px);
+  margin: auto;
+  padding: var(--card-padding);
+  border: 1px solid var(--enterprise-purple-border);
+  border-radius: var(--card-radius);
+  background: var(--enterprise-dark);
+  color: var(--enterprise-white);
+  overscroll-behavior: contain;
+}
+
+.portfolio-dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+.portfolio-dialog p {
+  margin: 12px 0 0;
+}
+
+.portfolio-dialog__category {
+  color: var(--enterprise-muted);
+}
+
+.portfolio-dialog__highlights {
+  margin: 16px 0;
+  padding-inline-start: 20px;
+  color: var(--enterprise-muted);
+  list-style: disc;
+}
+
+@media (max-width: 1199px) {
+  .portfolio__track {
+    grid-auto-columns: calc((100% - var(--portfolio-gap)) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio {
+    --portfolio-gap: 16px;
+  }
+
+  .portfolio__track {
+    grid-auto-columns: calc(100% - 18px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-card:is(:hover, :focus-within) .portfolio-card__image img {
+    transform: scale(1.03);
+  }
+
+  .portfolio-card:is(:hover, :focus-within) .portfolio-card__open svg {
+    transform: translate(2px, -2px);
+  }
+}

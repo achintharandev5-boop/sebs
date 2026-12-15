@@ -1,43 +1,33 @@
-import type { Metadata } from 'next';
-import { CustomCursor } from '@/components/ui/CustomCursor';
-import { GlassNav } from '@/components/layout/GlassNav';
-import {
-  CapabilitiesSection,
-  ConsultationSection,
-  FAQSection,
-  ProcessSection,
-  SiteFooter,
-  TechnologySection,
-} from '@/components/sections/HomepageSections';
+import { homeDescription, homeTitle, pageMetadata } from '@/lib/seo/metadata';
+import { JsonLd, pageGraph } from '@/lib/seo/structured-data';
+import { canonicalUrl } from '@/config/seo-origin.mjs';
+import { ConsultationSection } from '@/components/sections/ConsultationSection';
+import { SiteFooter } from '@/components/sections/SiteFooter';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesShowcaseSection } from '@/components/sections/ServicesShowcaseSection';
-import { SelectedWorkSection } from '@/components/sections/SelectedWorkSection';
+import { PortfolioSection } from '@/components/sections/PortfolioSection';
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
+import { TechnologyEcosystem } from '@/components/sections/TechnologyEcosystem';
 
-export const metadata: Metadata = {
-  title: "Building What's Next",
-  description:
-    'We build intelligent software, digital experiences and technology solutions for ambitious businesses.',
-};
+export const metadata = pageMetadata({ path: '/', title: homeTitle, description: homeDescription, omitCanonical: true });
 
 export default function HomePage() {
   return (
     <>
-      <a className="skip-to-content" href="#main-content">Skip to content</a>
-      <GlassNav />
-      <main id="main-content">
+      {/* Next metadata normalizes bare origins without a slash. React hoists this exact canonical into the head. */}
+      <link rel="canonical" href={canonicalUrl('/')} />
+      <main id="main-content" tabIndex={-1}>
+        <JsonLd graph={pageGraph('/', 'Technology for enterprises.')} />
         <HeroSection />
         <AboutSection />
         <ServicesShowcaseSection />
-        <SelectedWorkSection />
-        <CapabilitiesSection />
-        <ProcessSection />
-        <TechnologySection />
-        <FAQSection />
+        <TechnologyEcosystem />
+        <PortfolioSection />
+        <TestimonialsSection />
         <ConsultationSection />
       </main>
       <SiteFooter />
-      <CustomCursor />
     </>
   );
 }

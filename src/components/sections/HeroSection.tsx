@@ -1,131 +1,86 @@
-'use client';
+import { WordReveal } from './WordReveal';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import { EnterpriseCta } from '@/components/ui/EnterpriseCta';
+import { MotionSection } from './MotionSection';
+import { HeroMarquee } from './HeroMarquee';
 
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { HeroStarfield } from '@/components/hero/HeroStarfield';
-import { SolarSystem2D } from '@/components/hero/SolarSystem2D';
-
-gsap.registerPlugin(ScrollTrigger);
+const technologies = [
+  ['Next.js', 'technology/nextjs.svg', true],
+  ['React', 'technology/react.svg', true],
+  ['TypeScript', 'technology/typescript.svg', true],
+  ['Node.js', 'technology/nodejs.svg', true],
+  ['Tailwind CSS', 'technology/tailwindcss.svg', true],
+  ['Odoo', 'ecosystem/odoo-color.webp', false, 82],
+  ['n8n', 'technology/n8n.svg', true],
+  ['Google Cloud', 'ecosystem/google-cloud.webp', true],
+  ['Microsoft', 'ecosystem/microsoft.webp'],
+  ['Microsoft Azure', 'technology/microsoft-azure.svg', true],
+  ['Amazon Web Services (AWS)', 'ecosystem/aws.svg', false, 46],
+  ['OpenAI', 'ecosystem/openai.svg', false, 63],
+  ['LangChain', 'ecosystem/langchain.svg'],
+  ['Snowflake', 'ecosystem/snowflake.webp', false, 110],
+  ['HPE', 'ecosystem/hpe.svg'],
+  ['HPE Aruba Networking', 'ecosystem/aruba.webp'],
+  ['Dell Technologies', 'ecosystem/dell.webp'],
+  ['Cisco', 'ecosystem/cisco.webp', false, 53],
+  ['Grandstream', 'ecosystem/grandstream.webp'],
+  ['Huawei', 'ecosystem/huawei.webp'],
+  ['Red Hat', 'ecosystem/red-hat.webp'],
+  ['HP', 'ecosystem/hp.webp', false, 28],
+  ['Sophos', 'ecosystem/sophos.webp'],
+  ['Fortinet', 'ecosystem/fortinet.webp'],
+  ['Dahua Technology', 'ecosystem/dahua.webp', false, 101],
+  ['EZVIZ', 'ecosystem/ezviz.webp', false, 110],
+  ['Hikvision', 'ecosystem/hikvision.svg'],
+] as const;
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  // GSAP cinematic scroll parallax (disabled when reduced-motion is enabled)
-  useEffect(() => {
-    if (prefersReducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      if (glowRef.current) {
-        gsap.to(glowRef.current, {
-          yPercent: 18,
-          scale: 1.08,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-
-      if (contentRef.current) {
-        gsap.to(contentRef.current, {
-          y: -36,
-          opacity: 0.72,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
   return (
-    <section
-      ref={sectionRef}
-      className="hero hero--v4"
-      id="home"
-      aria-labelledby="hero-title"
-    >
-      <div ref={glowRef} className="hero__bg-glow" aria-hidden="true" />
-      <div className="hero__bg-vignette" aria-hidden="true" />
-      <HeroStarfield />
-
-      <div className="hero__solar-wrap" aria-hidden="true">
-        <div className="hero__sun" />
-        <SolarSystem2D className="hero-solar-system" />
-      </div>
-
-      <div ref={contentRef} className="hero__content">
-        <div className="hero__primary">
-          <p className="hero__eyebrow">
-            <span className="hero__eyebrow-dot" aria-hidden="true" />
-            Engineering the future of technology
-          </p>
-
-          <motion.h1
-            id="hero-title"
-            className="hero__title"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-          >
-            We build technology{' '}
-            <span className="hero__title-accent">beyond imagination.</span>
-          </motion.h1>
-
-          <motion.p
-            className="hero__description"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-          >
-            Transforming ambitious ideas into intelligent software and extraordinary digital experiences.
-          </motion.p>
-
-          <motion.div
-            className="hero__ctas"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.32 }}
-          >
-            <MagneticButton href="#consultation" variant="primary" size="lg">
-              Build With Us
-              <ArrowUpRight aria-hidden="true" size={17} strokeWidth={2} data-icon-direction="diagonal" />
-            </MagneticButton>
-
-            <Button href="#services" variant="secondary" size="lg">
-              Explore Our Capabilities
-              <ArrowDown aria-hidden="true" size={17} strokeWidth={2} data-icon-direction="down" />
-            </Button>
-          </motion.div>
+    <MotionSection className="enterprise-hero" id="home" aria-labelledby="hero-title">
+      <div className="enterprise-shell enterprise-hero__content">
+        <p className="enterprise-eyebrow enterprise-hero__eyebrow">YOUR TECHNOLOGY PARTNER</p>
+        <h1 className="type-hero enterprise-hero__title" id="hero-title">
+          <WordReveal text="Technology for enterprises" suffix={<span>.</span>} />
+        </h1>
+        <p className="type-description enterprise-hero__description">
+          Intelligent software, AI and infrastructure solutions built for modern businesses.
+        </p>
+        <div className="enterprise-hero__actions">
+          <EnterpriseCta href="#consultation" measure="build_with_us">
+            Build With Us
+            <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+          </EnterpriseCta>
+          <EnterpriseCta href="#services" variant="secondary">
+            Explore Services
+            <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+          </EnterpriseCta>
         </div>
+        <HeroMarquee>
+          <div className="enterprise-hero__technology-track">
+            {[false, true].map((duplicate) => (
+              <ul
+                className="enterprise-hero__technology-list"
+                key={String(duplicate)}
+                aria-hidden={duplicate || undefined}
+              >
+                {technologies.map(([name, logo, showLabel, width = 116]) => (
+                  <li key={name}>
+                    <Image
+                      unoptimized
+                      src={`/images/${logo}`}
+                      width={showLabel ? 22 : width}
+                      height={showLabel ? 22 : 28}
+                      alt={duplicate ? '' : `${name} logo`}
+                    />
+                    {showLabel && <span aria-hidden="true">{name}</span>}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </HeroMarquee>
       </div>
-
-      <motion.div
-        className="hero__scroll-hint"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.9 }}
-        aria-hidden="true"
-      >
-        <span className="hero__scroll-line" />
-      </motion.div>
-    </section>
+    </MotionSection>
   );
 }

@@ -1,0 +1,257 @@
+[
+  {
+    "route": "/insights",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "footer-ambient",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "footer-ambient",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "footer-ambient",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  }
+]

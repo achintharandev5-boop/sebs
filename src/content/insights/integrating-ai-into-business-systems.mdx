@@ -1,0 +1,39 @@
+Integrating AI begins with an approved workflow, a known source of truth and a narrow system interface. Test the integration with representative data, clear permissions and an exception path before allowing it to write to business records.
+
+## Start with the workflow and its owners
+
+Choose a single flow such as intake, classification or search. Walk through the current process with the people who use it. Record which application holds the authoritative record, which stages require approval and where the work slows down.
+
+Include operations and IT when deciding how to handle exceptions. A draft that can be corrected in the interface is different from an incorrect update that propagates into finance. Agree what happens when the model, source system or permissions service is unavailable.
+
+## Connect through a documented boundary
+
+Use the narrowest vendor-supported interface that can complete the task. A read-only product catalogue tool can start with a small set of fields. It should return a record identifier and status that can be applied consistently across requests.
+
+Version the contract and distinguish skipped, failed and duplicate requests. When two applications represent the same concept differently, write down the mapping. For example, an “active” customer in sales and an “eligible” account in finance may not describe the same thing. The integration should not let the model decide which definition is authoritative.
+
+## Test a proposal before enabling writes
+
+In a proposed order-checking workflow, the model might highlight incomplete shipping details. Let it suggest corrections first. Human operators can review how the proposal was derived and report errors. Once validation is reliable, a restricted write interface can update approved fields with an audit record.
+
+Test representative edge cases such as repeated events, timeout and access removal. A retry should not create a second order. Client credentials or API keys belong in managed server configuration and should never be passed into prompts or displayed in logs.
+
+## Plan ongoing operation
+
+Define who updates the rules when the source application changes. Monitor the age and volume of exceptions, provider errors, costs and downstream corrections. Add a way to disable the integration independently if the model or data quality changes.
+
+### What if the application has no API?
+
+A vendor-supported export can be workable for jobs that allow delay. Verify access, update cadence and reconciliation. If near-real-time changes are required, confirm the vendor supports an approved integration before estimating the project.
+
+## Document which system owns changes
+
+Draw the route from the original business request to the system that will accept the final change. List the identifiers passed at each step. If an order is revised in the CRM, decide whether that revision can overwrite a newer change in finance. Do not rely on a model to settle conflicting updates. Require an authoritative rule that both system owners can explain.
+
+Build two test cases around that rule. In the first, the AI correctly suggests a change and an authorized user approves it. In the second, an earlier update arrives after a later one. Verify that a stale proposal is rejected or escalated. A reliable integration should let the team trace why a record was skipped or changed.
+
+### Decide what can be logged and replayed
+
+Operators need enough evidence to trace a failed request, but logs should not collect unnecessary personal data. Keep source record identifiers, a permitted summary and an error category where appropriate. If a team needs to replay a request, define which checks must run again. An employee may lose permission between the original request and the replay.
+
+Review failure reports with the people responsible for the source system. A classification model cannot solve a missing customer identifier or a broken import. Tracking the difference helps teams improve the interface and avoid assigning every failure to the AI provider.

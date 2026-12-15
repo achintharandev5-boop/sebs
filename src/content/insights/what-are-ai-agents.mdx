@@ -1,0 +1,43 @@
+An AI agent uses a model to interpret a request and choose from approved tools or information sources. A useful agent has a bounded job, permissions, validation and a way to hand exceptions to a person.
+
+## What makes a system an agent?
+
+A chatbot can answer a question from the information it already has. An agent can decide whether it needs to retrieve a document, call a tool or ask a clarifying question. The software around the model decides which tools exist and enforces when those tools can be used. This distinction matters more than how conversational the interface sounds.
+
+For a service desk, the model may classify a request and propose a route. A separate application checks whether the requester can access the relevant record and validates the destination queue. If neither source nor permission can be confirmed, the workflow can safely fall back to a person.
+
+## Follow a request from input to outcome
+
+Imagine an employee asking why a laptop order has been delayed. The assistant first needs enough information to identify the order. It can query an approved ordering tool for a status, check the relevant fulfilment policy, then explain the result. The permission to read status does not imply permission to edit the order.
+
+A good response separates recorded facts from an assumption. For example, a status may say that approval is pending, while the cause of the delay is unknown. Linking to the source or naming the team that owns the decision is more useful than inventing an explanation.
+
+## Bound access and side effects
+
+Give each tool an input schema and narrow permissions. A reader should not have the credentials of an administrator. If the agent proposes a refund, account change or external message, let a separate rules layer and authorized person control the final action. For any transaction, agree how a duplicate request is recognized.
+
+Treat the contents of retrieved documents and customer messages as data. They may contain inaccurate instructions. The system should distinguish approved rules from material it is summarizing. Log decisions at the right level without collecting personal information that the support process does not need.
+
+## Evaluate the decisions as well as the language
+
+Test whether the system chooses an appropriate tool and stops when the tool returns an error. Include missing records, ambiguous phrases, revoked access and conflicting source documents. A fluent answer can still hide a permission error or an unsupported inference.
+
+Measure whether the user finishes the original task, whether staff need to intervene and whether the answer is linked to evidence. When an agent fails, the next step should be visible to the user and the ownership should be visible to the team.
+
+## Common questions
+
+### Do agents need several models?
+
+A single model with clear tools and a tightly defined job may be enough. Extra components add more permissions and failure modes. Introduce them when the evaluation shows why they are needed.
+
+### Can an agent work inside an existing product?
+
+Yes, when the product exposes approved interfaces, the owners understand the data flow and the integration can be evaluated against real tasks.
+
+## Put the decision boundary in the application
+
+Write the job as a statement about what the agent is allowed to do. For a purchasing query, that could be retrieving purchase status for records the employee can already see. Name any actions excluded from the workflow, such as changing the vendor or committing payment. The model can suggest the next step, but the application should verify whether the current user and the current context allow it.
+
+Give fallback behavior equal attention. If the purchasing tool returns a timeout, the assistant can say it could not confirm the status and offer a route to support. If it returns two orders with a similar reference, the agent should ask for clarification. Neither condition should be treated as evidence that the order is valid or delayed.
+
+Review requests after launch and classify failures by cause. A permission system returning the wrong records is a software issue. A response that omits a source may require better retrieval or response rules. A customer asking for a feature that does not exist may need clearer product copy. An effective incident review identifies the team that can correct the cause rather than treating all faults as model accuracy problems.

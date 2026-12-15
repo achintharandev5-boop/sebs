@@ -1,0 +1,232 @@
+.about-page__hero {
+  padding-bottom: var(--section-space);
+}
+
+.about-page__intro,
+.about-page__heading,
+.about-page__careers-card {
+  text-align: center;
+}
+
+.about-page__intro-description {
+  max-width: 68ch;
+  margin: var(--heading-content-gap) auto 0;
+}
+
+.about-page__heading {
+  margin-bottom: var(--heading-content-gap);
+}
+
+.about-page__heading .section-heading__description {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.about-page__pair,
+.about-page__values,
+.about-page__capabilities {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.about-page__pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-page__values {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.about-page__cell {
+  display: grid;
+  min-width: 0;
+}
+
+.about-page__value p,
+.about-page__profile-caption p {
+  margin: var(--heading-description-gap) 0 0;
+}
+
+.about-page__direction {
+  background-image: radial-gradient(ellipse at 70% 145%, rgb(124 58 237 / 0.19), transparent 73%);
+  background-color: var(--enterprise-secondary);
+}
+
+.about-page__icon,
+.about-page__feature-icon {
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-bottom: 18px;
+  color: var(--enterprise-purple-light);
+  transition: transform var(--hover-duration) var(--ease-out);
+}
+
+.about-page__feature-icon {
+  width: var(--icon-feature);
+  height: var(--icon-feature);
+}
+
+.about-page__capabilities {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-page__capability {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 70px;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 18px;
+  border: 1px solid var(--enterprise-purple-border);
+  border-radius: var(--radius-md);
+  background: var(--enterprise-secondary);
+  transition: border-color var(--hover-duration) var(--ease-out), color var(--hover-duration) var(--ease-out);
+}
+
+.about-page__capability .about-page__icon {
+  margin: 0;
+}
+
+.about-page__capability:is(:hover, :focus-visible) {
+  border-color: var(--enterprise-purple);
+  color: var(--enterprise-accent);
+}
+
+.about-page__arrow {
+  width: var(--icon-small);
+  height: var(--icon-small);
+  color: var(--enterprise-accent);
+  transition: transform var(--hover-duration) var(--ease-out);
+}
+
+.about-page__profiles {
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+
+.about-page__profile {
+  padding: 0;
+  overflow: clip;
+}
+
+.about-page__portrait {
+  position: relative;
+  display: grid;
+  aspect-ratio: 5 / 4;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--enterprise-purple-border);
+  background: radial-gradient(ellipse at 50% 65%, var(--enterprise-elevated), var(--enterprise-secondary));
+}
+
+.about-page__portrait img {
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter var(--hover-duration) var(--ease-out);
+}
+
+.about-page__profile:is(:hover, :focus-within) img {
+  filter: grayscale(0);
+}
+
+.about-page__placeholder {
+  width: 21%;
+  height: auto;
+  color: var(--enterprise-muted);
+  opacity: 0.62;
+}
+
+.about-page__profile-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--card-padding);
+}
+
+.about-page__profile-caption p {
+  margin-top: 6px;
+}
+
+.about-page__global {
+  background: radial-gradient(ellipse at 50% 85%, rgb(124 58 237 / 0.09), transparent 65%);
+}
+
+.about-page__map {
+  width: min(100%, 1020px);
+  margin-inline: auto;
+}
+
+.about-page__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-page__map-caption {
+  margin-top: 12px;
+  color: var(--enterprise-muted);
+  text-align: center;
+}
+
+.about-page__map-pulse {
+  fill: var(--enterprise-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.23;
+}
+
+.about-page__careers-card {
+  max-width: 920px;
+  margin-inline: auto;
+  padding-block: var(--heading-content-gap);
+  background-image: radial-gradient(ellipse at 50% 0%, rgb(124 58 237 / 0.12), transparent 75%);
+}
+
+.about-page__careers-card .ds-btn {
+  margin-top: 24px;
+}
+
+@media (max-width: 1080px) {
+  .about-page__values,
+  .about-page__capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-page__pair,
+  .about-page__values,
+  .about-page__capabilities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-page__value:hover :is(.about-page__feature-icon, .about-page__icon) {
+    transform: translateY(-3px);
+  }
+
+  .about-page__capability:is(:hover, :focus-visible) .about-page__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .about-page__map-pulse {
+    animation: about-map-pulse 4s var(--ease-out) infinite;
+  }
+
+  .about-page__global[data-motion-visible='false'] .about-page__map-pulse {
+    animation-play-state: paused;
+  }
+
+  @keyframes about-map-pulse {
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+}

@@ -1,0 +1,35 @@
+A fast business website starts with readable server-rendered content, a lean first screen and responsive assets. Measure the actual page and its interactions before changing frameworks. Track lab results separately from real-user performance.
+
+## Measure the experience before optimizing
+
+Open the page on a representative phone and connection. Identify its largest visible content element and watch what happens when a user opens the navigation, submits a form or changes a filter. Review loading and interaction separately, since a quick hero can coexist with a slow first click.
+
+Use repeatable lab runs to compare changes. Record the browser, test URL, preset and page state. Field metrics reflect real visits and may include device, connection and geography variation that a local test cannot reproduce. Do not use one lab pass as evidence of field performance.
+
+## Keep rendering essentials on the first path
+
+Send the heading, description and main links in HTML. Load critical style and font resources deliberately. Reserve image space to avoid jumps and use sizes that match the display slot. If the hero is text, preloading an unrelated image can compete with resources needed for the first screen.
+
+Delay optional scripts until users need them or until the page is ready. Check that a marketing tag, large UI library or embedded content does not delay a click. Preserve keyboard navigation and make sure content stays readable if an animation does not run.
+
+## Test the result with realistic content
+
+Try long headings, Zoom, mobile text scaling and image formats from the actual editorial team. A page can look fast with a lightweight placeholder and slow down when an editor uploads an oversized banner. Add guidance or constraints on how content is authored.
+
+For forms and calls to action, distinguish click delay from backend response time. A clear working state is helpful when the network is slow. It does not replace an accessible result or a recovery path when a submission fails.
+
+## What should a team keep monitoring?
+
+Watch a small set of public routes and high-value interactions. Retest after template changes, new integrations and large content updates. Record the largest payloads and long-running scripts so you can prioritize improvements with evidence instead of repeatedly changing the design.
+
+## Trace the page from the first request to the first interaction
+
+Start with the resource that displays the main message. Check whether it needs a client script or a third-party response before it appears. If the first screen is text, a lean HTML response and critical CSS may matter more than tuning images farther down the page. If an image is the main content, verify its selected source on mobile and whether it arrives in time.
+
+Look for scripts that execute while visitors try to interact. Separate initial code for navigation, checkout or forms from optional widgets. Test input with real keyboard and mobile gestures. A page can reach a good loading score while a filter still hangs when many results update. Measure interaction and visual stability alongside loading.
+
+### Review the publishing workflow that keeps pages fast
+
+Give editors guidance for image sizes, required alternative text and video placement. For new templates, review a regular page, a page with long content and an empty state. Check how images load at each width and whether the interface still lets readers reach headings and important links if JavaScript has not run yet.
+
+Record a repeatable performance test for new releases. Use the same lab profile and test the same route and content under known conditions. A single comparison cannot isolate network and machine differences, so investigate large changes instead of assuming they all came from a code edit. Add real-user measurements only when the organization has a suitable analytics and privacy arrangement.

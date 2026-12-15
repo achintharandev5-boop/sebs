@@ -1,0 +1,184 @@
+.testimonials {
+  --testimonial-width: min(560px, calc(100vw - 46px));
+  --testimonial-gap: var(--card-gap);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--section-space) 0;
+  background: radial-gradient(ellipse 48% 55% at 50% 0%, rgba(76, 29, 149, 0.3), transparent 86%), #000;
+  color: var(--enterprise-white);
+  text-align: center;
+}
+
+.testimonials__header {
+  margin-bottom: var(--heading-content-gap);
+}
+
+.testimonials__globe-wrap {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--section-space) + var(--type-section) * 1.2 + 52px) 0 auto;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.testimonials__globe {
+  display: block;
+  width: min(620px, 90vw);
+  aspect-ratio: 1;
+  mask-image: linear-gradient(#000 10%, rgba(0, 0, 0, 0.65) 53%, transparent 78%);
+  opacity: 0.8;
+}
+
+.testimonials__track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--testimonial-width);
+  gap: var(--testimonial-gap);
+  margin: 0;
+  padding: 8px max(0px, calc((100% - var(--testimonial-width)) / 2)) 12px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  text-align: left;
+}
+
+.testimonials__track[data-looping='true'] {
+  cursor: grab;
+}
+
+.testimonials__track[data-dragging='true'] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.testimonials__track:focus-visible {
+  outline: 2px solid var(--enterprise-accent);
+  outline-offset: -3px;
+}
+
+.testimonials__slide {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.testimonials__card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.testimonials__preview {
+  color: var(--enterprise-purple-light);
+  font-size: var(--type-label);
+  font-weight: var(--weight-heading);
+}
+
+.testimonials__card blockquote {
+  margin: 0;
+  color: var(--enterprise-white);
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  overflow-wrap: anywhere;
+}
+
+.testimonials__card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--enterprise-muted);
+  font-size: var(--type-small);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.testimonials__card figcaption strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--enterprise-white);
+  font-size: var(--type-small);
+  font-weight: var(--weight-heading);
+}
+
+.testimonials__card img,
+.testimonials__avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonials__avatar {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--enterprise-purple-border);
+  background: var(--enterprise-elevated);
+  color: var(--enterprise-purple-light);
+}
+
+.testimonials__controls,
+.testimonials__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonials__controls {
+  margin-top: 10px;
+}
+
+.testimonials__controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  color: var(--enterprise-muted);
+}
+
+.testimonials__dots button {
+  width: 26px;
+  height: 40px;
+}
+
+.testimonials__dots button::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #424047;
+  transition: background-color 240ms ease;
+  content: '';
+}
+
+.testimonials__dots button[aria-current='true']::before {
+  background: var(--enterprise-accent);
+}
+
+@media (max-width: 640px) {
+  .testimonials {
+    --testimonial-width: calc(100vw - 2 * var(--enterprise-gutter));
+    --testimonial-gap: var(--card-gap);
+  }
+
+  .testimonials__globe-wrap {
+    inset-block-start: calc(var(--section-space) + var(--type-section) * 2.4 + 42px);
+  }
+
+  .testimonials__track {
+    padding-inline: var(--enterprise-gutter);
+  }
+
+  .testimonials__card {
+    min-height: 280px;
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "390": {
+    "native": true,
+    "initial": [
+      "rgb(255, 255, 255)",
+      "rgb(196, 165, 255)",
+      "rgb(183, 157, 234)",
+      "rgb(205, 205, 208)",
+      "rgb(178, 178, 183)",
+      "rgb(135, 127, 157)",
+      "rgb(123, 123, 131)",
+      "rgb(113, 113, 122)"
+    ],
+    "finished": [
+      "rgb(255, 255, 255)",
+      "rgb(196, 165, 255)"
+    ],
+    "glass": "rgba(7, 5, 12, 0.86)",
+    "marquee": [
+      "running",
+      "paused",
+      "running",
+      "paused"
+    ]
+  },
+  "1440": {
+    "native": false,
+    "initial": [
+      "rgb(255, 255, 255)",
+      "rgb(196, 165, 255)",
+      "rgb(220, 220, 222)",
+      "rgb(151, 137, 183)",
+      "rgb(137, 137, 144)",
+      "rgb(113, 113, 122)"
+    ],
+    "finished": [
+      "rgb(255, 255, 255)",
+      "rgb(196, 165, 255)"
+    ],
+    "glass": "rgba(7, 5, 12, 0.86)",
+    "marquee": [
+      "running",
+      "paused",
+      "running",
+      "paused"
+    ],
+    "panelBefore": 0,
+    "retained": true
+  }
+}

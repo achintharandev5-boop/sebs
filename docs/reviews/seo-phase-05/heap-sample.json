@@ -1,0 +1,16 @@
+[
+  {
+    "stage": "before",
+    "closed": 4865960,
+    "opened": 5241876,
+    "cycled": 5607664,
+    "units": "bytes"
+  },
+  {
+    "stage": "after",
+    "closed": 3422248,
+    "opened": 4675888,
+    "cycled": 5134104,
+    "units": "bytes"
+  }
+]

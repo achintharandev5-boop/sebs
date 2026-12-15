@@ -1,15 +1,11 @@
-import Link from 'next/link';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import '@/app/homepage.css';
 import {
   capabilities,
-  faqs,
   homepageServiceRows,
-  processSteps,
   projects,
   technologies,
 } from '@/config/homepage-content.mjs';
-import { siteConfig } from '@/config/site';
-import { ConsultationButton } from './ConsultationButton';
 import { ProjectVisual } from './ProjectVisual';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -157,32 +153,6 @@ export function CapabilitiesSection() {
   );
 }
 
-export function ProcessSection() {
-  return (
-    <section className="process-section" aria-labelledby="process-heading">
-      <div className="section-shell">
-        <ScrollReveal>
-          <SectionLabel>How we work</SectionLabel>
-          <h2 className="editorial-heading process-section__heading" id="process-heading">
-            From an idea to something extraordinary.
-          </h2>
-        </ScrollReveal>
-        <div className="process-list">
-          {processSteps.map((step, index) => (
-            <ScrollReveal key={step.number} delay={index * 0.045}>
-              <article className="process-row">
-                <span className="process-row__number">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function TechnologySection() {
   return (
     <section className="technology-section" aria-labelledby="technology-heading">
@@ -197,116 +167,5 @@ export function TechnologySection() {
         </p>
       </div>
     </section>
-  );
-}
-
-export function FAQSection() {
-  return (
-    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
-      <div className="section-shell faq-section__grid">
-        <div className="faq-section__intro">
-          <SectionLabel>Good to know</SectionLabel>
-          <h2 className="editorial-heading" id="faq-heading">Questions, answered.</h2>
-          <p>Still curious? Get in touch and the SEBS Labs team can help you find the right next step.</p>
-          {siteConfig.contact.email && (
-            <a className="editorial-button" href={`mailto:${siteConfig.contact.email}`}>
-              Send us a note
-              <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2} />
-            </a>
-          )}
-        </div>
-        <div className="faq-list">
-          {faqs.map((faq) => (
-            <details className="faq-item" key={faq.question}>
-              <summary>
-                <span>{faq.question}</span>
-                <Plus aria-hidden="true" size={19} strokeWidth={1.5} />
-              </summary>
-              <div className="faq-item__answer"><p>{faq.answer}</p></div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ConsultationSection() {
-  return (
-    <section className="consultation-section" id="consultation" aria-labelledby="consultation-heading">
-      <div className="section-shell consultation-section__inner">
-        <ScrollReveal>
-          <SectionLabel>Start a conversation</SectionLabel>
-          <h2 className="editorial-heading" id="consultation-heading">Ready to build what&apos;s next?</h2>
-        </ScrollReveal>
-        <ScrollReveal delay={0.08} className="consultation-section__action">
-          <ConsultationButton className="editorial-button editorial-button--light" />
-          {!siteConfig.calendly.url && (
-            <p id="consultation-status" className="consultation-section__status">
-              Scheduling is not configured yet. Add an approved Calendly URL to enable booking.
-            </p>
-          )}
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
-export function SiteFooter() {
-  const pages = [
-    { label: 'Home', href: '#home' },
-    { label: 'Work', href: '#work' },
-    { label: 'Services', href: '#services' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#consultation' },
-  ];
-  const socials = [
-    { label: 'LinkedIn', href: siteConfig.social.linkedin },
-    { label: 'Facebook', href: siteConfig.social.facebook },
-    { label: 'Instagram', href: siteConfig.social.instagram },
-  ];
-  const hasContact = Boolean(siteConfig.contact.email || siteConfig.contact.phone);
-
-  return (
-    <footer className="site-footer" id="footer">
-      <div className="section-shell">
-        <div className="footer-topline">
-          <span>SEBS (Private) Limited</span>
-          <span>Moratuwa, Sri Lanka · Working locally and internationally</span>
-        </div>
-        <Link href="#home" className="footer-wordmark" aria-label="SEBS Labs, back to top">
-          SEBS LABS
-        </Link>
-        <div className="footer-bottom">
-          <div className="footer-column">
-            <h2>Pages</h2>
-            {pages.map((item) => <Link href={item.href} key={item.label}>{item.label}</Link>)}
-          </div>
-          <div className="footer-column">
-            <h2>Follow</h2>
-            {socials.map((item) => item.href ? (
-              <a href={item.href} key={item.label} target="_blank" rel="noreferrer">{item.label}</a>
-            ) : (
-              <span className="footer-unavailable" key={item.label}>{item.label} · verified link needed</span>
-            ))}
-          </div>
-          <div className="footer-column">
-            <h2>Contact</h2>
-            {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>}
-            {siteConfig.contact.phone && <a href={`tel:${siteConfig.contact.phone}`}>{siteConfig.contact.phone}</a>}
-            {!hasContact && <span className="footer-unavailable">Verified contact details to be added</span>}
-          </div>
-          <div className="footer-column footer-column--legal">
-            <h2>Legal</h2>
-            <span>Privacy Policy</span>
-            <span>Terms and Conditions</span>
-          </div>
-        </div>
-        <div className="footer-copyright">
-          <span>© SEBS (Private) Limited</span>
-          <a href="#home">Back to top <ArrowUpRight aria-hidden="true" size={14} /></a>
-        </div>
-      </div>
-    </footer>
   );
 }

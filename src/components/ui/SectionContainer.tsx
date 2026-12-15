@@ -4,8 +4,11 @@ interface SectionContainerProps {
   children: ReactNode;
   className?: string;
   id?: string;
-  as?: 'section' | 'div';
+  as?: 'section' | 'div' | 'main';
   bg?: 'black' | 'surface' | 'blue' | 'transparent';
+  labelledBy?: string;
+  label?: string;
+  tabIndex?: number;
 }
 
 const bgMap = {
@@ -21,9 +24,12 @@ export function SectionContainer({
   id,
   as: Tag = 'section',
   bg = 'transparent',
+  labelledBy,
+  label,
+  tabIndex,
 }: SectionContainerProps) {
   return (
-    <Tag id={id} className={`${bgMap[bg]} ${className}`}>
+    <Tag id={id} aria-labelledby={labelledBy} aria-label={label} tabIndex={tabIndex} className={`${bgMap[bg]} ${className}`}>
       <div className="section-container__inner">
         {children}
       </div>

@@ -1,0 +1,128 @@
+html { scroll-padding-top: var(--enterprise-nav-height); }
+body .enterprise-header { position: sticky; top: 0; }
+html body:has(.enterprise-hero) .enterprise-header { position: fixed; }
+html[data-scrolled] .enterprise-header {
+  background: rgb(7 5 12 / 86%);
+  backdrop-filter: blur(14px);
+}
+.enterprise-nav__links a { position: relative; }
+.enterprise-nav__links a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: var(--enterprise-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.enterprise-nav__links a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+.motion-word { display: inline-block; max-width: 100%; }
+.service-page__answers summary { cursor: pointer; }
+.testimonials__slide[data-current=false] { opacity: .58; }
+.service-page__points { position: relative; isolation: isolate; }
+.service-page__points::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 230px at var(--light-x) var(--light-y), #8b5cf61c, transparent);
+}
+:is(.services-v4__card,.service-page__points).ds-card:is(:hover,:focus-within) { border-color: #955bff99; }
+.consultation-section__action .ds-btn:hover { box-shadow: 0 0 24px #ecff3826; }
+
+@keyframes TextReveal {
+  from { clip-path: inset(-15% -4% 78%); translate: 0 .18em; opacity: .65; }
+  to { clip-path: inset(-15% -4% -20%); translate: none; }
+}
+@keyframes PageTransition { from { opacity: .56; translate: 0 9px; } }
+@keyframes nav-entry { from { opacity: .5; translate: 0 -12px; } }
+@keyframes globe-drift { to { translate: 0 -8px; } }
+@keyframes ParallaxElement { from { translate: 0 -8px; } to { translate: 0 8px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .enterprise-header {
+    animation: nav-entry 600ms var(--ease-out);
+    transition: background-color 240ms ease;
+  }
+  .enterprise-nav__links a::after { transition: transform 220ms var(--ease-out); }
+  .enterprise-hero__title .motion-word,
+  .consultation-section .motion-enter .motion-word {
+    animation: TextReveal 760ms var(--ease-out) calc(100ms + var(--word) * 95ms) backwards;
+  }
+  .enterprise-hero .enterprise-hero__actions > :nth-child(2) { animation-delay: 640ms; }
+  .enterprise-hero .enterprise-hero__content > .enterprise-hero__marquee { animation-delay: 750ms; }
+  .stagger-item.motion-enter, .service-page__hero p.type-description, .insight-detail__header,
+  .insights-grid, .insights-empty {
+    animation: PageTransition 550ms var(--ease-out) var(--interval, 0ms) backwards;
+  }
+  .stagger-item.motion-enter:focus-within { animation: none; }
+  .motion-enter:is(.section-heading__title,h2,.site-footer__wordmark,.about-page__portrait),
+  .service-page__hero h1, .enterprise-hero:not(#home) h1 {
+    animation: TextReveal 800ms var(--ease-out);
+  }
+  #consultation-heading.motion-enter { animation: none; }
+  .service-page__hero p.type-description { animation-delay: 150ms; }
+  .testimonials__slide { transition: opacity 280ms ease; }
+  .testimonials[data-motion-visible=true] .testimonials__globe { animation: globe-drift 12s ease-in-out infinite alternate; }
+  .insights-filters a {
+    transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease, color 220ms ease;
+  }
+  .enterprise-status h1 { animation: TextReveal 760ms var(--ease-out); }
+  .service-page__answers details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 280ms ease, opacity 240ms ease, content-visibility 280ms allow-discrete;
+  }
+  .service-page__answers details[open]::details-content { block-size: auto; opacity: 1; }
+  @media (hover:hover) and (pointer:fine) {
+    .consultation-section__action .ds-btn {
+      transition: translate 200ms ease-out, box-shadow 240ms ease, background-color 240ms ease, transform 240ms ease;
+    }
+    .service-page__points svg, .insights-card .insights-cover img { transition: transform 280ms ease; }
+    .service-page__points:hover svg { transform: translate(3px,-3px); }
+    .insights-card:hover .insights-cover img { transform: scale(1.04); }
+    .service-page__points::before { opacity: 0; transition: opacity 240ms ease; }
+    .service-page__points:hover::before { opacity: 1; }
+    :is(.service-page__points,.services-v4__card).ds-card:hover { transform: translateY(-5px); }
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 768px) {
+      .enterprise-hero, .site-footer { view-timeline-name: --surface; }
+      .site-footer__lighting {
+        animation-name: ParallaxElement;
+        animation-timing-function: linear;
+        animation-timeline: --surface;
+      }
+      #main-content .enterprise-hero::before {
+        animation: enterprise-violet-drift 24s ease-in-out infinite alternate, ParallaxElement linear both;
+        animation-timeline: auto, --surface;
+      }
+      [data-motion-paused] #main-content .enterprise-hero::before, #main-content .enterprise-hero[data-motion-visible=false]::before { animation-play-state: paused; }
+      .about-page__portrait img, .about-page__portrait .about-page__placeholder { scale: 1.08; animation: ParallaxElement linear both; animation-timeline: view(); }
+    }
+  }
+}
+
+@keyframes editorial-ink { from { color: var(--enterprise-subtle); } }
+@keyframes editorial-icon { from { opacity: .55; transform: rotate(-7deg) scale(.9); } }
+@media (prefers-reduced-motion: no-preference) {
+  .native-editorial .enterprise-about__statement { view-timeline-name: --paragraph; }
+  .native-editorial .enterprise-about__word { color: var(--enterprise-white); animation-name: editorial-ink; }
+  .native-editorial .enterprise-about__word:has(.enterprise-about__icon) { color: #c4a5ff; }
+  .native-editorial .enterprise-about__icon { animation-name: editorial-icon; }
+  .native-editorial :is(.enterprise-about__word, .enterprise-about__icon) {
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --paragraph;
+    animation-range: cover calc(6% + var(--progress)) cover calc(16% + var(--progress));
+  }
+  .native-editorial .enterprise-about__link {
+    animation: PageTransition linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}

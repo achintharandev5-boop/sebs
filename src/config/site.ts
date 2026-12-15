@@ -1,13 +1,17 @@
+import { productionOrigin } from './seo-origin.mjs';
+
 export const siteConfig = {
-  name: 'SEBS Labs',
-  fullName: 'SEBS Labs',
+  name: 'SEBS LABS',
+  fullName: 'SEBS LABS',
   tagline: 'Building what\'s next.',
   description: 'We design and build digital products, software and AI for ambitious teams.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  url: productionOrigin,
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '',
+    officeAddress: process.env.NEXT_PUBLIC_CONTACT_OFFICE_ADDRESS || '',
+    businessHours: process.env.NEXT_PUBLIC_CONTACT_BUSINESS_HOURS || '',
   },
   calendly: {
     url: process.env.NEXT_PUBLIC_CALENDLY_URL || '',
@@ -19,7 +23,6 @@ export const siteConfig = {
   },
   navigation: [
     { label: 'Home', href: '#home' },
-    { label: 'Work', href: '#work' },
     { label: 'Services', href: '#services' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#consultation' },

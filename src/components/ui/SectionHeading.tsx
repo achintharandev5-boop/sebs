@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   level?: 1 | 2 | 3;
   className?: string;
   eyebrow?: string;
+  description?: ReactNode;
 }
 
 export function SectionHeading({
@@ -14,6 +15,7 @@ export function SectionHeading({
   level = 2,
   className = '',
   eyebrow,
+  description,
 }: SectionHeadingProps) {
   const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
 
@@ -23,6 +25,7 @@ export function SectionHeading({
       <Tag id={id} className="section-heading__title">
         {children}
       </Tag>
+      {description && <p className="section-heading__description type-description">{description}</p>}
     </div>
   );
 }

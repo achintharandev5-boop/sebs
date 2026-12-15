@@ -1,0 +1,1723 @@
+[
+  {
+    "route": "/",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "TextReveal",
+      "enterprise-enter",
+      "enterprise-enter",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "TextReveal",
+      "enterprise-enter",
+      "enterprise-enter",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "enterprise-enter",
+      "enterprise-enter",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-enter",
+      "enterprise-enter",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "enterprise-technology-marquee",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "enterprise-violet-drift",
+      "enterprise-enter",
+      "TextReveal",
+      "enterprise-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/about",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "scroll-reveal-enter",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "TextReveal",
+      "PageTransition",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "enterprise-violet-drift",
+      "enterprise-enter",
+      "TextReveal",
+      "enterprise-enter",
+      "TextReveal",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/contact",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "nav-entry",
+      "enterprise-violet-drift",
+      "enterprise-enter",
+      "TextReveal",
+      "enterprise-enter",
+      "TextReveal",
+      "PageTransition",
+      "footer-ambient",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "TextReveal",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "footer-ambient",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "footer-ambient",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/insights",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "brand": false,
+    "animations": [
+      "enterprise-violet-drift",
+      "PageTransition",
+      "PageTransition",
+      "PageTransition",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 1920,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nav-entry",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nav-entry",
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 1280,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 1024,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "TextReveal",
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 768,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 430,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 375,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/careers",
+    "width": 320,
+    "reducedMotion": "no-preference",
+    "overflow": -15,
+    "animations": [
+      "nex-breathe",
+      "nex-float",
+      "nex-breathe",
+      "nex-drift",
+      "nex-blink",
+      "nex-blink"
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/about",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/services/ai-agents",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/contact",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/insights",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "brand": false,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 1920,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 1440,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 1280,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 1024,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 768,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 430,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 390,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 375,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  },
+  {
+    "route": "/careers",
+    "width": 320,
+    "reducedMotion": "reduce",
+    "overflow": -15,
+    "animations": []
+  }
+]

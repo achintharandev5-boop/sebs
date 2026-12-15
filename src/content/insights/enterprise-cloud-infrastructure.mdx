@@ -1,0 +1,15 @@
+Cloud planning is a business decision about how systems stay available and who operates them. An effective plan explains why each workload belongs where it does, how to restore it and where the company can change course without a costly migration.
+
+## Choose a home for each workload
+
+Inventory customer-facing services, sensitive datasets and jobs that can tolerate interruption. Choose platforms using latency, data residency obligations, operations skills and integration costs. For new services, managed components can reduce maintenance if the team understands the provider's limits and recovery model.
+
+## Make recovery part of the design
+
+Agree with business owners on acceptable data loss and downtime for each service. Restore backups into a clean environment, run critical application checks and document dependencies on DNS and identity. A successful back-up job is only one part of a successful restore.
+
+## Manage cost alongside reliability
+
+Assign ownership of usage and cost to workloads. Alert on unexpected log volume, egress or idle capacity, and discuss spending alongside availability. Review whether long commitments still match demand before renewing them.
+
+Finish with a map of recovery dependencies. Mark where the same credentials, network or region must be available to restore more than one important system. Put time into removing the dependencies that could delay several recoveries at once.

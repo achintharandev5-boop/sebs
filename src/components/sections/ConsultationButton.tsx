@@ -1,34 +1,19 @@
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { EnterpriseCta as MagneticButton } from '@/components/ui/EnterpriseCta';
 
-export function ConsultationButton({
-  className,
-}: {
-  className: string;
-}) {
-  if (!siteConfig.calendly.url) {
-    return (
-      <Link
-        className={`${className} consultation-button--unconfigured`}
-        href="#consultation-status"
-        aria-describedby="consultation-status"
-      >
-        Book a Free Consultation
-        <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2} />
-      </Link>
-    );
-  }
+export function ConsultationButton({ fallbackHref = '/contact#enquiry' }: { fallbackHref?: string } = {}) {
+  const bookingUrl = siteConfig.calendly.url.trim();
 
   return (
-    <a
-      className={className}
-      href={siteConfig.calendly.url}
-      target="_blank"
-      rel="noreferrer"
+    <MagneticButton
+      href={bookingUrl || fallbackHref}
+      measure="consultation_request"
+      target={bookingUrl ? '_blank' : undefined}
+      rel={bookingUrl ? 'noopener noreferrer' : undefined}
     >
       Book a Free Consultation
-      <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2} />
-    </a>
+      <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+    </MagneticButton>
   );
 }

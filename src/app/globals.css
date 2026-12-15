@@ -1,64 +1,133 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #000000;
-  --color-surface: #111111;
-  --color-electric-blue: #2563FF;
-  --color-deep-blue: #1744C9;
-  --color-near-black-navy: #050B19;
-  --color-light-blue-white: #EEF3FF;
-  --color-white: #FFFFFF;
-  --color-dark-grey: #111111;
-  --font-display: var(--font-poppins);
-  --font-body: var(--font-poppins);
+  --color-background: var(--enterprise-black);
+  --color-background-secondary: var(--enterprise-secondary);
+  --color-surface: var(--enterprise-dark);
+  --color-elevated: var(--enterprise-elevated);
+  --color-white: var(--enterprise-white);
+  --color-secondary: var(--enterprise-muted);
+  --color-muted: var(--enterprise-subtle);
+  --color-accent: var(--enterprise-accent);
+  --color-purple: var(--enterprise-purple);
+  --color-border: var(--enterprise-border);
+  --color-border-purple: var(--enterprise-purple-border);
+  --font-sans: var(--body-font);
+  --font-display: var(--body-font);
+  --font-body: var(--body-font);
 }
 
 :root {
-  --sebs-black: #000000;
-  --sebs-blue: #2563FF;
-  --sebs-deep-blue: #1744C9;
-  --sebs-near-black: #050B19;
-  --sebs-blue-white: #EEF3FF;
-  --sebs-white: #FFFFFF;
-  --sebs-grey: #111111;
-  --shell-gutter: max(24px, calc((100vw - 1441px) / 2));
-  --display-font: var(--font-poppins), 'Poppins', sans-serif;
-  --display-weight: 700;
-  --body-font: var(--font-poppins), 'Poppins', sans-serif;
-  --layout-container-max: 1440px;
-  --desktop-section-space: 128px;
-  --mobile-section-space: 64px;
-  --button-height: 48px;
+  color-scheme: dark;
+  --enterprise-black: #000000;
+  --enterprise-secondary: #080808;
+  --enterprise-dark: #111111;
+  --enterprise-elevated: #161616;
+  --enterprise-white: #FFFFFF;
+  --enterprise-muted: #A1A1AA;
+  --enterprise-subtle: #71717A;
+  --enterprise-accent: #DCFF50;
+  --enterprise-purple: #7C3AED;
+  --enterprise-border: #262626;
+  --enterprise-purple-border: rgba(124, 58, 237, 0.25);
+  --enterprise-purple-light: #B896FA;
+  --enterprise-accent-hover: #EBFF9B;
+  --enterprise-focus: var(--enterprise-accent);
+  --enterprise-container: 1440px;
+  --enterprise-gutter: 20px;
+  --section-space: 64px;
+  --card-padding: 24px;
+  --card-gap: 24px;
+  --heading-description-gap: 16px;
+  --heading-content-gap: 48px;
+  --enterprise-nav-height: 72px;
+  --button-height: 50px;
+  --button-padding: 24px;
   --button-radius: 999px;
+  --card-radius: 20px;
+  --icon-size: 24px;
+  --icon-feature: 32px;
+  --icon-small: 18px;
+  --hover-duration: 280ms;
+  --enter-duration: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --body-font: var(--font-geist), Geist, sans-serif;
+  --weight-body: 400;
+  --weight-heading: 500;
+  --line-hero: 1.1;
+  --line-section: 1.2;
+  --line-card: 1.3;
+  --line-body: 1.65;
+  --heading-tracking: -0.045em;
+  --type-hero: clamp(40px, calc(40px + (100vw - 640px) / 24), 56px);
+  --type-section: clamp(32px, calc(32px + (100vw - 640px) / 48), 40px);
+  --type-card: clamp(20px, calc(20px + (100vw - 640px) / 192), 22px);
+  --type-body: clamp(15px, calc(15px + (100vw - 640px) / 128), 16px);
+  --type-small: clamp(13px, calc(13px + (100vw - 640px) / 128), 14px);
+  --type-label: clamp(11px, calc(11px + (100vw - 640px) / 128), 12px);
+  --type-button: clamp(14px, calc(14px + (100vw - 640px) / 128), 15px);
+  --type-nav: 14px;
+
+  /* Compatibility for reusable legacy layouts. */
+  --sebs-black: var(--enterprise-black);
+  --sebs-blue: var(--enterprise-purple);
+  --sebs-deep-blue: var(--enterprise-purple);
+  --sebs-near-black: var(--enterprise-secondary);
+  --sebs-blue-white: var(--enterprise-elevated);
+  --sebs-white: var(--enterprise-white);
+  --sebs-grey: var(--enterprise-dark);
+  --display-font: var(--body-font);
+  --display-weight: var(--weight-heading);
+  --shell-gutter: var(--enterprise-gutter);
+  --layout-container-max: var(--enterprise-container);
+  --desktop-section-space: var(--section-space);
+  --mobile-section-space: var(--section-space);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-pill: 999px;
+  --radius-xl: var(--card-radius);
+  --radius-pill: var(--button-radius);
 }
 
-* {
-  box-sizing: border-box;
+@media (min-width: 768px) {
+  :root {
+    --enterprise-gutter: 32px;
+    --section-space: 80px;
+    --card-padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --type-hero: clamp(56px, calc(56px + (100vw - 1024px) * 0.09375), 80px);
+    --type-section: clamp(40px, calc(40px + (100vw - 1024px) / 32), 48px);
+    --type-card: clamp(22px, calc(22px + (100vw - 1024px) / 128), 24px);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --enterprise-gutter: 64px;
+    --section-space: 112px;
+  }
 }
 
 html {
+  scrollbar-color: var(--enterprise-subtle) var(--enterprise-dark);
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
-  scroll-padding-top: 100px;
+  scroll-padding-top: calc(var(--enterprise-nav-height) + 12px);
 }
 
 body {
   margin: 0;
-  overflow-x: hidden;
-  background: var(--sebs-black);
-  color: var(--sebs-white);
+  background: var(--enterprise-black);
+  color: var(--enterprise-white);
   font-family: var(--body-font);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: normal;
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  line-height: var(--line-body);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -71,17 +140,12 @@ button {
 }
 
 ::selection {
-  background: var(--sebs-blue);
-  color: var(--sebs-white);
+  background: var(--enterprise-accent);
+  color: var(--enterprise-black);
 }
 
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--sebs-blue);
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--enterprise-focus);
   outline-offset: 3px;
 }
 
@@ -92,27 +156,14 @@ select:focus-visible {
   left: 12px;
   padding: 10px 14px;
   transform: translateY(-150%);
-  background: var(--sebs-white);
-  color: var(--sebs-black);
-  font-weight: 600;
+  background: var(--enterprise-white);
+  color: var(--enterprise-black);
+  font-weight: var(--weight-heading);
   border-radius: var(--radius-sm);
-  transition: transform 0.2s ease;
 }
 
 .skip-to-content:focus {
   transform: translateY(0);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

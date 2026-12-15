@@ -1,0 +1,89 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { EnterpriseCta } from '@/components/ui/EnterpriseCta';
+
+const mainLinks = [
+  { label: 'Home', href: '/#home' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Contact', href: '/contact' },
+];
+
+export function EnterpriseNav() {
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeMenu = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (isOpen) panelRef.current?.querySelector('a')?.focus();
+  }, [isOpen]);
+
+  return (
+    <header
+      className="enterprise-header"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          closeMenu();
+          toggleRef.current?.focus();
+        }
+      }}
+    >
+      <nav className="enterprise-nav enterprise-shell" aria-label="Main navigation">
+        <Link href="/#home" className="enterprise-nav__brand" onClick={closeMenu}>
+          <Image className="enterprise-nav__mark" src="/images/brand/sebs-labs.svg" alt="" width={36} height={36} unoptimized />
+          SEBS LABS
+        </Link>
+
+        <div
+          className="enterprise-nav__panel"
+          id="enterprise-nav-links"
+          data-open={isOpen}
+          ref={panelRef}
+        >
+          <ul className="enterprise-nav__links">
+            {mainLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  prefetch={false}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="enterprise-nav__actions">
+          <EnterpriseCta
+            className="enterprise-nav__cta"
+            href="/#consultation"
+            measure="build_with_us"
+            onClick={closeMenu}
+          >
+            Build With Us
+            <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+          </EnterpriseCta>
+          <button
+            className="enterprise-nav__toggle"
+            type="button"
+            ref={toggleRef}
+            aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isOpen}
+            aria-controls="enterprise-nav-links"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+}

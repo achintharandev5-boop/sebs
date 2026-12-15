@@ -1,0 +1,35 @@
+Rules-based automation fits predictable steps with clear inputs. A bounded AI agent can help interpret variable requests. Many reliable workflows combine the two and keep high-impact actions behind explicit controls.
+
+## Decide how predictable the work is
+
+A policy code in an existing database field is a good fit for a routing rule. A reference buried in an email attachment is less predictable. A model may help identify candidate fields, but a rule can still verify their format, check them against the live system and decide whether the record is complete.
+
+Create a representative batch before choosing. Include straightforward cases, duplicates, inconsistent layouts and inputs that cannot be resolved from available evidence. Count how often staff would have to correct an AI result and how often a deterministic rule could be written without becoming difficult to maintain.
+
+## Keep side effects behind controls
+
+An agent can propose a change through a narrow interface. Direct permission to change a customer status, send a payment or write to a production dataset introduces a different risk. Keep the final action behind a validated request, authorized decision and recorded outcome.
+
+For a claims workflow, the model could read a note and suggest the next queue. A fixed rule checks policy state and prevents routing to an unauthorized queue. A reviewer sees the evidence when instructions conflict. The combined workflow can still save time even if sensitive decisions never become fully automated.
+
+## Measure the cost of exceptions
+
+Compare successful cases and total handling effort. Add review time, correction time, exception age and responsibility for failures. Track the cost of maintaining rules as business policies change. Model calls are only one component of the operating cost.
+
+If the team must check every result line by line, the model may have moved rather than removed work. If a low-confidence case turns into a duplicate action, the retry design may need improvement before rollout. Separate model errors from workflow and integration errors so each can be fixed at its source.
+
+## A practical pilot decision
+
+Choose one workflow and define where a deterministic input ends and where interpretation starts. Run the agent in proposal-only mode, compare its choices against approved examples, and keep existing controls in place. Convert the repeatable pieces into rules as you learn about the exceptions.
+
+A successful comparison yields a defensible boundary rather than a winner for every task. Prefer the simplest approach that can complete the work with acceptable accuracy, cost and oversight.
+
+<Table>
+<caption>Choosing rules, an agent or a hybrid</caption>
+<thead><tr><th scope="col">Approach</th><th scope="col">Best fit</th><th scope="col">Check before rollout</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rules</th><td>Known inputs and predictable paths</td><td>Schema validation, exception ownership and retry behavior</td></tr>
+<tr><th scope="row">Agent</th><td>Variable input that needs interpretation</td><td>Allowed tools, evidence requirements and review thresholds</td></tr>
+<tr><th scope="row">Hybrid</th><td>Variable intake followed by deterministic decisions</td><td>Explicit boundary between recommendation and action</td></tr>
+</tbody>
+</Table>

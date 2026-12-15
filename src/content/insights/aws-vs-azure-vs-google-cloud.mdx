@@ -1,0 +1,47 @@
+Compare cloud providers using the workload you need to operate, including identity, regions, recovery and the way your team works. Check current official service availability and pricing for your selected region rather than choosing on the basis of a platform-wide ranking.
+
+## Use one workload as the comparison unit
+
+Choose a representative application with real data, availability and access requirements. Describe where users are, where information may be processed and the downtime the organization can tolerate. Without that brief, providers' service lists are difficult to compare.
+
+Map the team's existing skills and identity model. If you already operate systems integrated with a particular identity service, test that integration on each provider instead of assuming migration will preserve permissions automatically. Design the platform review around your workload rather than your current vendor contracts.
+
+## Compare an end-to-end test
+
+Deploy a limited version of the same workload on each candidate and check a small set of outcomes: deployment time, request latency from relevant locations, recovery effort and how staff investigate an incident. Use consistent assumptions for database, networking and logs.
+
+For each platform, test the source of your recovery plan. A backup is useful only if the service can be restored with the credentials, network paths and people available during an incident. Confirm that the listed recovery features are available for your selected service and region.
+
+## Build a cost and ownership comparison
+
+Estimate compute, storage, data transfer, security tooling and monitoring for a normal and busy period. Include operational staff time and any provider support plan needed. The cost of moving data or changing a service design can outweigh headline compute prices for some workloads.
+
+Document which components are portable. A working export, readable configuration and transition plan can matter more than an abstract promise of multi-cloud portability. Ask who will own backups, access review and change approvals.
+
+## Decide on evidence rather than reputation
+
+Use the vendor architecture guides to structure your review, then verify behavior in an approved test environment. Ask your team to explain one failure scenario and identify whom to call. Make the decision traceable to the workload constraints and revisit it when those constraints materially change.
+
+<Table>
+<caption>Checks to run on AWS, Azure and Google Cloud</caption>
+<thead><tr><th scope="col">Decision factor</th><th scope="col">Evidence to request</th></tr></thead>
+<tbody><tr><th scope="row">Identity and access</th><td>A verified staff sign-in, scoped roles and emergency recovery access</td></tr>
+<tr><th scope="row">Region and recovery</th><td>Current feature availability plus a restore test against agreed requirements</td></tr>
+<tr><th scope="row">Operating cost</th><td>Comparable workload scenarios including data transfer and logging</td></tr></tbody>
+</Table>
+
+## Build the comparison around a recoverable service
+
+Imagine a supplier portal with authenticated users, a transactional database, a reporting job and a document store. For each provider, model the smallest setup that can serve the task with the agreed availability. Avoid comparing a highly resilient design on one provider with the simplest deployment on another. Record what each option requires to meet the same recovery objectives.
+
+Run the same incident exercise on each candidate. For a failed deployment, can you identify the version and put a known-good release back? For a database issue, can a different authorized operator restore the records and verify orders? For an identity outage, document who can access the environment and which ordinary workflows will fail. These checks surface differences that a pricing calculator cannot show.
+
+### Separate managed-service convenience from exit risk
+
+A managed service can reduce day-to-day maintenance, but the business still needs to know which data can be exported and how long migration would take. Compare export formats, compatibility requirements and the software that relies on provider-specific behavior. Avoid promising portability based on an architecture diagram that has not been tested.
+
+When reviewing costs, ask whether workloads will run continuously, scale on demand or spend time transferring data between regions or systems. Use the same workload assumptions across vendors. Document your treatment of support and reserved commitments so a temporarily discounted option does not skew the comparison.
+
+### Which provider is best for an existing business?
+
+Begin with the platform your team can support and the locations that meet its requirements. If a candidate fails either test, its feature breadth may not be relevant. Compare the remaining options using known dependencies, measured performance and a realistic recovery exercise. The result can favor different providers for different workloads.

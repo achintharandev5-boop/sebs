@@ -156,8 +156,8 @@ export function ProjectVisual({
       <circle cx="185" cy="107" r="4" fill="#EEF3FF" opacity=".48" />
       <circle cx="199" cy="107" r="4" fill="#EEF3FF" opacity=".3" />
       <rect x="224" y="101" width="186" height="12" rx="6" fill="#111111" stroke="#EEF3FF" strokeOpacity=".12" />
-      <text x="242" y="110" fill="#EEF3FF" opacity=".52" fontSize="6" fontFamily="Poppins, sans-serif">preview.sebslabs.local / {design}</text>
-      <g clipPath={`url(#screen-clip-${design})`} fontFamily="Poppins, sans-serif">
+      <text x="242" y="110" fill="#EEF3FF" opacity=".52" fontSize="6" fontFamily="var(--body-font)">preview.sebslabs.local / {design}</text>
+      <g clipPath={`url(#screen-clip-${design})`} fontFamily="var(--body-font)">
         {screens[design]}
       </g>
       <path d="M123 423H797L754 450H166L123 423Z" fill="#111111" stroke="#EEF3FF" strokeOpacity=".22" />

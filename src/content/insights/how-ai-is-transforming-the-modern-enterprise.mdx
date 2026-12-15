@@ -1,0 +1,57 @@
+Enterprise AI is most useful when it improves a defined task, such as matching an invoice or finding a policy, while people retain accountability for sensitive decisions. Start with a measurable workflow and test the exceptions before expanding.
+
+## Choose work with a measurable outcome
+
+Accounts payable and customer support give leaders two different starting points. In accounts payable, AI might propose a supplier or purchase-order match. The invoice still moves through established approval controls. In support, a tool can retrieve a maintained policy and suggest a reply. A member of staff can correct it or take over when the policy does not cover the situation.
+
+Observe the workflow before choosing the model. Record where people wait, which information they look up and what a mistake would cost. A 90-second draft that creates a five-minute review step can make a team slower. Equally, a model that cannot finish a task alone might still save time by putting the right evidence in front of a reviewer.
+
+## Design for review and accountability
+
+Give every pilot a business owner, a technical owner and a person who can approve or stop expansion. Specify which data can be sent to the service, which tools can be called and how long prompts or outputs can be retained. Review vendor settings alongside your own application logs.
+
+A reviewer should see enough context to understand a recommendation. For invoice matching, show the supplier record and candidate purchase order rather than a confidence number alone. Give staff an exception queue and a way to correct the source data. Otherwise the same low-quality record generates repeat work.
+
+## Compare the pilot with ordinary operations
+
+Build an evaluation set with valid records, missing fields, duplicates, multilingual requests and unusual formats. A pilot with only tidy records answers a narrow question about the tool. Use a sample that represents your operating hours, customer mix and normal system conditions.
+
+Track time to a reviewed result, downstream corrections and unresolved exceptions. Where a workflow affects customers, separately count cases in which a human had to repeat the original work. Describe how the pilot included or excluded that effort so finance and operations can compare the result with the baseline.
+
+## Decide what would justify expansion
+
+Before launch, write down the threshold that would warrant expanding the pilot and the conditions that would stop it. If customer-facing errors increase, for example, pause and review the evidence rather than widening access. Treat anything that works only with a single reviewer as a handover risk.
+
+For expansion, identify what changes between departments. They may use another source of record or follow a different approval policy. Reuse what actually works across settings, such as a test harness or exception queue, and recheck anything that depends on local workflow knowledge.
+
+## Questions leaders can ask
+
+### Should we choose a model before the use case?
+
+Begin with the business task and its constraints. Document what the model has to do, what data it can use and what must remain under human control. Then compare models on examples from that task.
+
+### What should a pilot leave behind?
+
+Keep an evaluation set, a record of failures, the workflow baseline and an owner for the controls. Those assets help the next team decide whether an apparently similar use case really is similar.
+
+## What changes when AI moves into operations?
+
+A trial may run alongside ordinary operations, with a handful of specialists checking each answer. An operational service needs someone to maintain the source, a documented way to handle timeouts and a measurable standard for what counts as an acceptable answer. The team that approves the pilot needs to agree on those responsibilities before the workflow becomes part of daily work.
+
+For instance, a policy assistant may retrieve travel allowances accurately, yet give outdated information after finance changes a policy. The underlying problem is source ownership. Assign a person to publish the current version and make superseded versions visible as historical only. Check a real example whenever a policy revision is approved. A different control applies to errors caused by incomplete retrieval. If a source is unavailable, the assistant can direct the employee to the policy owner rather than extrapolating from old material.
+
+### Compare adoption across several workflows
+
+Document decisions at the workflow level. A search experience that helps staff find documents can be measured against time spent looking for reliable information. An invoice workflow needs review of correctness before records affect payments. A customer-facing system also needs a plan for complaints, account access and escalation. A single average accuracy rate cannot answer each question.
+
+Before funding additional work, compare how the pilots behaved under ordinary conditions. Note where staff corrected the output, when the system deferred and which tool calls failed. Review whether the fix belongs in the model, interface, workflow or original data. Invest where a repeatable process exists. If a workflow is still changing every week, documenting and simplifying it may be a better first use of time.
+
+### Make a decision record that the next team can reuse
+
+Record the original process, the task assigned to AI, sources permitted, who reviewed the outcome and which examples failed. Keep examples without exposing real personal records when they are unnecessary. Include costs and the work that staff still perform. When another group proposes a similar project, use the decision record to identify shared components and governance constraints.
+
+Add a short notice for staff who rely on the assistant. Explain what it can retrieve, what it cannot decide, where its information comes from and how to report an issue. That clarity helps people use the system appropriately without expecting a product to solve tasks it was never tested on.
+
+### How should a business compare pilot results?
+
+Compare like-for-like periods or document differences that affected the pilot, such as staffing or changes in the mix of requests. Include exceptions and review effort alongside the headline task time. Summarize confidence in the findings and unresolved questions. A limited result can still support a narrower expansion if the organization has a way to continue checking it.

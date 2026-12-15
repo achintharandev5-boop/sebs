@@ -1,0 +1,23 @@
+Native development is worth considering when device integration or platform-specific behavior is central. Cross-platform development can share implementation across platforms. Evaluate the hardest device task, accessibility requirements and ongoing release responsibilities before choosing.
+
+## Start with the hardest task on a real device
+
+A field inspection app might need camera capture, offline work and synchronization after a connection returns. Test the slowest supported device and a poor connection. A prototype that only runs on a developer device over Wi-Fi misses the conditions that matter.
+
+A native approach can use platform APIs directly. A cross-platform framework can share a substantial part of the interface but may still need platform-specific modules, releases and tests. Confirm that the integrations and plugins you would rely on support the current operating-system versions.
+
+## Compare implementation and support as a team
+
+List the skills needed to build and maintain each approach. One shared codebase can help reduce some duplicated work, but operating-system updates, permissions, accessibility, distribution and debugging still need attention on both platforms.
+
+Ask how the team handles devices that are managed by the business and those owned by employees. Confirm how accounts, data and device permissions are removed when someone changes roles. Test focus, screen readers and text scaling on real devices rather than assuming a shared component behaves identically everywhere.
+
+## Prototype constraints instead of polishing screens
+
+Build a slice that covers the riskiest integration and one real user task. A scanner integration, camera permission or background sync can determine the appropriate architecture more than a map of ordinary screens. Check whether a browser workflow can already support part of the job.
+
+Document what happens when syncing fails or two people edit the same record. A mobile application may need a clear status showing whether a change has reached the server. That requirement applies regardless of the framework.
+
+## How to make the decision
+
+Compare time to deliver the priority workflow, effect on users and the team's ability to maintain it. Avoid promising exact development savings for a technology before the pilot. Separate feature work, platform testing and distribution costs when asking for an estimate.

@@ -1,0 +1,678 @@
+/* Checkpoint B — Industries and Technology Ecosystem */
+
+.industries-b,
+.technology-b {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: var(--sebs-white);
+  scroll-margin-top: 100px;
+}
+
+.industries-b {
+  padding: var(--section-space) 0;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(ellipse at 78% 12%, color-mix(in srgb, var(--enterprise-purple) calc(0.1 * 100%), transparent), transparent 34%),
+    var(--sebs-black);
+}
+
+.industries-b__header,
+.technology-b__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.62fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 58px;
+}
+
+.industries-b__header .editorial-label,
+.technology-b__header .editorial-label {
+  margin-bottom: 20px;
+  color: var(--sebs-blue);
+}
+
+.industries-b__header .editorial-heading,
+.technology-b__header .editorial-heading {
+  max-width: 900px;
+}
+
+.industries-b__intro,
+.technology-b__header > p {
+  max-width: 460px;
+  margin: 0 0 5px;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.industries-b__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.industries-b__item--banking-finance {
+  grid-column: span 7;
+}
+
+.industries-b__item--healthcare {
+  grid-column: span 5;
+}
+
+.industries-b__item--logistics {
+  grid-column: span 5;
+}
+
+.industries-b__item--manufacturing {
+  grid-column: span 7;
+}
+
+.industries-b__item--government {
+  grid-column: span 4;
+}
+
+.industries-b__item--education {
+  grid-column: span 8;
+}
+
+.industries-b__card {
+  position: relative;
+  display: grid;
+  min-height: 326px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  padding: 26px 22px 24px 26px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background:
+    radial-gradient(ellipse at 83% 42%, color-mix(in srgb, var(--enterprise-purple) calc(0.12 * 100%), transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--enterprise-secondary) calc(0.98 * 100%), transparent), rgba(17, 17, 17, 0.76));
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.industries-b__card::after {
+  position: absolute;
+  inset: auto 16px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--enterprise-purple) calc(0.7 * 100%), transparent), transparent);
+  content: "";
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.industries-b__card:hover,
+.industries-b__item:focus-within .industries-b__card {
+  transform: perspective(1200px) rotateX(-0.45deg) translateY(-4px);
+  border-color: color-mix(in srgb, var(--enterprise-purple) calc(0.4 * 100%), transparent);
+}
+
+.industries-b__card:hover::after,
+.industries-b__item:focus-within .industries-b__card::after {
+  opacity: 1;
+}
+
+.industries-b__copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.industries-b__index {
+  margin: 0 0 15px;
+  color: var(--sebs-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.industries-b__copy h3 {
+  margin: 0 0 10px;
+  color: var(--sebs-white);
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: var(--line-card);
+  letter-spacing: var(--heading-tracking);
+}
+
+.industries-b__description {
+  max-width: 360px;
+  margin: 0;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.industries-b__copy ul {
+  display: grid;
+  gap: 6px;
+  margin: 17px 0 19px;
+  padding: 0;
+  list-style: none;
+}
+
+.industries-b__copy li {
+  position: relative;
+  padding-left: 13px;
+  color: rgb(255 255 255 / 0.84);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.industries-b__copy li::before {
+  position: absolute;
+  top: 0.57em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sebs-blue);
+  content: "";
+}
+
+.industries-b__action {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  color: var(--sebs-blue-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.industries-b__action:hover,
+.industries-b__action:focus-visible {
+  color: var(--sebs-blue);
+}
+
+.industries-b__action svg {
+  flex: 0 0 auto;
+  transition: transform 0.2s ease;
+}
+
+.industries-b__action:hover svg,
+.industries-b__action:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.industries-b__art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+.industries-b__art::before {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--enterprise-purple) calc(0.11 * 100%), transparent);
+  content: "";
+  filter: blur(40px);
+  opacity: 0.55;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.industries-b__card:hover .industries-b__art::before {
+  transform: scale(1.16);
+  opacity: 0.9;
+}
+
+.industries-b__art svg {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industries-b__card:hover .industries-b__art svg {
+  transform: translateY(-3px) scale(1.025);
+}
+
+.industries-b__note {
+  margin: 19px 0 0;
+  color: rgb(255 255 255 / 0.48);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.technology-b {
+  padding: var(--section-space) 0;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--enterprise-purple) calc(0.08 * 100%), transparent), transparent 48%),
+    var(--sebs-near-black);
+}
+
+.technology-b__header {
+  margin-bottom: 30px;
+}
+
+.technology-b__network-reveal {
+  max-width: 1100px;
+  margin: 0 auto 34px;
+}
+
+.technology-b__network {
+  position: relative;
+  display: grid;
+  min-height: 305px;
+  place-items: center;
+  overflow: hidden;
+  transform: perspective(1000px) rotateX(var(--network-rotate-x, 0deg)) rotateY(var(--network-rotate-y, 0deg));
+  transition: transform 0.25s ease-out;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--enterprise-purple) calc(0.08 * 100%), transparent), transparent 62%);
+  perspective: 900px;
+}
+
+.technology-b__network svg {
+  display: block;
+  width: min(100%, 980px);
+  height: auto;
+  overflow: visible;
+}
+
+.technology-b__connections path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--enterprise-purple) calc(0.52 * 100%), transparent);
+  stroke-width: 1.25;
+  stroke-dasharray: 6 9;
+  animation: technology-b-data-flow 24s linear infinite;
+}
+
+.technology-b__connections path:nth-child(even) {
+  stroke: rgb(255 255 255 / 0.18);
+  stroke-dasharray: 3 12;
+  animation-duration: 34s;
+}
+
+.technology-b__orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: technology-b-orbit 58s linear infinite;
+}
+
+.technology-b__orbit ellipse {
+  fill: none;
+  stroke: color-mix(in srgb, var(--enterprise-purple) calc(0.42 * 100%), transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.technology-b__node circle {
+  fill: var(--sebs-near-black);
+  stroke: var(--sebs-blue);
+  stroke-width: 2;
+  animation: technology-b-node-pulse 4.5s ease-in-out infinite alternate;
+}
+
+.technology-b__node circle:nth-of-type(even) {
+  animation-delay: -2s;
+}
+
+.technology-b__node text,
+.technology-b__core text {
+  fill: rgb(255 255 255 / 0.72);
+  font-family: var(--body-font);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-anchor: middle;
+}
+
+.technology-b__core circle:first-child {
+  fill: color-mix(in srgb, var(--enterprise-purple) calc(0.12 * 100%), transparent);
+  stroke: color-mix(in srgb, var(--enterprise-purple) calc(0.7 * 100%), transparent);
+  stroke-width: 1.2;
+}
+
+.technology-b__core circle:nth-child(2) {
+  fill: color-mix(in srgb, var(--enterprise-secondary) calc(0.82 * 100%), transparent);
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1;
+}
+
+.technology-b__core path {
+  fill: none;
+  stroke: var(--sebs-blue-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.technology-b__core text {
+  fill: var(--sebs-blue-white);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.technology-b__network:hover .technology-b__orbit {
+  animation-duration: 28s;
+}
+
+.technology-b__network:hover .technology-b__core {
+  transform: translateY(-3px);
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.technology-b__network-note {
+  margin: 15px 0 0;
+  color: rgb(255 255 255 / 0.58);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.technology-b__groups {
+  display: grid;
+  gap: 12px;
+  margin: 0 -12px;
+}
+
+.technology-b__group {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.technology-b__group h3 {
+  margin: 0;
+  padding-left: 8px;
+  color: var(--sebs-blue-white);
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--heading-tracking);
+}
+
+.technology-b__track {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.technology-b__logos {
+  display: flex;
+  width: max-content;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 5px;
+  animation: technology-b-marquee 52s linear infinite;
+  list-style: none;
+}
+
+.technology-b__track--reverse .technology-b__logos {
+  animation-direction: reverse;
+}
+
+.technology-b__track:hover .technology-b__logos,
+.technology-b__track:focus-within .technology-b__logos {
+  animation-play-state: paused;
+}
+
+.technology-b__logo {
+  display: inline-flex;
+  min-width: 142px;
+  min-height: 54px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 15px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: color-mix(in srgb, var(--enterprise-secondary) calc(0.76 * 100%), transparent);
+  color: rgb(255 255 255 / 0.82);
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.technology-b__logo-image {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.82;
+  transition: filter 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+}
+
+.technology-b__logo span {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.technology-b__logo:hover,
+.technology-b__logo:focus-within {
+  border-color: color-mix(in srgb, var(--enterprise-purple) calc(0.5 * 100%), transparent);
+  background: color-mix(in srgb, var(--enterprise-purple) calc(0.08 * 100%), transparent);
+  color: var(--sebs-white);
+}
+
+.technology-b__logo:hover .technology-b__logo-image,
+.technology-b__logo:focus-within .technology-b__logo-image {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.technology-b__logo:has(img[src$="/openai.svg"]):hover .technology-b__logo-image,
+.technology-b__logo:has(img[src$="/aws.svg"]):hover .technology-b__logo-image {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+.technology-b__note {
+  max-width: 760px;
+  margin: 22px 0 0;
+  color: rgb(255 255 255 / 0.52);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@keyframes technology-b-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes technology-b-data-flow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes technology-b-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes technology-b-node-pulse {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .industries-b__item--banking-finance,
+  .industries-b__item--healthcare,
+  .industries-b__item--logistics,
+  .industries-b__item--manufacturing,
+  .industries-b__item--government,
+  .industries-b__item--education {
+    grid-column: span 6;
+  }
+
+  .industries-b__card {
+    min-height: 350px;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    padding-right: 18px;
+    padding-left: 20px;
+  }
+
+  .technology-b__group {
+    grid-template-columns: minmax(145px, 0.22fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 810px) {
+  .industries-b,
+  .technology-b {
+    scroll-margin-top: 82px;
+  }
+
+  .industries-b,
+  .technology-b {
+    padding: 82px 0 88px;
+  }
+
+  .industries-b__header,
+  .technology-b__header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    margin-bottom: 36px;
+  }
+
+  .industries-b__intro,
+  .technology-b__header > p {
+    max-width: 620px;
+  }
+
+  .technology-b__network {
+    min-height: 260px;
+  }
+
+  .technology-b__group {
+    grid-template-columns: minmax(120px, 0.2fr) minmax(0, 1fr);
+  }
+
+  .technology-b__logo {
+    min-width: 132px;
+  }
+}
+
+@media (max-width: 600px) {
+  .industries-b__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .industries-b__item--banking-finance,
+  .industries-b__item--healthcare,
+  .industries-b__item--logistics,
+  .industries-b__item--manufacturing,
+  .industries-b__item--government,
+  .industries-b__item--education {
+    grid-column: auto;
+  }
+
+  .industries-b__card {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.85fr);
+    gap: 8px;
+    padding: 20px 15px;
+  }
+
+  .industries-b__art svg {
+    min-width: 0;
+  }
+
+  .technology-b__groups {
+    margin: 0;
+  }
+
+  .technology-b__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 12px 9px 9px;
+  }
+
+  .technology-b__group h3 {
+    padding-left: 5px;
+  }
+
+  .technology-b__network {
+    min-height: 200px;
+  }
+
+  .technology-b__node text {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .industries-b__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .industries-b__art {
+    grid-row: 1;
+    max-width: 310px;
+    justify-self: end;
+  }
+
+  .industries-b__copy h3 {
+    font-size: var(--type-card);
+  }
+
+  .technology-b__network {
+    min-height: 170px;
+  }
+
+  .technology-b__node text {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .technology-b__core text {
+    font-size: 10px;
+  }
+}
+
+@media (hover: none) {
+  .industries-b__card:hover,
+  .industries-b__item:focus-within .industries-b__card {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industries-b *,
+  .technology-b * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .technology-b__network {
+    transform: none !important;
+  }
+}

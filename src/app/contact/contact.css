@@ -1,0 +1,44 @@
+.contact-page__hero {
+  padding-block: calc(var(--enterprise-nav-height) + var(--section-space) / 2) calc(var(--section-space) / 2);
+}
+
+.contact-page__booking {
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+.contact-page__booking .section-container__inner {
+  max-width: 1200px;
+}
+
+.contact-page__calendar,
+.contact-page__calendar-embed {
+  width: 100%;
+}
+
+.contact-page__calendar {
+  height: 760px;
+  margin-inline: auto;
+}
+
+.contact-page__calendar-embed {
+  display: block;
+  height: 100%;
+}
+
+.contact-page__direct-booking {
+  margin: 20px 0;
+  color: var(--enterprise-accent);
+  text-align: center;
+}
+
+.contact-page__direct-booking a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .contact-page__calendar {
+    height: 900px;
+  }
+}

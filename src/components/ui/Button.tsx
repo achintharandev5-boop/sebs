@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface BaseButtonProps {
@@ -28,6 +28,7 @@ const variantClass: Record<ButtonVariant, string> = {
   primary: 'ds-btn--primary',
   secondary: 'ds-btn--secondary',
   ghost: 'ds-btn--ghost',
+  icon: 'ds-btn--icon',
 };
 
 const sizeClass: Record<ButtonSize, string> = {

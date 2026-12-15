@@ -1,32 +1,41 @@
-import type { Metadata } from 'next';
+import '@/styles/motion.css';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import './homepage.css';
 import '@/styles/design-system.css';
-import '@/styles/glass-nav.css';
-import '@/styles/hero.css';
-import '@/styles/homepage-redesign.css';
+import '@/styles/enterprise.css';
+import { EnterpriseNav } from '@/components/layout/EnterpriseNav';
 import { siteConfig } from '@/config/site';
+import { homeDescription, homeTitle, indexing, locale, socialImage } from '@/lib/seo/metadata';
 import { MotionProvider } from '@/components/providers/MotionProvider';
+import { ChatbotProvider } from '@/components/chatbot/ChatbotProvider';
+import { handoff, verifiedChatLinks } from '@/lib/chatbot/knowledge';
+import { analyticsConfig, verificationMetadata } from '@/lib/analytics/config.mjs';
+import { SiteConsent } from '@/components/analytics/SiteConsent';
 
-const poppins = localFont({
-  src: [
-    { path: './fonts/poppins/Poppins-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/poppins/Poppins-500.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/poppins/Poppins-600.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/poppins/Poppins-700.woff2', weight: '700', style: 'normal' },
-  ],
-  variable: '--font-poppins',
+const geist = localFont({
+  src: './fonts/geist/Geist-Latin.woff2',
+  variable: '--font-geist',
+  weight: '100 900',
   display: 'swap',
-  preload: true,
 });
+
+export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' };
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: homeTitle,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  icons: {
+    icon: [16, 32, 192, 512].map(size => ({
+      url: `/favicon-${size}x${size}.png`,
+      sizes: `${size}x${size}`,
+      type: 'image/png',
+    })),
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+  },
+  description: homeDescription,
   keywords: [
     'technology',
     'digital transformation',
@@ -44,21 +53,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
-    title: siteConfig.name,
-    description: siteConfig.description,
+    locale,
+    title: homeTitle,
+    description: homeDescription,
     siteName: siteConfig.name,
+    images: [socialImage],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: homeTitle,
+    description: homeDescription,
+    images: [socialImage],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: indexing(),
+  verification: verificationMetadata(),
 };
 
 export default function RootLayout({
@@ -66,10 +74,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const measurement = analyticsConfig();
   return (
-    <html lang="en" className={poppins.variable}>
-      <body className="min-h-screen bg-background text-white">
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="en" className={geist.variable}>
+      {/* Browser extensions can add attributes to body before hydration. */}
+      <body className="min-h-screen bg-background text-white" suppressHydrationWarning>
+        <a className="skip-to-content" href="#main-content">Skip to content</a>
+        <MotionProvider>
+          <EnterpriseNav />
+          {children}
+          <ChatbotProvider channels={handoff} allowedLinks={verifiedChatLinks()} />
+          {measurement && <SiteConsent config={measurement} />}
+        </MotionProvider>
       </body>
     </html>
   );

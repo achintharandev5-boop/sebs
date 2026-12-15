@@ -1,0 +1,67 @@
+﻿.custom-cursor {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-cursor-active] { cursor: none !important; }
+}
+
+.custom-cursor > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.custom-cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: var(--enterprise-accent);
+}
+
+.custom-cursor__ring,
+.custom-cursor__ripple {
+  width: 32px;
+  height: 32px;
+  margin: -16px;
+  border: 1px solid var(--enterprise-purple);
+}
+
+.custom-cursor__ripple { opacity: 0; }
+
+.custom-cursor__ring {
+  display: grid;
+  place-items: center;
+  transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
+  box-shadow: 0 0 12px #7c3aed55;
+  transition: width 180ms ease, height 180ms ease, margin 180ms ease,
+    transform 140ms ease-out, border-color 180ms ease, background-color 180ms ease;
+}
+
+.custom-cursor[data-mode="link"] .custom-cursor__ring {
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border-color: var(--enterprise-accent);
+}
+
+.custom-cursor:is([data-mode="view"], [data-mode="drag"]) .custom-cursor__ring {
+  width: 68px;
+  height: 68px;
+  margin: -34px;
+  background: rgb(13 6 25 / 85%);
+  color: var(--enterprise-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.custom-cursor:is([data-mode="view"], [data-mode="drag"]) .custom-cursor__dot { opacity: 0; }
+.custom-cursor[data-mode="view"] .custom-cursor__ring::before { content: "VIEW"; }
+.custom-cursor[data-mode="drag"] .custom-cursor__ring::before { content: "DRAG"; }

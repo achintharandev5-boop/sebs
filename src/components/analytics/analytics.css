@@ -1,0 +1,52 @@
+.consent-banner, .consent-dialog, .consent-settings {
+  color: var(--enterprise-white);
+  background: var(--enterprise-dark);
+  border: 1px solid var(--enterprise-purple-border);
+  font: inherit;
+}
+.consent-banner, .consent-settings {
+  position: fixed;
+  z-index: 80;
+  inset-inline-start: max(12px, env(safe-area-inset-left));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+}
+.consent-banner {
+  max-width: min(28rem, calc(100% - 96px));
+  padding: 16px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at top left, #211433, transparent 85%), var(--enterprise-dark);
+}
+.consent-dialog {
+  border-radius: 20px;
+  width: min(30rem, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 26px);
+}
+.consent-dialog::backdrop { background: rgb(0 0 0 / .72); }
+.consent-banner h2, .consent-dialog h2 { margin: 0 0 6px; font-size: 1.125rem; font-weight: 500; }
+.consent-banner p, .consent-dialog p, .consent-dialog small, .consent-dialog dd {
+  color: var(--enterprise-muted);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+.consent-dialog dl, .consent-dialog label { margin: 14px 0; }
+.consent-dialog dd { margin: 3px 0 0; }
+.consent-dialog label { display: flex; gap: 10px; align-items: start; }
+.consent-dialog label strong { display: block; font-weight: 500; }
+.consent-dialog input { margin-top: 4px; accent-color: var(--enterprise-accent); }
+.consent-dialog a { color: var(--enterprise-accent); text-decoration: underline; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.consent-actions button, .consent-settings {
+  border: 1px solid var(--enterprise-purple-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--enterprise-white);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+.consent-actions button:first-child { background: var(--enterprise-accent); color: #000; }
+.consent-actions button:is(:hover, :focus-visible), .consent-settings:is(:hover, :focus-visible) {
+  border-color: var(--enterprise-accent);
+}

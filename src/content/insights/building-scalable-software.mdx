@@ -1,0 +1,43 @@
+Scalable software handles realistic growth by measuring bottlenecks, keeping architecture boundaries clear and making changes reversible. Find the constraint that matters to your users before rewriting a system or adding infrastructure.
+
+## Measure the limits of the current system
+
+Demand is rarely even. A promotion may change the number of simultaneous checkouts rather than monthly visits. A new branch may increase stock events and reporting jobs. Record the tasks users care about and measure response time, queue age and errors under representative load.
+
+Inspect whether database queries, external calls or background jobs constrain the path. An application generating documents during checkout may benefit from a queue without requiring an architectural rewrite. Choose a signal that warrants action and name an owner who can investigate it.
+
+## Keep architecture boundaries clear
+
+Separate business rules such as pricing and permissions from interface code. Keep contracts explicit when modules exchange information. A well-structured single application can be a practical starting point until there is evidence that moving a component into its own service will improve team ownership, capacity or reliability.
+
+Define which workflow needs strong consistency. A completed payment needs a reliable record. An analytics dashboard may tolerate a short delay. Treating every operation as synchronous can make the user wait for work that could happen separately.
+
+## Make changes reversible
+
+Test migrations with representative data. When changing a database schema, allow old and new application versions to coexist during rollout where feasible. Prepare rollback triggers and verify the resulting records, not just whether the application starts.
+
+Feature controls can help expose changes to a small group. Avoid leaving temporary flags in place indefinitely. Note what would make a deployment safe to expand and how you will detect changes in error rates or processing time.
+
+## Plan the work that scaling creates
+
+Capacity changes create operator work. A background queue still needs monitoring, retry limits and a response when records remain unresolved. Separate peak demand from ongoing growth when deciding on resource changes. A system that can handle a spike but cannot be maintained within the team's operating budget will remain a risk.
+
+### When do we need microservices?
+
+Look for a measured need such as a service with a distinct failure profile, deployment cadence or ownership boundary. Distribution introduces operational work. Start with evidence and keep deployment and data contracts understandable.
+
+## Follow a representative request under load
+
+Trace a real workflow such as approving a purchase request. Identify the interface, API, authorization checks, database queries and any jobs it triggers. Measure both ordinary use and a period when many users perform the task at once. Record what the users experience before attributing a slowdown to a particular component.
+
+If the database is slow, inspect representative query plans and check whether the working set changed as the amount of data grew. If external calls dominate the request, decide what information must be returned immediately and what can be sent later. Increasing capacity without knowing the bottleneck can raise cost and leave the failure mode unchanged.
+
+### Test overload, recovery and everyday operations separately
+
+A load test should establish what happens when the system reaches a limit. Check whether users receive a clear response and whether delayed work can resume. If retries are allowed, ensure repeat actions do not create duplicate records. Confirm monitoring identifies an overloaded queue before staff are surprised by unresolved work.
+
+Recovery tests should show what happens when a dependency returns. Verify that the system processes deferred work in the expected order where order matters. Record what happens if a user repeats an action manually during an outage. These cases can be as important as the maximum request rate achieved in a lab.
+
+### Decide when a larger architecture is justified
+
+Tie each architectural change to an observed requirement. An isolated worker might be valuable if it allows resource-intensive jobs to run separately from customer requests. A service split may be justified when one component needs a separate access policy or release cadence. Compare each option with improving the existing deployment, and document the support costs introduced by the decision.

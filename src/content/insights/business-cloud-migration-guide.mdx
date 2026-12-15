@@ -1,0 +1,51 @@
+A cloud migration moves applications and data in controlled waves. Inventory dependencies, agree recovery and rollback requirements, rehearse with a representative workload and prove that teams can operate the new environment before scaling the move.
+
+## Inventory applications, people and dependencies
+
+For each application record its owner, users, data classifications and links to identity, databases, messaging and external services. Include batch jobs and informal file exports. A database may appear ready to move while a reporting task still expects it at a location the team forgot to document.
+
+Agree on expected downtime and acceptable data loss with business owners. Use the requirements to determine the order of migration. Work that tolerates interruption may be a suitable first wave, provided it exercises the deployment, access and monitoring processes the next waves will need.
+
+## Choose a migration strategy per workload
+
+Some applications can move with minimal change. Others should use a managed component, be redesigned or be retired because the business no longer needs them. Choose based on operational fit and migration risk. Moving every workload the same way can preserve unnecessary complexity or create avoidable outages.
+
+For a warehouse system, for example, test the connections used by devices and printers, not only browser access. Check the latency and resilience of those paths. An application that starts correctly in the cloud is only part of a successful move.
+
+## Rehearse cutover, validation and rollback
+
+Write a sequence for data synchronization, system changes, user communications and checks. Define who decides whether to continue and what would trigger rollback. Rehearse in a nonproduction environment with authorized representative data. Prove that a backup can be restored rather than relying on a success message from the backup job.
+
+During cutover, validate core transactions, permissions and reporting. Check for duplicated or missing changes around the handover. Confirm people know where to report issues and whether they should use the old system while a problem is investigated.
+
+## Close the migration only after handover
+
+Hand over alert ownership, access management, operational costs and service recovery procedures. Plan when to decommission the old environment and which records need retention. Remove old credentials only after the team has an approved path for operating and recovering the new platform.
+
+### Should we migrate everything together?
+
+A phased move generally provides more opportunities to learn and recover. A tightly coupled group of services may need to move together. Map dependencies and choose the smallest wave that can operate safely.
+
+## Create a migration wave that teaches the next team
+
+A pilot wave should exercise more than copying files. Choose a workload with a manageable impact that still uses a meaningful set of shared dependencies. It may need authentication, a database and a release process. Rehearse with business users who can check the task they perform, rather than asking infrastructure engineers alone to confirm the migration.
+
+Record the tools and permissions required for each step. Include the person who can approve a cutover or restore. If the app depends on an identity group, for example, have a representative staff member log in through the normal process. Confirm background jobs and exports use the new configuration. The pilot should reveal dependencies that a migration checklist cannot discover by itself.
+
+### Determine what changes during cutover
+
+Several systems may be writing to the same record. Decide when each stops and starts accepting changes. For a hybrid transition, describe how reconciliation will handle records near the boundary. Capture a known reference from each side and agree how to confirm that it moved once and only once. Where data is sensitive, use approved evidence and redact unnecessary personal information from validation logs.
+
+Define a communications plan with clear times and accountable people. Inform users about any period when they should avoid writing changes or use a temporary process. Include support contacts in the plan. When a cutover slips, a simple holding message is better than exposing unverified data or changing the decision criteria mid-migration.
+
+### Make rollback viable and measurable
+
+Agree what conditions trigger rollback, how long it remains possible and how new transactions created during the cutover will be reconciled. Restoring an old environment is insufficient if the business cannot account for changes made in the new one. Assign someone to record the last known-good state and confirm that each reconciliation step is signed off.
+
+Test emergency access independently of the service being migrated. A recovery plan can fail if credentials, instructions or contact details are stored behind a platform that is unavailable. Keep essential runbooks reachable and tell authorized staff how to access them.
+
+### Treat the first weeks as part of the project
+
+Review latency, errors, alerts and cloud costs after cutover. Measure them during representative workload periods rather than only immediately after launch. Check that staff know who owns access, backups, budgets and incident response. Before retiring old infrastructure, confirm retained records and rollback requirements with the relevant owners.
+
+Publish lessons from the pilot for the next wave. Record steps that surprised the team, dependencies that took longer than expected and controls that needed adjustment. Estimate later waves using that evidence. A migration doing the same work with fewer surprises may be a better sign of progress than simply moving a larger number of machines.

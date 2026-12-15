@@ -1,175 +1,110 @@
-'use client';
-
-import {
-  Suspense,
-  lazy,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { serviceCategories } from '@/config/homepage-redesign';
-import { MagneticButton } from '@/components/ui/MagneticButton';
+import { serviceForCapability, servicePath } from '@/lib/services/repository';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ServiceStaticVisual } from '@/components/three/ServiceStaticVisual';
-import { WebGLErrorBoundary, useWebGLSupport } from '@/lib/webgl';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { SectionContainer } from '@/components/ui/SectionContainer';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { entrance } from '@/config/motion';
+import { ScrollReveal } from './ScrollReveal';
+import '@/styles/homepage-redesign.css';
 
-const ServicePreviewScene = lazy(() =>
-  import('@/components/three/ServicePreviewScene').then((m) => ({
-    default: m.ServicePreviewScene,
-  })),
-);
+const serviceIcons = {
+  'software-engineering': (
+    <>
+      <path className="services-v4__bracket-start" d="m8 6-6 6 6 6" />
+      <path d="m14 5-4 14" />
+      <path className="services-v4__bracket-end" d="m16 6 6 6-6 6" />
+    </>
+  ),
+  'digital-experiences': (
+    <>
+      <rect x="2.5" y="4" width="19" height="13" rx="2" />
+      <path d="M8 21h8m-4-4v4" />
+      <path className="services-v4__screen" d="M6 9h12m-12 4h8" />
+    </>
+  ),
+  'artificial-intelligence': (
+    <>
+      <path className="services-v4__connections" d="m10.5 10.5-5-5m8 5 5-5m-8 8-5 5m8-5 5 5" />
+      <circle cx="12" cy="12" r="2.15" />
+      <circle className="services-v4__node" cx="4" cy="4" r="2" />
+      <circle className="services-v4__node" cx="20" cy="4" r="2" />
+      <circle className="services-v4__node" cx="4" cy="20" r="2" />
+      <circle className="services-v4__node" cx="20" cy="20" r="2" />
+    </>
+  ),
+  'infrastructure-security-consulting': (
+    <>
+      <rect x="3" y="3" width="18" height="7" rx="2" />
+      <rect x="3" y="14" width="18" height="7" rx="2" />
+      <path d="M11 6.5h5m-5 11h5" />
+      <circle className="services-v4__status" cx="7" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle className="services-v4__status" cx="7" cy="17.5" r="0.9" fill="currentColor" stroke="none" />
+    </>
+  ),
+};
 
 export function ServicesShowcaseSection() {
-  const [activeId, setActiveId] = useState<string>(serviceCategories[0].id);
-  const [webglFailed, setWebglFailed] = useState(false);
-  const webglSupported = useWebGLSupport();
-  const isSmallMobile = useMediaQuery('(max-width: 680px)');
-  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const activeService =
-    serviceCategories.find((item) => item.id === activeId) ?? serviceCategories[0];
-
-  const handleKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    const nextIndex =
-      event.key === 'ArrowDown'
-        ? (index + 1) % serviceCategories.length
-        : (index - 1 + serviceCategories.length) % serviceCategories.length;
-    triggerRefs.current[nextIndex]?.focus();
-  };
-
   return (
-    <section
-      className="services-v4"
-      id="services"
-      aria-labelledby="services-heading"
-    >
-      <div className="section-container__inner">
-        <div className="services-v4__header">
-          <SectionHeading id="services-heading" eyebrow="OUR SERVICES">
-            Technology without limits.
-          </SectionHeading>
-          <p className="services-v4__intro">
-            Explore the capabilities that turn complex requirements into reliable technology.
-          </p>
-        </div>
+    <SectionContainer className="services-v4" id="services" labelledBy="services-heading" bg="black">
+      <header className="services-v4__header">
+        <SectionHeading
+          id="services-heading"
+          eyebrow="OUR SERVICES"
+          description="A complete suite of technology services to build, secure and scale your business."
+        >
+          Technology without limits.
+        </SectionHeading>
+      </header>
 
-        <div className="services-v4__layout">
-          <div className="services-v4__accordion" role="region" aria-label="Service categories">
-            {serviceCategories.map((service, index) => {
-              const isExpanded = activeId === service.id;
-              const panelId = `service-panel-${service.id}`;
-              const triggerId = `service-trigger-${service.id}`;
+      <div className="services-v4__grid">
+        {serviceCategories.map((service, index) => {
+          const titleId = `service-${service.id}`;
 
-              return (
-                <div
-                  key={service.id}
-                  className={`services-v4__row ${isExpanded ? 'services-v4__row--active' : ''}`}
+          return (
+            <ScrollReveal
+              key={service.id}
+              className="services-v4__cell"
+              delay={index * entrance.stagger}
+              distance={20}
+              duration={0.5}
+            >
+              <Card className="services-v4__card" aria-labelledby={titleId}>
+                <svg
+                  className="services-v4__icon"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  <h3 className="services-v4__row-heading">
-                    <button
-                      ref={(el) => {
-                        triggerRefs.current[index] = el;
-                      }}
-                      id={triggerId}
-                      type="button"
-                      className="services-v4__trigger"
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                      onClick={() => setActiveId(service.id)}
-                      onKeyDown={(e) => handleKeyDown(e, index)}
-                    >
-                      <span className="services-v4__number">{service.number}</span>
-                      <span className="services-v4__title-group">
-                        <span className="services-v4__title">{service.title}</span>
-                        <span className="services-v4__summary">{service.summary}</span>
-                      </span>
-                      <span className="services-v4__icon" aria-hidden="true">
-                        {isExpanded ? <Minus size={18} strokeWidth={2} /> : <Plus size={18} strokeWidth={2} />}
-                      </span>
-                    </button>
-                  </h3>
-
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={triggerId}
-                        className="services-v4__panel"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                      >
-                        <div className="services-v4__panel-inner">
-                          <p className="services-v4__description">{service.description}</p>
-
-                          <ul className="services-v4__capabilities" aria-label={`${service.title} capabilities`}>
-                            {service.capabilities.map((cap) => (
-                              <li key={cap}>{cap}</li>
-                            ))}
-                          </ul>
-
-                          {/* Mobile inline visual preview */}
-                          <div className="services-v4__mobile-visual">
-                            <ServiceStaticVisual
-                              visualKey={service.visualKey}
-                              label={`${service.number} · ${service.title}`}
-                            />
-                          </div>
-
-                          <div className="services-v4__panel-cta">
-                            <MagneticButton href="#consultation" variant="primary" size="sm">
-                              Build With Us
-                              <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2} data-icon-direction="diagonal" />
-                            </MagneticButton>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="services-v4__preview-col">
-            <p className="services-v4__preview-label" aria-live="polite">
-              <span>{activeService.number}</span>
-              {activeService.title}
-            </p>
-            <div className="services-v4__preview-viewport">
-              {!webglFailed && webglSupported && !isSmallMobile ? (
-                <WebGLErrorBoundary onError={() => setWebglFailed(true)}>
-                  <Suspense
-                    fallback={
-                      <ServiceStaticVisual
-                        visualKey={activeService.visualKey}
-                        label={activeService.title}
-                      />
-                    }
-                  >
-                    <ServicePreviewScene
-                      visualKey={activeService.visualKey}
-                      onError={() => setWebglFailed(true)}
-                    />
-                  </Suspense>
-                </WebGLErrorBoundary>
-              ) : (
-                <ServiceStaticVisual
-                  visualKey={activeService.visualKey}
-                  label={activeService.title}
-                />
-              )}
-            </div>
-          </div>
-        </div>
+                  {serviceIcons[service.id]}
+                </svg>
+                <h3 className="type-card" id={titleId}>{service.title}</h3>
+                <ul className="services-v4__capabilities" role="list">
+                  {service.capabilities.map((capability) => {
+                    const detail = serviceForCapability(capability);
+                    return <li key={capability}>{detail ? <a href={servicePath(detail.slug)}>{capability}</a> : capability}</li>;
+                  })}
+                </ul>
+                <Button
+                  variant="icon"
+                  className="services-v4__link"
+                  href={`/services#${service.id}`}
+                  aria-label={`Explore Service: ${service.title}`}
+                >
+                  <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.7} />
+                </Button>
+              </Card>
+            </ScrollReveal>
+          );
+        })}
       </div>
-    </section>
+    </SectionContainer>
   );
 }

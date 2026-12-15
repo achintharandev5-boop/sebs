@@ -1,0 +1,53 @@
+Business process automation transfers repeatable steps to software after a team clarifies the process, decisions and exceptions. Start with a workflow you can measure, automate the stable steps and assign an owner to every case that needs review.
+
+## Map the current process before automating it
+
+Pick a real request and follow it from arrival to completion. Write down who handles it, where information is copied and where work waits. Include the informal steps in email, spreadsheets, calls and messaging. An automation built around the official process can miss much of the actual work.
+
+Remove duplicate checks and decide which system owns each record. For instance, a team receiving project requests in three tools may need one authoritative request ID before it needs new automation. Once the record is clear, teams can agree which events trigger reminders, assignments or status changes.
+
+## Choose the safest first workflow
+
+A good first candidate has clear inputs, regular volume and an outcome that can be checked. A team could route new enquiries by approved categories, record when they arrived and send an acknowledgement through an existing channel. Start with a step that staff can inspect and undo.
+
+Keep work that depends on judgment or involves financial, security or account changes behind explicit controls. Introduce AI only if unpredictable input, such as free-form text, is a bottleneck. Approvals and permission checks can remain rules-based even when AI helps prepare a recommendation.
+
+## Build for retries and ownership
+
+An automated workflow can stop halfway through. Plan how operators find failed runs and retry without doing work twice. A request reference can link each action to the originating event. If a downstream service reports ambiguous completion, reconcile the state before sending the request again.
+
+List common exception reasons and assign an owner who can move the request forward. An unassigned exception queue can make the system look efficient while work accumulates elsewhere. Expose queue age and the time required to resolve exceptions alongside volume.
+
+## Measure the operational result
+
+Track elapsed time, manual follow-ups, corrections and abandoned items before launch. Compare the same measures during the pilot. Record unusual conditions such as holiday staffing or changes to demand so the comparison stays interpretable.
+
+Decide how rules change after launch. Give the business owner a way to request a rule update and the technical owner a test set for proving it. Schedule reviews of access, logs and exceptions, particularly when the integrations reach personal or financial data.
+
+## A small rollout plan
+
+Use one team and one workflow first. Publish a short runbook that names the source system, signs of a failure, the escalation channel and the conditions for a manual fallback. Let users see the status of their requests so you can distinguish a working automation from one that creates new follow-up calls.
+
+Before extending to another team, compare the tasks rather than the labels. Two departments may both call a workflow “purchase approval” while applying different thresholds and authority. Reuse testable controls, and confirm local rules with the people who own them.
+
+## Work through an example from intake to completion
+
+Imagine a facilities team receiving maintenance requests from three branches. The shared inbox has no consistent subject line, attachments arrive in different formats and each branch has its own manager. Start by drawing the path from the original request to closure. Capture the information needed to route it, the point where staff lose visibility and what the business considers complete. In this case, completion might mean a work order closed with the branch notified.
+
+Define a single request reference and ownership before building integrations. Give requesters a common way to provide a location, category and contact. If requests still arrive by email, use classification to suggest missing categories or route unusual requests for review. Use fixed rules for manager approvals and supplier contact. A clear separation between intake assistance and an authorized supplier booking makes the workflow easier to test.
+
+### Design the exception path before the happy path
+
+Suppose a location is missing or the target system is unavailable. Missing information should send the request to a queue or ask the requester for clarification. A failed system connection should be retried only when the automation can prove that it will not create a duplicate work order. Treat an ambiguous result differently from a confirmed failure. Reconcile the target system before retrying a write that might already have succeeded.
+
+Decide what employees will see while work is waiting. A status like “awaiting branch approval” tells them what needs to happen next. A generic “processing” state can generate repeat requests. Each exception needs a responsible team, a visible age and an escalation rule when nobody acts.
+
+### Write a test plan and operating runbook
+
+Test a normal request, duplicate intake, invalid input, an expired credential and an approval that does not arrive. Verify a stopped automation can resume from a known step. Confirm operators can reproduce the issue without exposing credentials or unnecessary customer details. Keep reusable sample requests with sensitive data removed.
+
+Store the workflow diagram, field definitions and rules with the runbook. Explain who can change production rules and how to test a proposed amendment. A disciplined handover matters when someone changes jobs or the automation provider stops supporting an integration. Keep a manual path to essential tasks until supported alternatives are ready.
+
+### How can we tell whether automation removed work?
+
+Compare how many requests finish, how long they wait and how often they need correction. Include the work to maintain credentials, review errors and support staff. Ask branch teams whether the new process made the status easier to understand. If results improve in one team but worsen in another, revisit ownership or evidence rather than declaring the entire rollout a success.

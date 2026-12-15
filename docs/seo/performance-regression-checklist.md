@@ -1,0 +1,11 @@
+# Performance regression checklist
+
+- Build and run in production mode. Keep the benchmark machine idle, pin Lighthouse 13.8.0 and the browser version, and repeat each route and profile three times. Compare medians, LCP candidates and the reported machine benchmark index.
+- For mobile, use Lighthouse's default simulation with a 412 × 823 viewport, 150 ms RTT, 1,638.4 Kbps throughput and 4× CPU slowdown. For desktop, use formFactor desktop, a 1350 × 940 viewport, 40 ms RTT, 10,240 Kbps throughput and a 1× CPU multiplier. Use the same route order, lab conditions and app configuration on both builds.
+- Test Home, Services, AI Agents, Insights, About and Contact on the production-mode site. Test article performance with equivalent synthetic published metadata and MDX in a separate checkout. Preview must remain noindex and all real draft URLs must be inaccessible publicly.
+- Inspect JavaScript and CSS transfers from the route request waterfall. Confirm the NEX shell loads immediately, conversation and streaming code load on open, and the API is first requested after sending. Verify dismissal, keyboard focus, navigation persistence, provider failure and the existing server-side quota/consent tests.
+- Check the heading and meaningful text in raw HTML. Confirm no animation hides the H1, users who prefer reduced motion can read all content, and scroll reveals and paused marquees respect feature visibility.
+- Compare screenshots at 1440 and 390 px and test overflow at 1920, 1440, 1280, 1024, 768, 430, 390, 375 and 320 px. Check touch and keyboard navigation, portfolio interaction and contact validation. Run axe and review focus and motion manually.
+- Validate one Geist request on the public routes, responsive asset sizes, cached framework assets, lazy image loading and priority only for a measured LCP image.
+- Confirm canonical URLs, organization IDs, Open Graph links, XML sitemap, robots directives, LLMS.txt, RSS, internal links and crawler restrictions in raw production and preview outputs. Run ESLint, TypeScript, all tests and both builds.
+- Track p75 LCP, INP and CLS only when consent and deployment approvals permit real-user measurement. Local Lighthouse cannot supply these field results.
