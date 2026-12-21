@@ -16,13 +16,13 @@ export function ChatbotToggle({ open, onToggle, buttonRef }: { open: boolean; on
   }
 
   return (
-    <button ref={buttonRef} type="button" className="sebs-chat__toggle" aria-label={open ? 'Minimize NEX chat' : 'Talk to NEX'}
+    <button ref={buttonRef} type="button" className="sebs-chat__toggle" aria-label={open ? 'Close SEBS AI chat' : 'Talk to SEBS AI'}
       aria-expanded={open} aria-controls={open ? 'sebs-ai-panel' : undefined} aria-haspopup="dialog" onClick={onToggle}
       onPointerMove={followPointer} onPointerLeave={event => {
         for (const name of ['--nex-x', '--nex-y', '--nex-tilt']) event.currentTarget.style.removeProperty(name);
       }}>
       <NexRobot />
-      <span className="nex-tooltip" aria-hidden="true">{open ? 'Minimize chat' : 'Talk to NEX'}</span>
+      <span className="nex-tooltip" aria-hidden="true">{open ? 'Minimize chat' : 'Talk to SEBS AI'}</span>
     </button>
   );
 }

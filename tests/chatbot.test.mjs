@@ -16,6 +16,68 @@ const dependencies = (next = async function* () { yield 'First '; yield 'second'
 });
 const events = async response => (await response.text()).trim().split('\n').map(line => JSON.parse(line));
 
+test('local quotas are bounded and production still requires the shared store', async () => {
+  const env = { CHATBOT_LOCAL_DEV: '1', AI_VISITOR_REQUEST_LIMIT: '1' };
+  assert.equal(usageMonitor({ ...env, NODE_ENV: 'production' }).ready, false);
+  const dev = { ...env, NODE_ENV: 'development' };
+  assert.equal(await usageMonitor(dev).reserve(request({})), true);
+  assert.equal(await usageMonitor(dev).reserve(request({})), false);
+  assert.equal(usageMonitor({ ...dev, SUPABASE_URL: origin }).ready, false);
+});
+
+test('development privacy override is confined to free local requests', async () => {
+  for (const [mode, model, zdr] of [['production', 'openrouter/free', true], ['development', 'paid', true],
+    ['development', 'openrouter/free', false]]) {
+    const provider = openRouterProvider({ NODE_ENV: mode, CHATBOT_LOCAL_DEV: '1', CHATBOT_DEV_ALLOW_NON_ZDR: '1',
+      OPENROUTER_API_KEY: 'fixture', OPENROUTER_MODEL: model }, async (_, options) => {
+      const policy = JSON.parse(options.body).provider;
+      assert.equal(policy.zdr, zdr);
+      assert.equal(policy.data_collection, 'deny');
+      return new Response('data: [DONE]\n', { headers: { 'Content-Type': 'text/event-stream' } });
+    });
+    await provider.stream([user('Hello')], AbortSignal.timeout(1000)).next();
+  }
+});
+
+test('OpenRouter uses server configuration and preserves multilingual context', async () => {
+  for (const [language, prompt] of [['en', 'Our budget?'], ['si', 'මිල කීයද?'], ['ta', 'விலை என்ன?']]) {
+    const config = dependencies();
+    const messages = [user('A booking app'), { role: 'assistant', content: 'For hotels?' }, user(prompt)];
+    let sent;
+    config.provider = openRouterProvider({
+      OPENROUTER_API_KEY: 'fixture', OPENROUTER_MODEL: 'custom/model',
+      OPENROUTER_SITE_URL: origin, OPENROUTER_APP_NAME: 'Site AI',
+    }, async (url, options) => {
+      sent = { url, headers: options.headers, payload: JSON.parse(options.body) };
+      return new Response('data: {"choices":[{"delta":{"content":"OK"}}]}\n\ndata: [DONE]\n\n',
+        { headers: { 'Content-Type': 'text/event-stream' } });
+    });
+    const response = await handleChat(request({ messages }), config);
+    assert.equal((await events(response)).at(-1).type, 'done');
+    assert.equal(sent.url, 'https://openrouter.ai/api/v1/chat/completions');
+    assert.equal(sent.headers['HTTP-Referer'], origin);
+    assert.equal(sent.headers['X-Title'], 'Site AI');
+    assert.equal(sent.payload.model, 'custom/model');
+    assert.deepEqual(sent.payload.messages.slice(1), messages);
+    assert.ok(sent.payload.messages[0].content.includes('Visitor language hint: ' + language));
+  }
+});
+
+test('provider failures are safe and missing credentials prevent inference', async () => {
+  for (const status of [0, 400, 401, 402, 403, 404, 429, 500, 502, 503]) {
+    const config = dependencies();
+    let called = false;
+    config.provider = openRouterProvider({ OPENROUTER_API_KEY: status ? 'fixture' : '' }, async () => {
+      called = true;
+      return new Response('private provider detail', { status });
+    });
+    const response = await handleChat(request({ messages: [user('Help')] }), config);
+    assert.equal(called, Boolean(status));
+    assert.equal(response.status, status === 429 ? 429 : 503);
+    assert.doesNotMatch(await response.text(), /private provider detail|fixture/);
+  }
+});
+
 test('chat streams a validated answer and strips contact details before inference', async () => {
   const response = await handleChat(request({ messages: [user('Help with a project. Email example@company.test or call +94 71 234 5678.')], language: 'en' }),
     dependencies(async function* (messages, signal) {

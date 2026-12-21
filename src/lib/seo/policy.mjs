@@ -5,7 +5,7 @@ const searchAndRetrievalAgents = [
 ];
 const trainingAgents = ['GPTBot', 'Applebot-Extended', 'Google-Extended', 'ClaudeBot', 'CCBot'];
 
-export const corePublicPaths = ['/', '/about', '/contact'];
+export const corePublicPaths = ['/', '/about', '/contact', '/insights', '/services'];
 
 /** @param {boolean} indexable @param {string} sitemap */
 export function robotsPolicy(indexable, sitemap) {
@@ -30,8 +30,7 @@ export function sitemapPaths(indexable, published, services = []) {
   const categories = [...new Set(articles.map(article => article.category))];
   return [
     ...corePublicPaths.map(path => ({ path })),
-    ...(services.length ? ['/services', ...services].map(path => ({ path })) : []),
-    ...(articles.length ? [{ path: '/insights' }] : []),
+    ...services.map(path => ({ path })),
     ...categories.map(category => ({ path: `/insights/category/${category}` })),
     ...articles.map(article => ({
       path: `/insights/${article.slug}`,

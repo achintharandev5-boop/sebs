@@ -5,12 +5,16 @@ const actions = new Set([
 ]);
 const channels = new Set(['email', 'telephone', 'whatsapp', 'facebook', 'instagram', 'linkedin', 'booking', 'contact']);
 export const consentKey = 'sebs.cookie-preferences.v1';
-export const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
+export const policyVersion = 2;
+const days = Number(process.env.NEXT_PUBLIC_CONSENT_DAYS);
+export const preferenceLifetime = (Number.isInteger(days) && days > 0 && days <= 365 ? days : 180) * 24 * 60 * 60 * 1000;
 
 export function readConsent(value, now = Date.now()) {
   try {
     const data = JSON.parse(value);
-    if (data?.version === 1 && typeof data.analytics === 'boolean' && typeof data.marketing === 'boolean' &&
+    if (data?.version === policyVersion && typeof data.external === 'boolean' &&
+      Number.isSafeInteger(data.savedAt) && data.savedAt > 0 && data.savedAt <= now &&
+      data.expires === data.savedAt + preferenceLifetime && typeof data.analytics === 'boolean' && typeof data.marketing === 'boolean' &&
       Number.isFinite(data.expires) && data.expires > now && data.expires <= now + preferenceLifetime) return data;
   } catch {
     // An unreadable preference is equivalent to no optional permission.

@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import '@/styles/design-system.css';
 import '@/styles/enterprise.css';
+import '@/styles/depth.css';
 import { EnterpriseNav } from '@/components/layout/EnterpriseNav';
 import { siteConfig } from '@/config/site';
 import { homeDescription, homeTitle, indexing, locale, socialImage } from '@/lib/seo/metadata';
@@ -76,7 +77,7 @@ export default function RootLayout({
 }) {
   const measurement = analyticsConfig();
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       {/* Browser extensions can add attributes to body before hydration. */}
       <body className="min-h-screen bg-background text-white" suppressHydrationWarning>
         <a className="skip-to-content" href="#main-content">Skip to content</a>
@@ -84,7 +85,7 @@ export default function RootLayout({
           <EnterpriseNav />
           {children}
           <ChatbotProvider channels={handoff} allowedLinks={verifiedChatLinks()} />
-          {measurement && <SiteConsent config={measurement} />}
+          <SiteConsent config={measurement ?? {}} />
         </MotionProvider>
       </body>
     </html>

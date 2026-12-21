@@ -15,7 +15,7 @@ export function EditorialReveal({ sectionId }: { sectionId: string }) {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
-      if (native.matches && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 20%')) {
+      if ((native.matches || navigator.hardwareConcurrency <= 4 || document.documentElement.hasAttribute('data-motion-lite')) && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 20%')) {
         const words = paragraph.querySelectorAll<HTMLElement>('.enterprise-about__word');
         words.forEach((word, index) => word.style.setProperty('--progress', (index * 48 / words.length) + '%'));
         section?.classList.add('native-editorial');

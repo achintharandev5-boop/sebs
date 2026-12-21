@@ -1,20 +1,47 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import localFont from 'next/font/local';
+import { setExternal } from './external';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import type { analyticsConfig } from '@/lib/analytics/config.mjs';
 import { analyticsEvent } from '@/lib/analytics/dispatch.mjs';
-import { analyticsPayload, consentKey, googleConsent, preferenceLifetime, readConsent } from '@/lib/analytics/events.mjs';
+import { analyticsPayload, consentKey, googleConsent, policyVersion, preferenceLifetime, readConsent } from '@/lib/analytics/events.mjs';
 import './analytics.css';
 
-type Preferences = { analytics: boolean; marketing: boolean };
+type Preferences = { external: boolean; analytics: boolean; marketing: boolean };
 type Stored = Preferences & { version: number; expires: number };
-type Config = NonNullable<ReturnType<typeof analyticsConfig>>;
+type Config = Partial<NonNullable<ReturnType<typeof analyticsConfig>>>;
+const poppins = localFont({
+  src: [
+    { path: '../../app/fonts/poppins/Poppins-400.woff2', weight: '400' },
+    { path: '../../app/fonts/poppins/Poppins-600.woff2', weight: '600' },
+  ], preload: false, display: 'swap',
+});
 type Action = { name: string; page_type: string; source?: string; channel?: string };
 type Provider = 'google' | 'clarity' | 'meta' | 'linkedin';
-const denied: Preferences = { analytics: false, marketing: false };
-const allowed: Preferences = { analytics: true, marketing: true };
+const denied: Preferences = { external: false, analytics: false, marketing: false };
+const allowed: Preferences = { external: true, analytics: true, marketing: true };
 const measurementEvent = 'sebs:measurement';
+
+function privacySignal() {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
+function cleanCookies(prefs: Preferences) {
+  try {
+    const host = location.hostname;
+    const domains = ['', '; Domain=' + host];
+    if (host === 'sebslabs.com' || host.endsWith('.sebslabs.com')) domains.push('; Domain=sebslabs.com');
+    for (const entry of document.cookie.split(';')) {
+      const name = entry.trim().split('=')[0];
+      if ((!prefs.analytics && /^(_ga(_[\w-]+)?|_gid|_gat|_clck|_clsk)$/.test(name)) ||
+          (!prefs.marketing && /^(_fbp|_fbc|_gcl_au|li_fat_id)$/.test(name))) {
+        for (const domain of domains) document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+      }
+    }
+  } catch { /* Browser storage may be disabled. */ }
+}
 
 function storedPreference(): Stored | null {
   try { return readConsent(localStorage.getItem(consentKey)); } catch { return null; }
@@ -77,26 +104,45 @@ export function SiteConsent({ config }: { config: Config }) {
   const [choice, setChoice] = useState<Stored | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement>(null);
-  const persistentControl = useRef<HTMLButtonElement>(null);
+  const [gpc, setGpc] = useState(false);
   const lastAction = useRef<{ key: string; time: number } | null>(null);
   const engaged = useRef('');
-  const preferences = choice ?? denied;
+  const preferences = gpc ? { ...(choice ?? denied), marketing: false } : choice ?? denied;
+  useEffect(() => {
+    if (!hydrated) return;
+    setExternal(preferences.external);
+    cleanCookies({ ...denied, analytics: preferences.analytics, marketing: preferences.marketing });
+  }, [hydrated, preferences.external, preferences.analytics, preferences.marketing]);
   const allowedAnalysis = preferences.analytics && !!(config.google || config.tagManager || config.clarity);
   const allowedMarketing = preferences.marketing && !!(config.meta || config.linkedin || config.tagManager);
   const collection = allowedAnalysis || allowedMarketing;
 
   useEffect(() => {
-    const sync = () => setChoice(storedPreference());
+    const sync = () => {
+      setGpc(privacySignal());
+      setChoice(storedPreference());
+    };
+    function openSettings(event: MouseEvent) {
+      const button = event.target instanceof Element && event.target.closest<HTMLElement>('[data-cookie-settings]');
+      if (!button || !dialog.current) return;
+      returnFocus.current = button;
+      dialog.current.showModal();
+    }
+    document.addEventListener('click', openSettings);
     const storage = (event: StorageEvent) => { if (!event.key || event.key === consentKey) sync(); };
     const visible = () => {
+      if (!document.hidden) setGpc(privacySignal());
       if (!document.hidden) setChoice(previous => previous && previous.expires <= Date.now() ? storedPreference() : previous);
     };
     // Schedule local persistence updates after browser hydration.
     const task = window.setTimeout(() => { sync(); setHydrated(true); }, 0);
+    window.addEventListener('pageshow', sync);
     window.addEventListener('storage', storage);
     document.addEventListener('visibilitychange', visible);
     return () => {
+      document.removeEventListener('click', openSettings);
       clearTimeout(task);
+      window.removeEventListener('pageshow', sync);
       window.removeEventListener('storage', storage);
       document.removeEventListener('visibilitychange', visible);
     };
@@ -167,27 +213,19 @@ export function SiteConsent({ config }: { config: Config }) {
   }, [allowedAnalysis, choice, collection, path]);
 
   function save(prefs: Preferences) {
-    const value = { version: 1, ...prefs, expires: Date.now() + preferenceLifetime };
+    const savedAt = Date.now();
+    const value = { version: policyVersion, savedAt, ...prefs, marketing: prefs.marketing && !privacySignal(), expires: savedAt + preferenceLifetime };
     try { localStorage.setItem(consentKey, JSON.stringify(value)); } catch { /* Use the current tab's preference. */ }
+    setGpc(privacySignal());
     setChoice(value);
     if (dialog.current?.open) dialog.current.close();
-    else requestAnimationFrame(() => persistentControl.current?.focus());
-  }
-
-  function manage(event: ReactMouseEvent<HTMLButtonElement>) {
-    returnFocus.current = event.currentTarget;
-    const form = dialog.current?.querySelector('form');
-    for (const key of ['analytics', 'marketing'] as const) {
-      const field = form?.elements.namedItem(key);
-      if (field instanceof HTMLInputElement) field.checked = preferences[key];
-    }
-    dialog.current?.showModal();
+    else document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true });
   }
 
   function saveForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    save({ analytics: data.has('analytics'), marketing: data.has('marketing') });
+    save({ external: data.has('external'), analytics: data.has('analytics'), marketing: data.has('marketing') });
   }
 
   if (!hydrated) return null;
@@ -197,41 +235,43 @@ export function SiteConsent({ config }: { config: Config }) {
       {collection && (
         <div key={key} hidden>
           {config.tagManager && preferences.analytics && preferences.marketing
-            ? <MeasurementFrame provider="google" id={config.google} tagManager={config.tagManager} consent={preferences} />
+            ? <MeasurementFrame provider="google" id={config.google ?? ''} tagManager={config.tagManager} consent={preferences} />
             : config.google && !config.tagManager && allowedAnalysis && <MeasurementFrame provider="google" id={config.google} consent={preferences} />}
           {config.clarity && allowedAnalysis && <MeasurementFrame provider="clarity" id={config.clarity} consent={preferences} />}
           {config.meta && allowedMarketing && <MeasurementFrame provider="meta" id={config.meta} consent={preferences} />}
           {config.linkedin && allowedMarketing && <MeasurementFrame provider="linkedin" id={config.linkedin} conversion={config.linkedinConversion} consent={preferences} />}
         </div>
       )}
-      {choice ? (
-        <button ref={persistentControl} type="button" className="consent-settings" onClick={manage}>Cookie settings</button>
-      ) : (
-        <aside className="consent-banner" aria-labelledby="consent-banner-title">
-          <h2 id="consent-banner-title">Cookie preferences</h2>
-          <p>Choose whether to allow optional analytics and marketing. Essential site functions are always available.</p>
+      {!choice && (
+        <aside className={`consent-banner ${poppins.className}`} aria-labelledby="consent-banner-title">
+          <h2 id="consent-banner-title">Your privacy matters.</h2>
+          <p>We use cookies and similar technologies to improve your experience, understand website usage and provide relevant content. You can manage your preferences at any time.</p>
+          <p><a href={config.privacyUrl || '/privacy-policy'}>Privacy Policy</a> &middot; <a href="/cookie-policy">Cookie Policy</a></p>
+          {gpc && <p>Global Privacy Control is on. Marketing stays off.</p>}
           <div className="consent-actions">
-            <button type="button" onClick={() => save(allowed)}>Accept all</button>
-            <button type="button" onClick={() => save(denied)}>Reject optional cookies</button>
-            <button type="button" onClick={manage}>Manage preferences</button>
+            <button onClick={() => save(allowed)}>Accept All</button>
+            <button onClick={() => save(denied)}>Reject Non-Essential</button>
+            <button data-cookie-settings>Customize Preferences</button>
           </div>
         </aside>
       )}
-      <dialog ref={dialog} className="consent-dialog" aria-labelledby="consent-dialog-title" onClose={() => {
+      <dialog ref={dialog} className={`consent-dialog ${poppins.className}`} aria-labelledby="consent-dialog-title" onClose={() => {
+        dialog.current?.querySelector('form')?.reset();
         if (returnFocus.current?.isConnected) returnFocus.current.focus();
-        else persistentControl.current?.focus();
+        else document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true });
       }}>
-        <form onSubmit={saveForm}>
-          <h2 id="consent-dialog-title">Manage cookie preferences</h2>
-          <p>Change or withdraw optional permissions at any time in Cookie settings.</p>
-          <dl><dt>Essential · Always active</dt><dd>Remembers privacy choices and supports basic site functions.</dd></dl>
-          <label><input type="checkbox" name="analytics" /> <span><strong>Analytics cookies</strong><small>Measure how the website is used.</small></span></label>
-          <label><input type="checkbox" name="marketing" /> <span><strong>Marketing cookies</strong><small>Measure advertising and enquiry conversions.</small></span></label>
-          {config.privacyUrl && <p><a href={config.privacyUrl}>Privacy Policy</a></p>}
+        <form key={key + ':' + preferences.external + ':' + gpc} onSubmit={saveForm}>
+          <button type="button" aria-label="Close preferences" className="consent-close" onClick={() => dialog.current?.close()}>&times;</button>
+          <h2 id="consent-dialog-title">Privacy preferences</h2>
+          <p>Change or withdraw consent anytime in Cookie Settings.</p>
+          <label><input type="checkbox" checked disabled /><span>Strictly Necessary<small>Always on. Stores your choices and supports essential site functions.</small></span></label>
+          <label><input type="checkbox" name="analytics" defaultChecked={preferences.analytics} /><span>Analytics<small>Allow configured Google Analytics and Clarity tools to measure usage.</small></span></label>
+          <label><input type="checkbox" name="marketing" disabled={gpc} defaultChecked={preferences.marketing} /><span>Marketing<small>{gpc ? 'Disabled by Global Privacy Control.' : 'Allow configured Meta and LinkedIn tools to measure conversions. Tag Manager requires both marketing and analytics.'}</small></span></label>
+          <label><input type="checkbox" name="external" defaultChecked={preferences.external} /><span>External Services<small>Load the TechBehemoths badge and enable the Cal.com calendar on request. Providers receive browser and network details.</small></span></label>
           <div className="consent-actions">
-            <button type="submit">Save preferences</button>
-            <button type="button" onClick={() => save(denied)}>Reject optional cookies</button>
-            <button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
+            <button type="button" onClick={() => save(allowed)}>Accept All</button>
+            <button type="button" onClick={() => save(denied)}>Reject Non-Essential</button>
+            <button type="submit">Save Preferences</button>
           </div>
         </form>
       </dialog>

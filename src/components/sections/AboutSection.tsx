@@ -1,5 +1,6 @@
 import { EditorialReveal } from '@/components/sections/EditorialReveal';
 import { Fragment } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, BrainCircuit, CodeXml, Server } from 'lucide-react';
 import { SectionContainer } from '@/components/ui/SectionContainer';
 
@@ -36,10 +37,10 @@ export function AboutSection() {
           );
         })}
       </p>
-      <a className="ds-btn ds-btn--ghost enterprise-about__link" href="#services">
+      <Link className="ds-btn ds-btn--ghost enterprise-about__link" href="/about">
         <span>LEARN MORE ABOUT SEBS LABS</span>
         <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
-      </a>
+      </Link>
     </SectionContainer>
   );
 }

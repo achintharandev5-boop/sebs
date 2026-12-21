@@ -1,8 +1,12 @@
+import localFont from 'next/font/local';
+import { canonicalUrl } from '@/config/seo-origin.mjs';
+import { JsonLd, organizationId } from '@/lib/seo/structured-data';
+import { LeadershipCard } from './LeadershipCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowUpRight, BrainCircuit, Cloud, CodeXml, Compass, Handshake, Lightbulb,
-  MonitorSmartphone, ShieldCheck, Target, UserRound, Workflow,
+  MonitorSmartphone, ShieldCheck, Target, Workflow,
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -34,10 +38,23 @@ const capabilities = [
   { title: 'Technology Consulting', href: '/services/technology-consulting', Icon: Workflow },
 ];
 
-const leaders: readonly { name: string; role: string; image?: string; linkedin?: string }[] = [
-  { name: 'Achintha Randev', role: 'Founder & CEO' },
-  { name: 'Kevin Rushdi', role: 'Co-founder & COO' },
-];
+const poppins = localFont({
+  src: [
+    { path: '../fonts/poppins/Poppins-400.woff2', weight: '400' },
+    { path: '../fonts/poppins/Poppins-500.woff2', weight: '500' },
+  ],
+  preload: false,
+});
+
+const leaders = [
+  { slug: 'achintha-randev', portrait: 'achintha-randev-ceo.webp', name: 'Achintha Randev', role: 'Founder & Chief Executive Officer (CEO)', founder: true },
+  { slug: 'kevin-rushdi', portrait: 'kevin-rushdi.webp', name: 'Kevin Rushdi', role: 'Co-founder & Chief Operating Officer (COO)', founder: true },
+  { slug: 'udith-sandaruwan', portrait: 'udith-sandaruwan-cto.webp', name: 'Udith Sandaruwan', role: 'Chief Technology Officer (CTO)', founder: false },
+].map(person => ({
+  ...person,
+  image: '/images/leadership/' + person.portrait,
+  id: canonicalUrl('/about') + '#' + person.slug,
+}));
 
 export function VisionAndMission() {
   return (
@@ -102,38 +119,54 @@ export function Capabilities() {
 }
 
 export function Leadership() {
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      legalName: 'SEBS (Private) Limited',
+      founder: leaders.filter(person => person.founder).map(({ id }) => ({ '@id': id })),
+      employee: leaders.map(({ id }) => ({ '@id': id })),
+    },
+    ...leaders.map(({ id, name, role, image }) => ({
+      '@type': 'Person',
+      '@id': id,
+      name,
+      jobTitle: role,
+      image: canonicalUrl(image),
+      worksFor: { '@id': organizationId },
+    })),
+  ];
+
   return (
-    <SectionContainer labelledBy="about-leadership-heading">
-      <ScrollReveal className="about-page__heading">
-        <SectionHeading id="about-leadership-heading" description="The people behind our vision.">
+    <SectionContainer className={poppins.className} labelledBy="about-leadership-heading">
+      <JsonLd graph={graph} />
+      <ScrollReveal className="about-page__heading about-page__leadership-heading">
+        <SectionHeading
+          id="about-leadership-heading"
+          eyebrow="OUR LEADERSHIP"
+          description="The people behind our vision, innovation and technology."
+        >
           Meet our leadership.
         </SectionHeading>
       </ScrollReveal>
-      <div className="about-page__pair about-page__profiles">
-        {leaders.map(({ name, role, image, linkedin }, index) => (
-          <ScrollReveal className="about-page__cell" delay={index * entrance.stagger} key={name}>
-            <Card className="about-page__profile">
+      <div className="about-page__profiles">
+        {leaders.map(({ slug, name, role, image }, index) => (
+          <ScrollReveal className="about-page__cell" delay={index * entrance.stagger} key={slug}>
+            <LeadershipCard id={slug}>
               <div className="about-page__portrait">
-                {image ? (
-                  <Image src={image} alt="" fill sizes="(max-width: 640px) 90vw, 448px" />
-                ) : (
-                  <UserRound className="about-page__placeholder" aria-hidden="true" strokeWidth={1} />
-                )}
+                <Image
+                  src={image}
+                  alt={`Portrait of ${name}, ${role}`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 384px"
+                />
               </div>
               <div className="about-page__profile-caption">
-                <div>
-                  <h3 className="type-card">{name}</h3>
-                  <p className="type-description">{role}</p>
-                </div>
-                {linkedin && (
-                  <Button href={linkedin} variant="icon" aria-label={`${name} on LinkedIn`}>
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M6.5 9H3.1v12h3.4V9ZM4.8 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7.6 6H9.1v12h3.4v-6.5c0-1.7.4-2.8 2-2.8 1.5 0 1.8 1.1 1.8 2.8V21h3.5v-7.4c0-3-1.4-4.8-4.2-4.8-1.3 0-2.5.6-3.2 1.6V9Z" />
-                    </svg>
-                  </Button>
-                )}
+                <h3 className="type-card">{name}</h3>
+                <p className="type-description">{role}</p>
               </div>
-            </Card>
+            </LeadershipCard>
           </ScrollReveal>
         ))}
       </div>

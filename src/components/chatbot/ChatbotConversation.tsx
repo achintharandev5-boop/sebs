@@ -9,7 +9,6 @@ import type { ChatEvent, ChatHandoff, ChatMessage } from './ChatbotTypes';
 import { emitAnalytics } from '@/lib/analytics/dispatch.mjs';
 
 const ChatbotMessages = dynamic(() => import('./ChatbotMessages').then(module => module.ChatbotMessages));
-const ChatbotLeadCapture = dynamic(() => import('./ChatbotLeadCapture').then(module => module.ChatbotLeadCapture));
 
 export function ChatbotConversation({ channels, allowedLinks, open, close, dock }: {
   channels: ChatHandoff; allowedLinks: string[]; open: boolean; close: () => void; dock: RefObject<HTMLDivElement | null>;
@@ -19,9 +18,6 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
-  const [lead, setLead] = useState(false);
-  const [project, setProject] = useState(false);
-  const [hasReply, setHasReply] = useState(false);
   const request = useRef<AbortController | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -55,9 +51,6 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
     setPending(false);
     setError('');
     setDraft('');
-    setLead(false);
-    setProject(false);
-    setHasReply(false);
     setMessages([]);
     input.current?.focus({ preventScroll: true });
   }
@@ -67,6 +60,7 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
     if (!last || request.current) return;
     const controller = new AbortController();
     request.current = controller;
+    input.current?.focus({ preventScroll: true });
     const answer: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', content: '' };
     const language = languageOf(last.content, navigator.language.slice(0, 2));
     const copy = notices[language];
@@ -82,7 +76,7 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ language, messages: requestContext(history) }),
-        signal: controller.signal,
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(process.env.NODE_ENV === 'development' ? 100_000 : 65_000)]),
       });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
@@ -113,7 +107,6 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
         reader.releaseLock();
       }
       if (!completed) throw new Error(copy.unavailable);
-      if (request.current === controller) setHasReply(true);
     } catch (reason) {
       if (request.current !== controller) return;
       setMessages(streamText ? [...history, { ...answer, content: streamText, incomplete: true }] : history);
@@ -127,11 +120,10 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
     }
   }
 
-  function send(text = draft, projectAction = false) {
+  function send(text = draft) {
     const value = text.trim().slice(0, maxMessage);
     if (!value || request.current) return;
     emitAnalytics('nex_message_started');
-    if (projectAction || /project|enquir|quote|proposal|ව්‍යාපෘති|திட்டம்/i.test(value)) setProject(true);
     const history = [...messages];
     // A stopped turn with no answer cannot be included in the next alternating context.
     if (history.at(-1)?.role === 'user') history.pop();
@@ -144,26 +136,15 @@ export function ChatbotConversation({ channels, allowedLinks, open, close, dock 
     void generate(messages.at(-1)?.role === 'assistant' ? messages.slice(0, -1) : messages);
   }
 
-  function startLead() {
-    setLead(true);
-  }
-
-  const latestUser = [...messages].reverse().find(message => message.role === 'user')?.content || '';
-  const requirements = /one question at a time|what services does|how can ai and business|how can i book/i.test(latestUser) ? '' : latestUser;
-
   return (
-    <ChatbotPanel open={open} expanded={expanded} channels={channels} onLead={startLead} closeRef={closeButton}
+    <ChatbotPanel open={open} expanded={expanded} channels={channels} closeRef={closeButton}
       onClose={close} onReset={reset} onExpand={() => setExpanded(value => !value)}
-      showHandoff={!lead} project={project || hasReply || Boolean(error)}>
-      {lead ? <ChatbotLeadCapture initialRequirements={requirements} onBack={() => setLead(false)} /> : (
-        <>
-          <ChatbotMessages messages={messages} pending={pending} allowedLinks={allowedLinks} error={error} onRetry={retry} onNavigate={close}>
-            {!messages.length && <ChatbotWelcome onSelect={send} />}
-          </ChatbotMessages>
-          <ChatbotComposer value={draft} onChange={setDraft} onSend={() => send()} pending={pending}
-            onStop={() => request.current?.abort()} inputRef={input} />
-        </>
-      )}
+    >
+      <ChatbotMessages messages={messages} pending={pending} allowedLinks={allowedLinks} error={error} onRetry={retry} onNavigate={close}>
+        {!messages.length && <ChatbotWelcome consultation={channels.consultation} onSelect={send} />}
+      </ChatbotMessages>
+      <ChatbotComposer value={draft} onChange={setDraft} onSend={() => send()} pending={pending}
+        onStop={() => request.current?.abort()} inputRef={input} />
     </ChatbotPanel>
   );
 }

@@ -84,7 +84,7 @@
 .sebs-chat[data-open='true'] :is(.nex-float, .nex-drift) { animation: none; }
 .sebs-chat[data-open='true'] .nex-eye { height: 12px; }
 .sebs-chat[data-open='true'] .nex-smile { opacity: 1; }
-.sebs-chat__brand svg { animation: sebs-chat-sparkle 900ms ease both; }
+.sebs-chat__brand svg { animation: sebs-chat-greet 900ms ease both; }
 @keyframes nex-float { 0%, 100% { translate: 0 1px; } 50% { translate: 0 -2px; } }
 @keyframes nex-drift { 0%, 30%, 74%, 100% { translate: 0 0; } 40%, 56% { translate: .9px -.4px; } 82%, 90% { translate: -.8px .3px; } }
 @keyframes nex-breathe { from { opacity: .52; } to { opacity: 1; } }
@@ -121,6 +121,7 @@
   width: min(660px, calc(100vw - 2 * var(--chat-edge)));
   height: min(740px, calc(var(--chat-viewport) - 2 * var(--chat-edge) - var(--chat-toggle) - 14px));
 }
+.sebs-chat__panel :is(button, textarea) { font-family: inherit; }
 .sebs-chat__panel:focus-within { border-color: rgb(124 58 237 / 0.50); }
 .sebs-chat__panel[aria-hidden='true'] { pointer-events: none; }
 .sebs-chat__header {
@@ -176,7 +177,8 @@
 .sebs-chat__welcome h3, .sebs-chat__lead h3 { margin: 11px 0 6px; font-size: var(--type-card); font-weight: var(--weight-heading); letter-spacing: -.03em; }
 .sebs-chat__welcome p { margin: 0; color: var(--enterprise-muted); line-height: var(--line-body); }
 .sebs-chat__quick { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 14px; }
-.sebs-chat__quick button {
+.sebs-chat__quick :is(button, a) {
+  text-decoration: none;
   display: grid;
   grid-template-columns: auto 1fr auto;
   justify-items: start;
@@ -192,7 +194,7 @@
   cursor: pointer;
   transition: border-color var(--hover-duration), background var(--hover-duration), color var(--hover-duration);
 }
-.sebs-chat__quick button:hover { color: var(--enterprise-accent); border-color: var(--enterprise-purple-light); background: var(--enterprise-elevated); }
+.sebs-chat__quick :is(button, a):hover { color: var(--enterprise-accent); border-color: var(--enterprise-purple-light); background: var(--enterprise-elevated); }
 .sebs-chat__quick svg { color: var(--enterprise-purple-light); }
 .sebs-chat__user, .sebs-chat__assistant { animation: sebs-chat-arrive 220ms var(--ease-out); }
 .sebs-chat__user { width: fit-content; max-width: 92%; margin: 0 0 14px auto; padding: 8px 12px; border-radius: 12px; background: var(--enterprise-elevated); white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--line-body); }
@@ -249,23 +251,24 @@
 .sebs-chat__lead-result svg { color: var(--enterprise-accent); }
 
 @keyframes sebs-chat-arrive { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
-@keyframes sebs-chat-sparkle { 50% { scale: 1.16; rotate: 10deg; } }
+@keyframes sebs-chat-greet { 50% { scale: 1.16; rotate: 10deg; } }
 @keyframes sebs-chat-pulse { to { opacity: .38; translate: 0 -2px; } }
 @media (max-width: 600px) {
   .sebs-chat, .site-footer { --chat-edge: 16px; --chat-toggle: 60px; }
   .sebs-chat__panel, .sebs-chat__panel[data-expanded='true'] {
-    width: calc(100vw - max(var(--chat-edge), env(safe-area-inset-left)) - max(var(--chat-edge), env(safe-area-inset-right)));
-    height: min(650px, calc(var(--chat-viewport) - 2 * var(--chat-edge) - var(--chat-toggle) - 10px));
-    inset-block-end: calc(var(--chat-toggle) + 10px);
+    z-index: 2;
+    inset-inline-end: calc(-1 * var(--chat-right));
+    inset-block-end: calc(-1 * max(var(--chat-edge), env(safe-area-inset-bottom)));
+    width: 100vw;
+    height: var(--chat-viewport);
+    max-height: var(--chat-viewport);
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+    border-radius: 0;
     transition-property: border-color;
   }
   .sebs-chat__header { min-height: 55px; padding: 7px 10px; }
   .sebs-chat__header-actions { gap: 0; }
-  .sebs-chat__panel[data-expanded='true'] {
-    z-index: 1;
-    height: min(760px, calc(var(--chat-viewport) - var(--chat-edge) - var(--chat-toggle) - 18px));
-    max-height: calc(var(--chat-viewport) - var(--chat-edge) - var(--chat-toggle) - 18px);
-  }
+  .sebs-chat__expand { display: none; }
   .sebs-chat__composer textarea, .sebs-chat__lead-form :is(input, textarea, select) { font-size: 16px; }
 }
 @media (max-height: 460px) {

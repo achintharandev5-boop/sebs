@@ -32,6 +32,21 @@ test('indexing fails closed unless deployment and origin agree', () => {
   assert.equal(resolveSeoEnvironment({ ...ready, NODE_ENV: 'development' }).mode, 'development');
 });
 
+test('Vercel production supplies missing SEO defaults without exposing preview builds', () => {
+  const env = { NODE_ENV: 'production', VERCEL_ENV: 'production' };
+  for (const origin of [undefined, productionOrigin, 'https://sebslabs.com']) {
+    const { indexable } = resolveSeoEnvironment({ ...env, NEXT_PUBLIC_SITE_URL: origin });
+    assert.equal(indexable, true);
+    assert.equal(robotsPolicy(indexable, canonicalUrl('/sitemap.xml')).sitemap, productionOrigin + '/sitemap.xml');
+    assert.ok(sitemapPaths(indexable, []).length > 0);
+  }
+  for (const changes of [
+    { VERCEL_ENV: 'preview' }, { NODE_ENV: 'development' }, { SEO_DEPLOYMENT_ENV: 'staging' },
+    { SEO_DEPLOYMENT_ENV: 'preview' }, { NEXT_PUBLIC_SITE_URL: 'https://staging.sebslabs.com' },
+    { NEXT_PUBLIC_SITE_URL: 'invalid' }, { CONTEXT: 'deploy-preview' },
+  ]) assert.equal(resolveSeoEnvironment({ ...env, ...changes }).indexable, false);
+});
+
 test('robots preserves technical exclusions for explicit search groups and blocks training', () => {
   const sitemap = canonicalUrl('/sitemap.xml');
   const rules = robotsPolicy(true, sitemap);
@@ -49,7 +64,7 @@ test('robots preserves technical exclusions for explicit search groups and block
 
 test('sitemap excludes empty areas and uses only real publication dates', () => {
   assert.deepEqual(sitemapPaths(false, []), []);
-  assert.deepEqual(sitemapPaths(true, []), [{ path: '/' }, { path: '/about' }, { path: '/contact' }]);
+  assert.deepEqual(sitemapPaths(true, []).map(entry => entry.path), ['/', '/about', '/contact', '/insights', '/services']);
   const records = [
     { slug: 'pending', category: 'company-news', publishedAt: null, updatedAt: null },
     { slug: 'published-example', category: 'software-engineering', publishedAt: '2026-11-01', updatedAt: '2026-11-05' },

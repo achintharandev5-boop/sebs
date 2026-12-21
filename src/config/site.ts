@@ -8,7 +8,7 @@ export const siteConfig = {
   url: productionOrigin,
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+94 70 687 6719',
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '',
     officeAddress: process.env.NEXT_PUBLIC_CONTACT_OFFICE_ADDRESS || '',
     businessHours: process.env.NEXT_PUBLIC_CONTACT_BUSINESS_HOURS || '',

@@ -1,8 +1,9 @@
 'use client';
 
+import { NexRobot } from './NexRobot';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
-import { ArrowDown, Copy, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDown, Copy, RotateCcw } from 'lucide-react';
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { languageOf } from '@/lib/chatbot/contract.mjs';
 import type { ChatMessage } from './ChatbotTypes';
@@ -20,7 +21,7 @@ const ChatbotMessage = memo(function ChatbotMessage({ message, allowedLinks, ret
 
   return (
     <div className="sebs-chat__assistant">
-      <span className="sebs-chat__message-icon"><Sparkles size={15} aria-hidden="true" /><span className="sr-only">SEBS AI</span></span>
+      <span className="sebs-chat__message-icon"><NexRobot /><span className="sr-only">SEBS AI</span></span>
       <div className="sebs-chat__answer">
         <div lang={languageOf(message.content)}>
           {streaming ? <p className="sebs-chat__partial">{message.content}</p> : (

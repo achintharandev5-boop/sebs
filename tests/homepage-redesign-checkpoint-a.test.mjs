@@ -96,7 +96,7 @@ test('About uses the enterprise editorial statement without WebGL', () => {
   assert.doesNotMatch(about, /Engineering intelligent solutions|enterprise-about__label/);
   assert.ok(about.includes('SEBS Labs brings together software engineering, artificial intelligence and technology infrastructure to help enterprises solve complex challenges, unlock new opportunities and build a smarter future.'));
   assert.ok(about.includes('LEARN MORE ABOUT SEBS LABS'));
-  assert.ok(about.includes('href="#services"'));
+  assert.match(about, /<Link\b[^>]*href="\/about"/);
   assert.doesNotMatch(about, /AboutSculpture|WebGLErrorBoundary|useWebGLSupport|<Canvas|about-v4__visual/);
   assert.match(about, /<EditorialReveal sectionId="about"/);
   assert.match(aboutMotion, /scrub: true/);

@@ -1,0 +1,367 @@
+{
+  "results": [
+    {
+      "width": 1920,
+      "sections": {
+        "#home": [
+          1033,
+          "hero-distance",
+          -15
+        ],
+        "#about": [
+          106,
+          "none",
+          -15
+        ],
+        "#services": [
+          342,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          1440,
+          "logo-float",
+          -15
+        ],
+        "#work": [
+          437,
+          "gallery-depth",
+          -15
+        ],
+        "#consultation": [
+          1374,
+          "none",
+          -15
+        ],
+        "#footer": [
+          1727,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "sections": {
+        "#home": [
+          1032,
+          "hero-distance",
+          -15
+        ],
+        "#about": [
+          106,
+          "none",
+          -15
+        ],
+        "#services": [
+          306,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          1265,
+          "logo-float",
+          -15
+        ],
+        "#work": [
+          386,
+          "gallery-depth",
+          -15
+        ],
+        "#consultation": [
+          1231,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          1251,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "sections": {
+        "#home": [
+          1032,
+          "hero-distance",
+          -15
+        ],
+        "#about": [
+          98,
+          "none",
+          -15
+        ],
+        "#services": [
+          266,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          1137,
+          "logo-float",
+          -15
+        ],
+        "#work": [
+          334,
+          "gallery-depth",
+          -15
+        ],
+        "#consultation": [
+          1071,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          1105,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 1024,
+      "sections": {
+        "#home": [
+          937,
+          "hero-distance",
+          -15
+        ],
+        "#about": [
+          86,
+          "none",
+          -15
+        ],
+        "#services": [
+          461,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          945,
+          "logo-float",
+          -15
+        ],
+        "#work": [
+          455,
+          "gallery-depth",
+          -15
+        ],
+        "#consultation": [
+          879,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          871,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 768,
+      "sections": {
+        "#home": [
+          683,
+          "hero-distance",
+          -15
+        ],
+        "#about": [
+          60,
+          "none",
+          -15
+        ],
+        "#services": [
+          333,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          689,
+          "logo-float",
+          -15
+        ],
+        "#work": [
+          329,
+          "gallery-depth",
+          -15
+        ],
+        "#consultation": [
+          623,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          637,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 430,
+      "sections": {
+        "#home": [
+          375,
+          "none",
+          -15
+        ],
+        "#about": [
+          60,
+          "none",
+          -15
+        ],
+        "#services": [
+          375,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          375,
+          "none",
+          -15
+        ],
+        "#work": [
+          357,
+          "none",
+          -15
+        ],
+        "#consultation": [
+          325,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          327,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "sections": {
+        "#home": [
+          335,
+          "none",
+          -15
+        ],
+        "#about": [
+          60,
+          "none",
+          -15
+        ],
+        "#services": [
+          335,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          335,
+          "none",
+          -15
+        ],
+        "#work": [
+          317,
+          "none",
+          -15
+        ],
+        "#consultation": [
+          285,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          287,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 375,
+      "sections": {
+        "#home": [
+          320,
+          "none",
+          -15
+        ],
+        "#about": [
+          60,
+          "none",
+          -15
+        ],
+        "#services": [
+          320,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          320,
+          "none",
+          -15
+        ],
+        "#work": [
+          302,
+          "none",
+          -15
+        ],
+        "#consultation": [
+          270,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          272,
+          "none",
+          -15
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "sections": {
+        "#home": [
+          265,
+          "none",
+          -15
+        ],
+        "#about": [
+          60,
+          "none",
+          -15
+        ],
+        "#services": [
+          265,
+          "none",
+          -15
+        ],
+        "#technology-ecosystem": [
+          265,
+          "none",
+          -15
+        ],
+        "#work": [
+          247,
+          "none",
+          -15
+        ],
+        "#consultation": [
+          215,
+          "scroll-reveal-enter",
+          -15
+        ],
+        "#footer": [
+          217,
+          "none",
+          -15
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client"
+  ]
+}

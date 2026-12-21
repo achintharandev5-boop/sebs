@@ -26,12 +26,12 @@ test('the global layout and typography lab use locally hosted Geist', () => {
   assert.doesNotMatch(lab, /next\/font|font-poppins/);
 });
 
-test('enterprise navigation includes the requested links and existing consultation destination', () => {
+test('enterprise navigation sends Build With Us to the Contact page', () => {
   const nav = read('src/components/layout/EnterpriseNav.tsx');
   for (const label of ['SEBS LABS', 'Home', 'About', 'Services', 'Contact', 'Build With Us']) {
     assert.ok(nav.includes(label), `Missing nav item ${label}`);
   }
-  assert.match(nav, /href="\/#consultation"/);
+  assert.match(nav, /href="\/contact"\s+measure="build_with_us"/);
   assert.match(nav, /aria-expanded=\{isOpen\}/);
   assert.match(nav, /label: 'Insights', href: '\/insights'/);
   assert.doesNotMatch(nav, /label: '(Products|Solutions|Industries|Careers)'/);
@@ -43,14 +43,14 @@ test('the enterprise hero uses the approved copy, working anchors and no animate
   const hero = read('src/components/sections/HeroSection.tsx');
   for (const copy of [
     'YOUR TECHNOLOGY PARTNER',
-    'Technology for enterprises',
-    'Intelligent software, AI and infrastructure solutions built for modern businesses.',
+    'Technology drives growth',
+    'Intelligent software, AI and infrastructure for every business.',
     'Build With Us',
     'Explore Services',
   ]) {
     assert.ok(hero.replace(/\s+/g, ' ').includes(copy), `Missing hero copy ${copy}`);
   }
-  assert.match(hero, /href="#consultation"/);
+  assert.match(hero, /href="\/contact"\s+measure="build_with_us"/);
   assert.match(hero, /href="#services"/);
   assert.doesNotMatch(hero, /SolarSystem|Starfield|RobotScene|gsap|use client/);
 });

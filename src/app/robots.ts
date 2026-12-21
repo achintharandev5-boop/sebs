@@ -3,5 +3,6 @@ import { canonicalUrl, resolveSeoEnvironment } from '@/config/seo-origin.mjs';
 import { robotsPolicy } from '@/lib/seo/policy.mjs';
 
 export default function robots(): MetadataRoute.Robots {
-  return robotsPolicy(resolveSeoEnvironment().indexable, canonicalUrl('/sitemap.xml'));
+  const { indexable } = resolveSeoEnvironment();
+  return robotsPolicy(indexable, canonicalUrl('/sitemap.xml'));
 }

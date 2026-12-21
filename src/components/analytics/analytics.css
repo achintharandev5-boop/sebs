@@ -1,52 +1,68 @@
-.consent-banner, .consent-dialog, .consent-settings {
+.consent-banner, .consent-dialog, .legal-draft, .booking-privacy {
   color: var(--enterprise-white);
-  background: var(--enterprise-dark);
+  background: radial-gradient(ellipse at top left, rgb(124 58 237 / .16), transparent 65%), var(--enterprise-dark);
   border: 1px solid var(--enterprise-purple-border);
-  font: inherit;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 24px);
+  font-size: 14px;
+  line-height: 1.6;
 }
-.consent-banner, .consent-settings {
+.consent-banner, .consent-dialog {
   position: fixed;
-  z-index: 80;
-  inset-inline-start: max(12px, env(safe-area-inset-left));
-  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 112px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 50px #0007;
 }
 .consent-banner {
-  max-width: min(28rem, calc(100% - 96px));
-  padding: 16px;
-  border-radius: 16px;
-  background: radial-gradient(ellipse at top left, #211433, transparent 85%), var(--enterprise-dark);
+  z-index: 99;
+  left: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(450px, calc(100vw - 140px));
 }
-.consent-dialog {
-  border-radius: 20px;
-  width: min(30rem, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
-  margin: auto;
-  padding: clamp(16px, 4vw, 26px);
-}
-.consent-dialog::backdrop { background: rgb(0 0 0 / .72); }
-.consent-banner h2, .consent-dialog h2 { margin: 0 0 6px; font-size: 1.125rem; font-weight: 500; }
-.consent-banner p, .consent-dialog p, .consent-dialog small, .consent-dialog dd {
-  color: var(--enterprise-muted);
-  font-size: var(--type-small);
-  line-height: 1.45;
-}
-.consent-dialog dl, .consent-dialog label { margin: 14px 0; }
-.consent-dialog dd { margin: 3px 0 0; }
-.consent-dialog label { display: flex; gap: 10px; align-items: start; }
-.consent-dialog label strong { display: block; font-weight: 500; }
-.consent-dialog input { margin-top: 4px; accent-color: var(--enterprise-accent); }
-.consent-dialog a { color: var(--enterprise-accent); text-decoration: underline; }
-.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.consent-actions button, .consent-settings {
-  border: 1px solid var(--enterprise-purple-border);
-  border-radius: 999px;
-  padding: 6px 12px;
-  min-height: 36px;
-  color: var(--enterprise-white);
-  font-size: var(--type-small);
+body:has(.sebs-chat[data-open="true"]) .consent-banner { display: none; }
+.consent-dialog { margin: auto; width: min(540px, calc(100vw - 28px)); max-height: 90dvh; }
+.consent-dialog::backdrop { background: #000a; }
+.consent-banner h2, .consent-dialog h2 { font-size: 21px; font-weight: 600; line-height: 1.3; }
+:is(.consent-banner,.consent-dialog,.booking-privacy,.legal-draft) p { margin-block: 10px; color: var(--enterprise-muted); }
+:is(.consent-banner,.booking-privacy,.legal-draft) a { text-decoration: underline; text-underline-offset: 3px; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.consent-actions button, .booking-privacy button, .consent-close {
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px;
   cursor: pointer;
+  background: var(--enterprise-accent);
+  color: var(--enterprise-black);
+  font-size: 13px;
+  font-weight: 600;
 }
-.consent-actions button:first-child { background: var(--enterprise-accent); color: #000; }
-.consent-actions button:is(:hover, :focus-visible), .consent-settings:is(:hover, :focus-visible) {
-  border-color: var(--enterprise-accent);
+.consent-actions button:last-child, .consent-close {
+  grid-column: 1 / -1;
+  background: var(--enterprise-elevated);
+  color: var(--enterprise-white);
+  border: 1px solid var(--enterprise-purple-border);
 }
+.consent-close { float: right; width: 44px; font-size: 20px; line-height: 1; }
+.consent-dialog label { display: flex; gap: 14px; padding-block: 12px; border-top: 1px solid var(--enterprise-border); font-weight: 600; }
+.consent-dialog small { display: block; font-size: 13px; color: var(--enterprise-muted); font-weight: 400; }
+.consent-dialog input { flex: none; margin-top: 2px; width: 20px; height: 20px; accent-color: var(--enterprise-accent); }
+.site-footer__legal button { font: inherit; color: inherit; cursor: pointer; }
+.site-footer__legal button:hover, .legal-draft a, .booking-privacy a { color: var(--enterprise-accent); }
+.booking-privacy button { margin: 10px 16px 10px 0; }
+.legal-draft { width: min(800px, 92%); margin: 130px auto 60px; font-size: 16px; }
+.legal-draft h1 { font-size: clamp(28px,5vw,46px); font-weight: 600; }
+.legal-draft h2 { margin-top: 24px; font-size: 21px; font-weight: 600; }
+:is(.consent-banner,.consent-dialog,.booking-privacy) :focus-visible, .site-footer__legal button:focus-visible { outline: 2px solid var(--enterprise-accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .consent-banner { left: 12px; bottom: calc(88px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-height: min(65dvh, calc(100dvh - 112px)); font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .consent-banner { animation: privacy-in 280ms ease-out; }
+  .consent-dialog { transition: opacity 280ms, transform 280ms, display 280ms allow-discrete, overlay 280ms allow-discrete; }
+  .consent-dialog:not([open]) { opacity: 0; transform: translateY(16px); }
+  @starting-style { .consent-dialog[open] { opacity: 0; transform: translateY(16px); } }
+  .consent-actions button { transition: transform 250ms; }
+  .consent-actions button:hover { transform: translateY(-2px); }
+}
+@keyframes privacy-in { from { opacity: 0; transform: translateY(16px); } }

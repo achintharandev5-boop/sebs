@@ -1,9 +1,19 @@
 import { WordReveal } from './WordReveal';
 import Image from 'next/image';
+import localFont from 'next/font/local';
 import { ArrowUpRight } from 'lucide-react';
 import { EnterpriseCta } from '@/components/ui/EnterpriseCta';
 import { MotionSection } from './MotionSection';
 import { HeroMarquee } from './HeroMarquee';
+
+const poppins = localFont({
+  src: [
+    { path: '../../app/fonts/poppins/Poppins-400.woff2', weight: '400' },
+    { path: '../../app/fonts/poppins/Poppins-500.woff2', weight: '500' },
+  ],
+});
+
+export const heroHeadline = 'Technology drives growth';
 
 const technologies = [
   ['Next.js', 'technology/nextjs.svg', true],
@@ -40,14 +50,14 @@ export function HeroSection() {
     <MotionSection className="enterprise-hero" id="home" aria-labelledby="hero-title">
       <div className="enterprise-shell enterprise-hero__content">
         <p className="enterprise-eyebrow enterprise-hero__eyebrow">YOUR TECHNOLOGY PARTNER</p>
-        <h1 className="type-hero enterprise-hero__title" id="hero-title">
-          <WordReveal text="Technology for enterprises" suffix={<span>.</span>} />
+        <h1 className={`type-hero enterprise-hero__title ${poppins.className}`} id="hero-title">
+          <WordReveal text={heroHeadline} suffix={<span>.</span>} />
         </h1>
-        <p className="type-description enterprise-hero__description">
-          Intelligent software, AI and infrastructure solutions built for modern businesses.
+        <p className={`type-description enterprise-hero__description ${poppins.className}`}>
+          Intelligent software, AI and infrastructure for every business.
         </p>
         <div className="enterprise-hero__actions">
-          <EnterpriseCta href="#consultation" measure="build_with_us">
+          <EnterpriseCta href="/contact" measure="build_with_us">
             Build With Us
             <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
           </EnterpriseCta>

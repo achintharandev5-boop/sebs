@@ -1,13 +1,14 @@
 import { siteConfig } from '@/config/site';
 import { serviceCategories } from '@/config/homepage-redesign';
+import { publicServices, servicePath } from '@/lib/services/repository';
+import { products, technologyGroups } from '@/config/homepage-checkpoint-b';
 import { portfolioProjects } from '@/config/portfolio';
 import { insightsRepository } from '@/lib/insights/repository';
 
-function secureLink(value: string, domain?: string) {
+function secureLink(value: string) {
   try {
     const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password ||
-      (domain && url.hostname !== domain && !url.hostname.endsWith(`.${domain}`))) return '';
+    if (url.protocol !== 'https:' || url.username || url.password) return '';
     return url.href;
   } catch {
     return '';
@@ -17,11 +18,12 @@ function secureLink(value: string, domain?: string) {
 const number = siteConfig.contact.whatsapp.replace(/\D/g, '');
 export const handoff = {
   contact: '/contact',
-  consultation: secureLink(siteConfig.calendly.url, 'calendly.com') || '/contact#enquiry',
+  consultation: 'https://cal.com/sebslabs/30min',
   whatsapp: /^[1-9]\d{6,14}$/.test(number) ? `https://wa.me/${number}` : '',
 };
 
-const paths = ['/', '/about', '/#services', '/#work', '/insights', '/contact', '/contact#enquiry'];
+const paths = ['/', '/about', '/#services', '/#work', '/insights', '/contact', '/services', handoff.consultation,
+  ...publicServices.map(service => servicePath(service.slug))];
 export function verifiedChatLinks() {
   return [...paths, ...insightsRepository.list().map(article => `/insights/${article.slug}`)];
 }
@@ -54,9 +56,14 @@ export const knowledgeRepository = {
         leadership: ['Achintha Randev, Founder & CEO', 'Kevin Rushdi, Co-founder & COO'],
         about: '/about',
       },
-      services: serviceCategories.map(({ title, description, capabilities }) => ({ title, description, capabilities, link: '/#services' })),
-      portfolio: portfolioProjects.map(({ name, summary, classification }) => ({ name, summary, classification, link: '/#work' })),
-      consultation: { title: 'Free 30-minute consultation', contactLink: '/contact#enquiry', calendlyConfigured: handoff.consultation.startsWith('https://') },
+      services: publicServices.map(({ name, intro, slug }) => ({ name, intro, link: servicePath(slug) })),
+      additionalCapabilities: serviceCategories.flatMap(group => group.capabilities)
+        .filter(name => !publicServices.some(service => service.name === name)),
+      serviceDirectory: '/services',
+      ecosystem: technologyGroups.map(({ title, technologies }) => ({ title, tools: technologies.map(tool => tool.name) })),
+      portfolio: portfolioProjects.map(({ name, description, details, classification }) => ({ name, description, details, classification, link: '/#work' })),
+      products: products.map(({ name, status, disclosure }) => ({ name, status, disclosure })),
+      consultation: { provider: 'Cal.com', title: '30-minute consultation', link: handoff.consultation },
       contact: { ...siteConfig.contact, whatsapp: handoff.whatsapp ? siteConfig.contact.whatsapp : '', link: '/contact' },
       policies: { privacy: secureLink(process.env.NEXT_PUBLIC_PRIVACY_URL || ''), terms: secureLink(process.env.NEXT_PUBLIC_TERMS_URL || '') },
       pricing: 'No approved public pricing is available. Project budgeting is discussed with the team.',

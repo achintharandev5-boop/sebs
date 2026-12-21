@@ -36,8 +36,8 @@ test('production sitemap includes the verified service routes and preview exclud
   const paths = serviceContent.map(({ slug }) => '/services/' + slug);
   assert.deepEqual(sitemapPaths(false, [], paths), []);
   const entries = sitemapPaths(true, [], paths);
-  assert.equal(entries.length, 19);
-  assert.deepEqual(entries.slice(3).map(({ path }) => path), ['/services', ...paths]);
+  assert.equal(entries.length, 20);
+  assert.deepEqual(entries.slice(4).map(({ path }) => path), ['/services', ...paths]);
   assert.ok(entries.every(({ path, lastModified }) => canonicalUrl(path).startsWith('https://www.sebslabs.com/') && !lastModified));
 });
 

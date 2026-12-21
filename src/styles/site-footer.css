@@ -128,9 +128,16 @@
 }
 
 .site-footer__socials a:is(:hover, :focus-visible) {
-  border-color: var(--footer-purple);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--footer-purple) 48%, transparent);
+  border-color: color-mix(in srgb, var(--enterprise-accent) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--enterprise-accent) 18%, transparent);
   color: var(--enterprise-accent);
+}
+
+@container (width < 304px) {
+  .site-footer__socials {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+  }
 }
 
 .site-footer__address {
@@ -145,6 +152,50 @@
 .site-footer__address a,
 .site-footer__legal a {
   transition: color 250ms ease;
+}
+
+.site-footer__verification {
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  justify-self: end;
+  width: 170px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #171717;
+  text-align: center;
+}
+
+.site-footer__verification span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.site-footer__verification:focus-visible {
+  outline: 3px solid var(--enterprise-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer__verification {
+    transition: transform 250ms ease;
+  }
+
+  .site-footer__verification:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.site-footer__verification picture {
+  min-width: 0;
+}
+
+.site-footer__verification img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .site-footer__brand {
@@ -204,7 +255,16 @@
 }
 
 .site-footer__bottom small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: inherit;
+}
+
+.site-footer__bottom small img {
+  flex: none;
+  width: 22px;
+  height: auto;
 }
 
 .site-footer__legal {
@@ -249,6 +309,12 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .site-footer__verification {
+    width: 160px;
+  }
+}
+
 @media (max-width: 600px) {
   .site-footer__top,
   .site-footer__bottom {
@@ -258,6 +324,10 @@
   .site-footer__contact {
     justify-items: start;
     text-align: left;
+  }
+
+  .site-footer__verification {
+    width: 140px;
   }
 
   .site-footer__bottom {

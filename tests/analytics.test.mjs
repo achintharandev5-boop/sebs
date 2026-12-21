@@ -26,10 +26,13 @@ test('verification is independent of tracking and stays off previews', () => {
 
 test('consent expires and analytics payloads exclude URL and contact content', () => {
   const now = 1_000_000;
-  const value = { version: 1, expires: now + preferenceLifetime, analytics: true, marketing: false };
+  const value = { version: 2, external: false, savedAt: now, expires: now + preferenceLifetime, analytics: true, marketing: false };
   assert.deepEqual(readConsent(JSON.stringify(value), now), value);
   assert.equal(readConsent(JSON.stringify(value), value.expires), null);
   assert.equal(readConsent(JSON.stringify({ ...value, analytics: 'yes' }), now), null);
+  for (const invalid of ['{', null, ...[{version: 1}, {external: 1}, {savedAt: now + 1}, {expires: now + 100}].map(item => JSON.stringify({...value,...item}))]) {
+    assert.equal(readConsent(invalid, now), null);
+  }
   assert.deepEqual(googleConsent(value), {
     analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
   });

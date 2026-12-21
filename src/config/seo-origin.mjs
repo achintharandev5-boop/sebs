@@ -15,8 +15,12 @@ export function parseSiteOrigin(value) {
 
 /** @param {NodeJS.ProcessEnv} env */
 export function resolveSeoEnvironment(env = process.env) {
-  const declared = env.SEO_DEPLOYMENT_ENV?.trim();
-  const origin = parseSiteOrigin(env.NEXT_PUBLIC_SITE_URL);
+  // Vercel supplies this at build time, when Next prerenders metadata and headers.
+  const vercelProduction = env.VERCEL_ENV === 'production';
+  const declared = env.SEO_DEPLOYMENT_ENV?.trim() || (vercelProduction ? 'production' : undefined);
+  const configuredOrigin = parseSiteOrigin(env.NEXT_PUBLIC_SITE_URL);
+  const canonicalHost = configuredOrigin === productionOrigin ||
+    (vercelProduction && (!env.NEXT_PUBLIC_SITE_URL?.trim() || configuredOrigin === 'https://sebslabs.com'));
   const mode = env.NODE_ENV === 'development' ? 'development' :
     declared === 'production' || declared === 'staging' || declared === 'preview' ? declared : 'preview';
   const hostingIsProduction = (!env.VERCEL_ENV || env.VERCEL_ENV === 'production') &&
@@ -24,7 +28,7 @@ export function resolveSeoEnvironment(env = process.env) {
   return {
     mode,
     indexable: mode === 'production' && env.NODE_ENV === 'production' &&
-      origin === productionOrigin && hostingIsProduction,
+      canonicalHost && hostingIsProduction,
   };
 }
 

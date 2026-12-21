@@ -3,7 +3,7 @@ import { JsonLd, pageGraph } from '@/lib/seo/structured-data';
 import { canonicalUrl } from '@/config/seo-origin.mjs';
 import { ConsultationSection } from '@/components/sections/ConsultationSection';
 import { SiteFooter } from '@/components/sections/SiteFooter';
-import { HeroSection } from '@/components/sections/HeroSection';
+import { heroHeadline, HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesShowcaseSection } from '@/components/sections/ServicesShowcaseSection';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
@@ -18,7 +18,7 @@ export default function HomePage() {
       {/* Next metadata normalizes bare origins without a slash. React hoists this exact canonical into the head. */}
       <link rel="canonical" href={canonicalUrl('/')} />
       <main id="main-content" tabIndex={-1}>
-        <JsonLd graph={pageGraph('/', 'Technology for enterprises.')} />
+        <JsonLd graph={pageGraph('/', `${heroHeadline}.`)} />
         <HeroSection />
         <AboutSection />
         <ServicesShowcaseSection />

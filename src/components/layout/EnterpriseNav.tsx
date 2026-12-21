@@ -64,9 +64,15 @@ export function EnterpriseNav() {
         <div className="enterprise-nav__actions">
           <EnterpriseCta
             className="enterprise-nav__cta"
-            href="/#consultation"
+            href="/contact"
             measure="build_with_us"
-            onClick={closeMenu}
+            onClick={() => {
+              closeMenu();
+              // Same-page clicks don't trigger the route change scroll reset.
+              if (window.location.pathname === '/contact') {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }
+            }}
           >
             Build With Us
             <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />

@@ -5,7 +5,7 @@ import { NewsletterForm } from './NewsletterForm';
 
 export function NewsletterSection() {
   if (!newsletterConfig().enabled) return null;
-  const privacy = process.env.NEXT_PUBLIC_PRIVACY_URL;
+  const privacy = process.env.NEXT_PUBLIC_PRIVACY_URL || '/privacy-policy';
   const privacyUrl = privacy && /^(https:\/\/|\/(?!\/))/i.test(privacy) ? privacy : undefined;
   return (
     <SectionContainer className="insights-newsletter" labelledBy="insights-newsletter-title">
