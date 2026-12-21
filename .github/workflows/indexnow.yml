@@ -1,0 +1,68 @@
+name: IndexNow
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: URLs to notify on the current production release
+        type: choice
+        options: [changed, all]
+        default: changed
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: >-
+      vars.INDEXNOW_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.client_payload.environment == 'production' &&
+        github.event.client_payload.git.sha == github.sha))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
+      - name: Restore the last accepted production snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Skipped preview jobs have no artifact. Only restore from this workflow on main.
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-production&per_page=100")
+          id=$(jq -r '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | max_by(.id) | .workflow_run.id // empty' <<< "$artifacts")
+          if [[ -n "$id" ]]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id")
+            jq -e '.path == ".github/workflows/indexnow.yml" and .conclusion == "success" and .head_repository.full_name == .repository.full_name' <<< "$run" >/dev/null
+            gh run download "$id" -n indexnow-production -D .indexnow
+            test -s .indexnow/snapshot.json
+          else
+            echo "::notice::No retained production snapshot. All current eligible pages will be submitted."
+          fi
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+          NODE_ENV: production
+        run: npm run indexnow:submit -- ${{ inputs.mode == 'all' && '--all' || '--changed' }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: indexnow-production
+          path: .indexnow/snapshot.json
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { resolveSeoEnvironment } from "./src/config/seo-origin.mjs";
+import { keyPath } from "./src/config/indexnow.mjs";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,10 +9,19 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   env: { SEBS_INSIGHTS_BUILD_DATE: new Date().toISOString().slice(0, 10) },
   async headers() {
-    return resolveSeoEnvironment().indexable ? [] : [{
+    if (!resolveSeoEnvironment().indexable) return [{
       source: "/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
     }];
+    // The deployment job checks the production alias before submitting changes.
+    const revision = process.env.VERCEL_GIT_COMMIT_SHA;
+    return revision && /^[a-f0-9]{40}$/.test(revision) ? [{
+      source: keyPath,
+      headers: [
+        { key: "X-IndexNow-Revision", value: revision },
+        { key: "Cache-Control", value: "no-store" },
+      ],
+    }] : [];
   },
   turbopack: {
     rules: {
