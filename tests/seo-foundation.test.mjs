@@ -32,19 +32,28 @@ test('indexing fails closed unless deployment and origin agree', () => {
   assert.equal(resolveSeoEnvironment({ ...ready, NODE_ENV: 'development' }).mode, 'development');
 });
 
-test('Vercel production supplies missing SEO defaults without exposing preview builds', () => {
+test('Vercel production uses the built-in environment independently of legacy settings', () => {
   const env = { NODE_ENV: 'production', VERCEL_ENV: 'production' };
-  for (const origin of [undefined, productionOrigin, 'https://sebslabs.com']) {
-    const { indexable } = resolveSeoEnvironment({ ...env, NEXT_PUBLIC_SITE_URL: origin });
+  for (const overrides of [
+    {}, { NEXT_PUBLIC_SITE_URL: productionOrigin }, { NEXT_PUBLIC_SITE_URL: 'https://sebslabs.com' },
+    { NEXT_PUBLIC_SITE_URL: 'http://localhost:3000', SEO_DEPLOYMENT_ENV: 'preview' },
+    { SEO_DEPLOYMENT_ENV: 'staging', CONTEXT: 'deploy-preview' },
+  ]) {
+    const { indexable } = resolveSeoEnvironment({ ...env, ...overrides });
     assert.equal(indexable, true);
     assert.equal(robotsPolicy(indexable, canonicalUrl('/sitemap.xml')).sitemap, productionOrigin + '/sitemap.xml');
     assert.ok(sitemapPaths(indexable, []).length > 0);
   }
-  for (const changes of [
-    { VERCEL_ENV: 'preview' }, { NODE_ENV: 'development' }, { SEO_DEPLOYMENT_ENV: 'staging' },
-    { SEO_DEPLOYMENT_ENV: 'preview' }, { NEXT_PUBLIC_SITE_URL: 'https://staging.sebslabs.com' },
-    { NEXT_PUBLIC_SITE_URL: 'invalid' }, { CONTEXT: 'deploy-preview' },
-  ]) assert.equal(resolveSeoEnvironment({ ...env, ...changes }).indexable, false);
+  assert.equal(resolveSeoEnvironment({ ...env, NODE_ENV: 'development' }).indexable, false);
+});
+
+test('Vercel preview, development and unknown environments cannot opt into indexing', () => {
+  for (const VERCEL_ENV of ['preview', 'development', 'unknown', '']) {
+    const { indexable } = resolveSeoEnvironment({ ...ready, VERCEL_ENV });
+    assert.equal(indexable, false);
+    assert.deepEqual(sitemapPaths(indexable, []), []);
+    assert.equal(robotsPolicy(indexable, canonicalUrl('/sitemap.xml')).sitemap, undefined);
+  }
 });
 
 test('robots preserves technical exclusions for explicit search groups and blocks training', () => {

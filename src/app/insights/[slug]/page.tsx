@@ -15,7 +15,7 @@ import { insightsRepository, isInsightsPreview } from '@/lib/insights/repository
 import { siteConfig } from '@/config/site';
 import { canonicalUrl } from '@/config/seo-origin.mjs';
 import { pageMetadata } from '@/lib/seo/metadata';
-import { breadcrumbData, JsonLd, organizationId } from '@/lib/seo/structured-data';
+import { JsonLd, organizationId, pageGraph } from '@/lib/seo/structured-data';
 import { servicesForArticle } from '@/lib/services/article-links';
 import { servicePath } from '@/lib/services/repository';
 import '@/components/insights/insights.css';
@@ -66,19 +66,19 @@ export default async function ArticlePage({ params }: Props) {
   const published = isPublicInsight(article);
   const services = servicesForArticle(article.services);
   const related = insightsRepository.related(article, { preview });
-  const publisher = { '@id': organizationId, '@type': 'Organization', name: siteConfig.name, url: canonicalUrl('/') };
   const graph = [
-    {
-      '@type': 'BlogPosting', headline: article.title, description: article.excerpt, mainEntityOfPage: url,
-      datePublished: article.publishedAt, dateModified: article.updatedAt ?? article.publishedAt,
-      image: canonicalUrl(article.ogImage), articleSection: category, keywords: article.tags,
-      author: article.author === siteConfig.name ? { '@id': organizationId } : { '@type': 'Organization', name: article.author },
-      publisher,
-    },
-    breadcrumbData([
+    ...pageGraph(path, article.title, 'WebPage', [
       { name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' },
       { name: category, path: categoryPath }, { name: article.title, path },
     ]),
+    {
+      '@type': 'BlogPosting', '@id': `${url}#article`, url, inLanguage: 'en',
+      headline: article.title, description: article.excerpt, mainEntityOfPage: { '@id': `${url}#webpage` },
+      datePublished: article.publishedAt, dateModified: article.updatedAt ?? article.publishedAt,
+      image: canonicalUrl(article.ogImage), articleSection: category, keywords: article.tags,
+      author: article.author === siteConfig.brandName ? { '@id': organizationId } : { '@type': 'Organization', name: article.author },
+      publisher: { '@id': organizationId },
+    },
   ];
 
   return (

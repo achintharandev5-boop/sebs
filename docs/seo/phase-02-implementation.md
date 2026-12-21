@@ -10,12 +10,12 @@ All SEO URLs use `https://www.sebslabs.com`. Application request-origin checks s
 
 | Build configuration | Indexing |
 | --- | --- |
-| `NODE_ENV=production`, `SEO_DEPLOYMENT_ENV=production`, `NEXT_PUBLIC_SITE_URL=https://www.sebslabs.com`, with compatible hosting context | Enabled for eligible pages |
-| `SEO_DEPLOYMENT_ENV=preview` or `staging` | Noindex/nofollow metadata and HTTP header, empty sitemap |
-| Next.js development mode or missing, invalid or mismatched configuration | Noindex/nofollow metadata and HTTP header, empty sitemap |
-| Hosting context reports a nonproduction Vercel environment or Netlify context | Noindex/nofollow even if the SEO variables request production |
+| Vercel production build with built-in `VERCEL_ENV=production` | Enabled for eligible pages using the fixed www canonical origin |
+| Vercel preview, development, or unknown environment | Noindex/nofollow metadata and HTTP header, empty sitemap |
+| Next.js development mode | Noindex/nofollow even with production settings |
+| Outside Vercel | Production builds require explicit `SEO_DEPLOYMENT_ENV=production`, the canonical `NEXT_PUBLIC_SITE_URL` and a compatible hosting context |
 
-Set the variables before building the artifact so prerendered metadata, sitemap and headers agree. Keep staging access restrictions in the hosting layer if content must be private.
+Vercel supplies its own environment during the build. Use a fresh production build so prerendered metadata, sitemap and headers agree. Keep staging access restrictions in the hosting layer if content must be private.
 
 ## Metadata and sitemap
 

@@ -7,8 +7,8 @@ import { SiteFooter } from '@/components/sections/SiteFooter';
 import { CalBookingEmbed } from '@/components/contact/CalBookingEmbed';
 import './contact.css';
 
-const title = 'Contact SEBS Labs | Let’s Talk Technology';
-const description = 'Connect with SEBS Labs to discuss custom software development, AI automation, digital transformation and enterprise technology solutions.';
+const title = 'Contact SEBS Labs | Discuss Your Software or IT Project';
+const description = 'Book a consultation with SEBS Labs in Colombo, Sri Lanka. Discuss your software, AI or IT infrastructure project and the next steps for your business.';
 
 export const metadata = pageMetadata({ path: '/contact', title, description });
 

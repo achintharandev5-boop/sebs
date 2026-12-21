@@ -6,8 +6,8 @@ import { pageMetadata } from '@/lib/seo/metadata';
 
 export function generateMetadata(): Metadata {
   const metadata = pageMetadata({
-    path: '/insights', title: 'Technology, AI & Business Insights | SEBS Labs',
-    description: 'Explore SEBS Labs perspectives on artificial intelligence, software engineering and digital transformation.',
+    path: '/insights', title: 'Software, AI & IT Infrastructure Insights | SEBS Labs',
+    description: 'Browse SEBS Labs Insights by topic, from AI automation and software engineering to cloud infrastructure, cybersecurity and digital transformation.',
     eligible: !isInsightsPreview(),
   });
   return {

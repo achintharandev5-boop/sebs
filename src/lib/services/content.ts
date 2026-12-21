@@ -2,6 +2,7 @@ export interface ServiceContent {
   slug: string;
   name: string;
   intent: string;
+  metaDescription: string;
   intro: string;
   includes: readonly string[];
   problems: readonly string[];
@@ -19,7 +20,8 @@ export const serviceContent = [
   {
     "slug": "custom-software-development",
     "name": "Custom Software Development",
-    "intent": "Custom software development in Sri Lanka",
+    "intent": "Custom Software Development in Sri Lanka",
+    "metaDescription": "Replace spreadsheet handoffs with custom business software. SEBS Labs builds approval workflows, reporting tools and integrations around your operations.",
     "intro": "Design and build software for workflows that standard products do not fit, from internal operations tools to enterprise systems that integrate with existing applications.",
     "includes": [
       "Workflow discovery and requirements",
@@ -73,7 +75,8 @@ export const serviceContent = [
   {
     "slug": "website-development",
     "name": "Website Development",
-    "intent": "Website development company in Sri Lanka",
+    "intent": "Business Website Development in Sri Lanka",
+    "metaDescription": "Plan and launch a business website with clear navigation, content publishing tools and enquiry forms. Explore the SEBS Labs website development process.",
     "intro": "Build a public website that explains your business clearly, supports content publishing and gives visitors a reliable path to contact your team.",
     "includes": [
       "Content structure and responsive page templates",
@@ -127,7 +130,8 @@ export const serviceContent = [
   {
     "slug": "web-application-development",
     "name": "Web Application Development",
-    "intent": "Enterprise web application development",
+    "intent": "Web Application Development for Businesses",
+    "metaDescription": "Build secure customer portals and internal web applications with sign-in, role-based access and workflows for managing business records across devices.",
     "intro": "Build browser-based applications for people who need to sign in, manage records or complete operational tasks across devices.",
     "includes": [
       "User workflows, roles and access requirements",
@@ -181,7 +185,8 @@ export const serviceContent = [
   {
     "slug": "mobile-app-development",
     "name": "Mobile Application Development",
-    "intent": "Mobile app development in Sri Lanka",
+    "intent": "Mobile App Development in Sri Lanka",
+    "metaDescription": "Turn field tasks and customer self-service into mobile workflows. Explore how SEBS Labs plans, builds and integrates mobile apps for your business.",
     "intro": "Plan and build mobile experiences around the jobs people need to do on their phones, including field tasks, customer self-service and mobile workflows.",
     "includes": [
       "Mobile workflow and device requirements",
@@ -235,7 +240,8 @@ export const serviceContent = [
   {
     "slug": "ai-automation",
     "name": "AI Automation",
-    "intent": "AI automation company in Sri Lanka",
+    "intent": "AI Workflow Automation in Sri Lanka",
+    "metaDescription": "Automate repetitive tasks while keeping people in control of exceptions. Connect AI to your existing business systems, approval steps and data.",
     "intro": "Automate repeatable business workflows and use AI where inputs are ambiguous, with explicit rules for exceptions, approvals and human review.",
     "includes": [
       "Workflow mapping and automation selection",
@@ -296,7 +302,8 @@ export const serviceContent = [
       ]
     },
     "name": "AI Agents",
-    "intent": "Enterprise AI agent development company",
+    "intent": "AI Agent Development for Enterprises",
+    "metaDescription": "Build AI assistants that answer questions and take approved actions using your business data. Define access limits, escalation rules and human review.",
     "intro": "Develop bounded AI assistants that interpret natural-language requests and use approved information or tools within a clearly defined scope.",
     "includes": [
       "Use-case and access-boundary design",
@@ -350,7 +357,8 @@ export const serviceContent = [
   {
     "slug": "saas-development",
     "name": "SaaS Development",
-    "intent": "SaaS development company",
+    "intent": "SaaS Development for Startups & Businesses",
+    "metaDescription": "Plan a subscription software product with SEBS Labs. Explore tenant isolation, account onboarding and the infrastructure needed to operate a SaaS platform.",
     "intro": "Develop subscription-ready software with deliberate choices about account isolation, onboarding, access controls and ongoing product operations.",
     "includes": [
       "Product and tenancy design",
@@ -404,7 +412,8 @@ export const serviceContent = [
   {
     "slug": "cloud-devops",
     "name": "Cloud & DevOps",
-    "intent": "Enterprise cloud consulting services",
+    "intent": "Cloud Infrastructure & DevOps Consulting",
+    "metaDescription": "Plan cloud deployments, automate software releases and prepare for outages. SEBS Labs helps teams balance availability, recovery needs and operating costs.",
     "intro": "Design and improve cloud infrastructure and delivery workflows around availability, recovery, releases and operating costs.",
     "includes": [
       "Workload and infrastructure assessment",
@@ -458,7 +467,8 @@ export const serviceContent = [
   {
     "slug": "networking-infrastructure",
     "name": "Networking & Infrastructure",
-    "intent": "Enterprise networking solutions in Sri Lanka",
+    "intent": "Business Network Infrastructure in Sri Lanka",
+    "metaDescription": "Connect offices and branches with business networks designed around traffic, segmentation and resilience. Explore network planning and implementation.",
     "intro": "Plan and improve office, branch and enterprise connectivity with attention to critical traffic, segmentation and operational resilience.",
     "includes": [
       "Connectivity and dependency assessment",
@@ -512,7 +522,8 @@ export const serviceContent = [
   {
     "slug": "hardware-solutions",
     "name": "Hardware Solutions",
-    "intent": "Enterprise IT hardware solutions",
+    "intent": "Business IT Hardware Solutions in Sri Lanka",
+    "metaDescription": "Choose IT hardware for your team and infrastructure. Plan device compatibility, rollout and ongoing support around business workloads and budgets.",
     "intro": "Plan business hardware around workload, compatibility, deployment requirements and ongoing support across endpoints and infrastructure.",
     "includes": [
       "Requirements and compatibility review",
@@ -566,7 +577,8 @@ export const serviceContent = [
   {
     "slug": "cybersecurity",
     "name": "Cybersecurity",
-    "intent": "Cybersecurity services in Sri Lanka",
+    "intent": "Business Cybersecurity Services in Sri Lanka",
+    "metaDescription": "Prioritize security work for your business. Review access controls, endpoint protection, recovery planning and incident readiness with SEBS Labs.",
     "intro": "Improve business security with practical work on access controls, endpoint hygiene, resilience and incident readiness, prioritized around the systems that matter most.",
     "includes": [
       "Security posture and access review",
@@ -620,7 +632,8 @@ export const serviceContent = [
   {
     "slug": "it-support",
     "name": "Maintenance & IT Support",
-    "intent": "Managed IT support in Sri Lanka",
+    "intent": "IT Support & Maintenance in Sri Lanka",
+    "metaDescription": "Plan IT support for small businesses and enterprise teams in Sri Lanka. Define maintenance needs, support coverage and escalation for devices and software.",
     "intro": "Plan ongoing maintenance and technical support for business applications, devices and infrastructure, with an agreed scope and clear escalation paths.",
     "includes": [
       "Support scope and ownership mapping",
@@ -674,7 +687,8 @@ export const serviceContent = [
   {
     "slug": "technology-consulting",
     "name": "Technology Consulting",
-    "intent": "Enterprise technology consulting company",
+    "intent": "IT Strategy & Technology Consulting",
+    "metaDescription": "Evaluate technology options before you invest. Map business requirements, system dependencies, delivery risks and costs with the SEBS Labs team.",
     "intro": "Make technology decisions with a clearer picture of business needs, system dependencies, delivery risk and operating costs.",
     "includes": [
       "Discovery workshops and current-state assessment",
@@ -728,7 +742,8 @@ export const serviceContent = [
   {
     "slug": "ui-ux-design",
     "name": "UI/UX Design",
-    "intent": "Enterprise UI/UX design services",
+    "intent": "UI/UX Design for Web & Mobile Apps",
+    "metaDescription": "Design web and mobile interfaces around customer and staff tasks. Explore user flows, prototypes and usability improvements for digital products.",
     "intro": "Design digital interfaces around real tasks so customers and staff can find information, complete workflows and recover from mistakes.",
     "includes": [
       "User and task discovery",
@@ -782,7 +797,8 @@ export const serviceContent = [
   {
     "slug": "api-system-integration",
     "name": "API & System Integration",
-    "intent": "API and enterprise system integration services",
+    "intent": "API Development & System Integration",
+    "metaDescription": "Connect business applications through APIs. Plan data ownership, validation, error handling and reliable information exchange across your systems.",
     "intro": "Connect business applications so approved information can move between systems with clear data ownership, validation and error handling.",
     "includes": [
       "Interface and data mapping",

@@ -21,14 +21,16 @@ function Points({ title, items, ordered = false }: { title: string; items: reado
 export function ServiceDetail({ service, crumbs }: { service: PublicService; crumbs: ServiceCrumb[] }) {
   const reading = insightsRepository.forService(service.slug);
   return (
-    <main id="main-content" tabIndex={-1} className="service-page">
+    <main id="main-content" tabIndex={-1} className="service-page" aria-labelledby="service-title">
       <header className="service-page__hero">
         <div className="enterprise-shell">
           <ServiceBreadcrumbs items={crumbs} />
           <a className="enterprise-eyebrow service-page__category" href={`/services#${service.categoryId}`}>{service.categoryTitle}</a>
-          <h1 className="type-hero">{service.name}</h1>
+          <h1 id="service-title" className="type-hero">{service.name}</h1>
           <p className="type-description">{service.intro}</p>
-          <Button href="/contact#enquiry">Discuss your project <ArrowUpRight aria-hidden="true" size={18} /></Button>
+          <Button href="/contact" aria-label={`Discuss your project with SEBS Labs: ${service.name}`}>
+            Discuss your project <ArrowUpRight aria-hidden="true" size={18} />
+          </Button>
         </div>
       </header>
 

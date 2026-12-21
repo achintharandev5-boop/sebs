@@ -86,7 +86,7 @@ export function ServicesShowcaseSection() {
                   {serviceIcons[service.id]}
                 </svg>
                 <h3 className="type-card" id={titleId}>{service.title}</h3>
-                <ul className="services-v4__capabilities" role="list">
+                <ul className="services-v4__capabilities" role="list" aria-labelledby={titleId}>
                   {service.capabilities.map((capability) => {
                     const detail = serviceForCapability(capability);
                     return <li key={capability}>{detail ? <a href={servicePath(detail.slug)}>{capability}</a> : capability}</li>;
@@ -96,8 +96,8 @@ export function ServicesShowcaseSection() {
                   variant="icon"
                   className="services-v4__link"
                   href={`/services#${service.id}`}
-                  aria-label={`Explore Service: ${service.title}`}
                 >
+                  <span className="sr-only">Explore {service.title} services</span>
                   <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.7} />
                 </Button>
               </Card>

@@ -1,6 +1,8 @@
 import { productionOrigin } from './seo-origin.mjs';
 
 export const siteConfig = {
+  brandName: 'SEBS Labs',
+  legalName: 'SEBS (Private) Limited',
   name: 'SEBS LABS',
   fullName: 'SEBS LABS',
   tagline: 'Building what\'s next.',
@@ -17,9 +19,10 @@ export const siteConfig = {
     url: process.env.NEXT_PUBLIC_CALENDLY_URL || '',
   },
   social: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || '',
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || '',
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',
+    linkedin: 'https://www.linkedin.com/company/sebslabs/',
+    facebook: 'https://www.facebook.com/profile.php?id=61584487451279',
+    instagram: 'https://www.instagram.com/sebslabs_/',
+    x: 'https://x.com/sebs_labs',
   },
   navigation: [
     { label: 'Home', href: '#home' },

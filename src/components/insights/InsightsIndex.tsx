@@ -24,7 +24,10 @@ export function InsightsIndex({ category }: { category?: CategorySlug }) {
   return (
     <main id="main-content" tabIndex={-1}>
       <JsonLd graph={[
-        ...pageGraph(path, label, 'CollectionPage'),
+        ...pageGraph(path, label, 'CollectionPage', [
+          { name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' },
+          ...(category ? [{ name: label, path }] : []),
+        ]),
         ...(published.length ? [{
           '@type': 'ItemList', name: label,
           itemListElement: published.map(({ slug, title }, index) => ({
@@ -34,8 +37,8 @@ export function InsightsIndex({ category }: { category?: CategorySlug }) {
       ]} />
       <MotionSection className="enterprise-hero insights-hero" aria-labelledby="insights-heading">
         <div className="enterprise-hero__content enterprise-shell">
-          <p className="enterprise-eyebrow enterprise-hero__eyebrow">Insights &amp; Perspectives</p>
-          <h1 id="insights-heading" className="type-hero enterprise-hero__title">
+            <p id="insights-label" className="enterprise-eyebrow enterprise-hero__eyebrow">Insights &amp; Perspectives</p>
+            <h1 id="insights-heading" className="type-hero enterprise-hero__title" aria-labelledby="insights-label insights-heading">
             {category ? categories[category] : 'Ideas that move us'}<span>.</span>
           </h1>
           <p className="type-description enterprise-hero__description">Exploring technology, innovation and the future of business.</p>

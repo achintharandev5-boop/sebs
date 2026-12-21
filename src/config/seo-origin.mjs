@@ -15,20 +15,24 @@ export function parseSiteOrigin(value) {
 
 /** @param {NodeJS.ProcessEnv} env */
 export function resolveSeoEnvironment(env = process.env) {
-  // Vercel supplies this at build time, when Next prerenders metadata and headers.
-  const vercelProduction = env.VERCEL_ENV === 'production';
-  const declared = env.SEO_DEPLOYMENT_ENV?.trim() || (vercelProduction ? 'production' : undefined);
-  const configuredOrigin = parseSiteOrigin(env.NEXT_PUBLIC_SITE_URL);
-  const canonicalHost = configuredOrigin === productionOrigin ||
-    (vercelProduction && (!env.NEXT_PUBLIC_SITE_URL?.trim() || configuredOrigin === 'https://sebslabs.com'));
-  const mode = env.NODE_ENV === 'development' ? 'development' :
-    declared === 'production' || declared === 'staging' || declared === 'preview' ? declared : 'preview';
-  const hostingIsProduction = (!env.VERCEL_ENV || env.VERCEL_ENV === 'production') &&
-    (!env.CONTEXT || env.CONTEXT === 'production');
+  if (env.NODE_ENV === 'development' || env.VERCEL_ENV === 'development') {
+    return { mode: 'development', indexable: false };
+  }
+
+  // Vercel sets this for both production and preview builds. Both run Next in production mode.
+  if (env.VERCEL_ENV !== undefined) {
+    const mode = env.VERCEL_ENV === 'production' ? 'production' : 'preview';
+    return { mode, indexable: mode === 'production' && env.NODE_ENV === 'production' };
+  }
+
+  // Preserve explicit opt-in for standalone deployments outside Vercel.
+  const declared = env.SEO_DEPLOYMENT_ENV?.trim();
+  const mode = declared === 'production' || declared === 'staging' ? declared : 'preview';
   return {
     mode,
     indexable: mode === 'production' && env.NODE_ENV === 'production' &&
-      canonicalHost && hostingIsProduction,
+      parseSiteOrigin(env.NEXT_PUBLIC_SITE_URL) === productionOrigin &&
+      (!env.CONTEXT || env.CONTEXT === 'production'),
   };
 }
 

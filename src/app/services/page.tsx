@@ -5,7 +5,7 @@ import { SectionContainer } from '@/components/ui/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { canonicalUrl } from '@/config/seo-origin.mjs';
 import { pageMetadata } from '@/lib/seo/metadata';
-import { breadcrumbData, JsonLd, pageGraph } from '@/lib/seo/structured-data';
+import { JsonLd, organizationId, pageGraph } from '@/lib/seo/structured-data';
 import { publicServices, serviceDirectory, servicePath } from '@/lib/services/repository';
 
 const path = '/services';
@@ -13,19 +13,23 @@ const summary = 'SEBS Labs provides software engineering, digital experiences, a
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
 
 export const metadata = pageMetadata({
-  path, title: 'Enterprise Software, AI & IT Services in Sri Lanka | SEBS Labs', description: summary,
+  path, title: 'Software, AI & IT Services in Sri Lanka | SEBS Labs',
+  description: 'Explore 15 services for businesses in Sri Lanka and worldwide, from mobile apps and SaaS development to AI automation, cloud, cybersecurity and IT support.',
 });
 
 export default function ServicesPage() {
   const graph = [
-    ...pageGraph(path, 'Services', 'CollectionPage'),
-    breadcrumbData(crumbs),
+    ...pageGraph(path, 'Services', 'CollectionPage', crumbs),
     {
       '@type': 'OfferCatalog', name: 'Enterprise technology services',
       itemListElement: publicServices.map(({ slug, name }, index) => ({
         '@type': 'ListItem', position: index + 1, name, url: canonicalUrl(servicePath(slug)),
         item: {
-          '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${canonicalUrl(servicePath(slug))}#service`, name },
+          '@type': 'Offer', url: canonicalUrl(servicePath(slug)),
+          itemOffered: {
+            '@type': 'Service', '@id': `${canonicalUrl(servicePath(slug))}#service`, name,
+            provider: { '@id': organizationId }, url: canonicalUrl(servicePath(slug)),
+          },
         },
       })),
     },

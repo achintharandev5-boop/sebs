@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { EnterpriseCta as MagneticButton } from '@/components/ui/EnterpriseCta';
 
-export function ConsultationButton({ fallbackHref = '/contact#enquiry' }: { fallbackHref?: string } = {}) {
+export function ConsultationButton({ fallbackHref = '/contact' }: { fallbackHref?: string } = {}) {
   const bookingUrl = siteConfig.calendly.url.trim();
 
   return (

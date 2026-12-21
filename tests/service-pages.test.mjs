@@ -25,6 +25,15 @@ test('service inventory exactly matches the requested routes and approved offeri
   }
 });
 
+test('service search descriptions are distinct from visible introductions and each other', () => {
+  const descriptions = serviceContent.map(service => service.metaDescription);
+  assert.equal(new Set(descriptions).size, serviceContent.length);
+  for (const service of serviceContent) {
+    assert.ok(service.metaDescription.trim(), service.slug);
+    assert.notEqual(service.metaDescription, service.intro);
+  }
+});
+
 test('each related service exists, appears once and is different from the current service', () => {
   for (const service of serviceContent) {
     assert.equal(new Set(service.related).size, service.related.length);

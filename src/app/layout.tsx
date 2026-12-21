@@ -24,12 +24,13 @@ const geist = localFont({
 export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' };
 
 export const metadata: Metadata = {
+  applicationName: siteConfig.brandName,
   title: {
     default: homeTitle,
-    template: `%s | ${siteConfig.name}`,
+    template: `%s | ${siteConfig.brandName}`,
   },
   icons: {
-    icon: [16, 32, 192, 512].map(size => ({
+    icon: [192, 512, 32, 16].map(size => ({
       url: `/favicon-${size}x${size}.png`,
       sizes: `${size}x${size}`,
       type: 'image/png',
@@ -37,27 +38,16 @@ export const metadata: Metadata = {
     apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
   },
   description: homeDescription,
-  keywords: [
-    'technology',
-    'digital transformation',
-    'software development',
-    'web development',
-    'mobile apps',
-    'AI automation',
-    'cloud solutions',
-    'Sri Lanka',
-    'global',
-  ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
+  authors: [{ name: siteConfig.brandName }],
+  creator: siteConfig.brandName,
+  publisher: siteConfig.brandName,
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     type: 'website',
     locale,
     title: homeTitle,
     description: homeDescription,
-    siteName: siteConfig.name,
+    siteName: siteConfig.brandName,
     images: [socialImage],
   },
   twitter: {

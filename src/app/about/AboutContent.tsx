@@ -121,9 +121,7 @@ export function Capabilities() {
 export function Leadership() {
   const graph = [
     {
-      '@type': 'Organization',
       '@id': organizationId,
-      legalName: 'SEBS (Private) Limited',
       founder: leaders.filter(person => person.founder).map(({ id }) => ({ '@id': id })),
       employee: leaders.map(({ id }) => ({ '@id': id })),
     },

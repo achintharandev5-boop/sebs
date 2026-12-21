@@ -48,12 +48,12 @@ const technologies = [
 export function HeroSection() {
   return (
     <MotionSection className="enterprise-hero" id="home" aria-labelledby="hero-title">
-      <div className="enterprise-shell enterprise-hero__content">
+      <header className="enterprise-shell enterprise-hero__content">
         <p className="enterprise-eyebrow enterprise-hero__eyebrow">YOUR TECHNOLOGY PARTNER</p>
-        <h1 className={`type-hero enterprise-hero__title ${poppins.className}`} id="hero-title">
+        <h1 className={`type-hero enterprise-hero__title ${poppins.className}`} id="hero-title" aria-describedby="hero-description">
           <WordReveal text={heroHeadline} suffix={<span>.</span>} />
         </h1>
-        <p className={`type-description enterprise-hero__description ${poppins.className}`}>
+        <p id="hero-description" className={`type-description enterprise-hero__description ${poppins.className}`}>
           Intelligent software, AI and infrastructure for every business.
         </p>
         <div className="enterprise-hero__actions">
@@ -90,7 +90,7 @@ export function HeroSection() {
             ))}
           </div>
         </HeroMarquee>
-      </div>
+      </header>
     </MotionSection>
   );
 }

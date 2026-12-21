@@ -26,12 +26,12 @@ const socials = [
   },
   {
     label: 'Facebook',
-    href: 'https://www.facebook.com/profile.php?id=61584487451279',
+    href: siteConfig.social.facebook,
     icon: <path d="M14 21v-8h2.7l.4-3.1H14v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H8v3.1h2.7v8H14Z" />,
   },
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/sebslabs_/',
+    href: siteConfig.social.instagram,
     icon: (
       <g fill="none" stroke="currentColor" strokeWidth="1.75">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -42,12 +42,12 @@ const socials = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/sebslabs/',
+    href: siteConfig.social.linkedin,
     icon: <path d="M6.5 9H3.1v12h3.4V9ZM4.8 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7.6 6H9.1v12h3.4v-6.5c0-1.7.4-2.8 2-2.8 1.5 0 1.8 1.1 1.8 2.8V21h3.5v-7.4c0-3-1.4-4.8-4.2-4.8-1.3 0-2.5.6-3.2 1.6V9Z" />,
   },
   {
     label: 'X',
-    href: 'https://x.com/sebs_labs',
+    href: siteConfig.social.x,
     icon: <path transform="translate(2 2) scale(.83333)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />,
   },
   {
@@ -130,7 +130,7 @@ export function SiteFooter({ homePath = '', topHref = homePath ? '#about-top' : 
 
       <div className="site-footer__bottom">
         <small>
-          © SEBS (Private) Limited
+          © {siteConfig.legalName}
           <Image
             src="/images/brand/sri-lanka.svg"
             alt="Sri Lanka"

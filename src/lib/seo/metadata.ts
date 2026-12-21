@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { canonicalUrl, resolveSeoEnvironment } from '@/config/seo-origin.mjs';
 
-export const homeTitle = 'SEBS LABS | Enterprise Software, AI & IT Solutions';
-export const homeDescription = 'SEBS LABS delivers custom software, AI automation, cloud infrastructure and enterprise IT solutions for businesses in Sri Lanka and worldwide.';
+export const homeTitle = 'SEBS Labs | Software Development, AI & IT Services';
+export const homeDescription = 'Based in Colombo, Sri Lanka, SEBS Labs builds custom software, AI automation and cloud infrastructure for startups, small businesses and enterprises worldwide.';
 export const locale = 'en_LK';
 export const socialImage = {
   url: canonicalUrl('/images/seo/sebs-labs-social.png'),
   width: 1200,
   height: 630,
+  type: 'image/png',
   alt: 'SEBS LABS. Technology for enterprises.',
 };
 
@@ -29,7 +30,7 @@ type PageMetadata = {
 export function pageMetadata({ path, title, description, eligible = true, omitCanonical, article }: PageMetadata): Metadata {
   const url = canonicalUrl(path);
   const image = article ? { url: canonicalUrl(article.image), alt: article.alt } : socialImage;
-  const common = { title, description, locale, url, siteName: siteConfig.name, images: [image] };
+  const common = { title, description, locale, url, siteName: siteConfig.brandName, images: [image] };
   return {
     title: { absolute: title },
     description,
@@ -39,6 +40,6 @@ export function pageMetadata({ path, title, description, eligible = true, omitCa
       ...common, type: 'article', publishedTime: article.publishedTime, modifiedTime: article.modifiedTime,
       section: article.section, tags: article.tags,
     } : { ...common, type: 'website' },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    twitter: { card: 'summary_large_image', site: '@sebs_labs', title, description, images: [image] },
   };
 }

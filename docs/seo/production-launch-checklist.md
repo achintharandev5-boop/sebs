@@ -6,7 +6,7 @@ All launch and live activation steps require owner approval. The current work is
 
 - [ ] Fix TLS hostname coverage for both apex and WWW and verify the complete chain from two networks. See [domain diagnostics](domain-ssl-diagnostics.md).
 - [ ] Confirm canonical `https://www.sebslabs.com`, path and query-preserving redirects, stable HTTPS and expected caching.
-- [ ] Confirm `SEO_DEPLOYMENT_ENV=production` and `NEXT_PUBLIC_SITE_URL=https://www.sebslabs.com` only on the approved public deployment. Keep preview and staging noindex.
+- [ ] Confirm Vercel supplies its built-in `VERCEL_ENV=production` during the production build. No custom SEO settings are required. Verify preview and development responses retain noindex.
 - [ ] Confirm deployment health checks and review security headers, especially HSTS after trusted HTTPS is established, CSP, Referrer-Policy, content-type protection and API no-store responses. Verify approval for any site-wide header additions.
 - [ ] Review branch permissions, access roles and secret rotation. Record the authorized deployment artifact and the last working production release.
 
