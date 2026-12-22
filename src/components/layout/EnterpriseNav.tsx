@@ -21,13 +21,30 @@ export function EnterpriseNav() {
   const closeMenu = () => setIsOpen(false);
 
   useEffect(() => {
-    if (isOpen) panelRef.current?.querySelector('a')?.focus();
+    if (!isOpen) return;
+    const desktop = window.matchMedia('(min-width: 961px)');
+    const closeOnResize = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    panelRef.current?.querySelector('a')?.focus({ preventScroll: true });
+    desktop.addEventListener('change', closeOnResize);
+    return () => desktop.removeEventListener('change', closeOnResize);
   }, [isOpen]);
 
   return (
     <header
       className="enterprise-header"
       onKeyDown={(event) => {
+        if (event.key === 'Tab' && isOpen) {
+          const first = event.currentTarget.querySelector('a');
+          if (event.shiftKey && event.target === first) {
+            event.preventDefault();
+            toggleRef.current?.focus();
+          } else if (!event.shiftKey && event.target === toggleRef.current) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }
         if (event.key === 'Escape' && isOpen) {
           closeMenu();
           toggleRef.current?.focus();
@@ -90,6 +107,18 @@ export function EnterpriseNav() {
           </button>
         </div>
       </nav>
+      {isOpen && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Dismiss menu"
+          className="enterprise-nav__backdrop"
+          onClick={() => {
+            closeMenu();
+            toggleRef.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
     </header>
   );
 }

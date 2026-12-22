@@ -157,7 +157,7 @@ export function Leadership() {
                   alt={`Portrait of ${name}, ${role}`}
                   fill
                   loading="lazy"
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 384px"
+                  sizes="(max-width: 480px) 90vw, (max-width: 639px) 440px, (max-width: 1023px) calc(50vw - 36px), (max-width: 1280px) 33vw, 384px"
                 />
               </div>
               <div className="about-page__profile-caption">

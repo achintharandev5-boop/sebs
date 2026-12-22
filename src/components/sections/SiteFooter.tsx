@@ -107,11 +107,28 @@ export function SiteFooter({ homePath = '', topHref = homePath ? '#about-top' : 
           <address className="site-footer__address">
             {email && <a href={`mailto:${email}`}>{email}</a>}
             {phone && <a href={`tel:${phone}`}>{phone}</a>}
-            <span>Colombo, Sri Lanka</span>
+            <span className="site-footer__location">
+              <svg
+                className="site-footer__location-icon"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Colombo, Sri Lanka
+            </span>
           </address>
           <a
             className="site-footer__verification"
-            href="https://techbehemoths.com/company/sebs"
+            href={siteConfig.companyProfile}
             target="_blank"
             rel="noopener"
             data-techbehemoths-verification=""

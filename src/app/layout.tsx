@@ -30,11 +30,12 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.brandName}`,
   },
   icons: {
-    icon: [192, 512, 32, 16].map(size => ({
-      url: `/favicon-${size}x${size}.png`,
-      sizes: `${size}x${size}`,
-      type: 'image/png',
-    })),
+    icon: [
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ],
     apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
   },
   description: homeDescription,

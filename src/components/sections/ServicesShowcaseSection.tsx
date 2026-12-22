@@ -89,7 +89,13 @@ export function ServicesShowcaseSection() {
                 <ul className="services-v4__capabilities" role="list" aria-labelledby={titleId}>
                   {service.capabilities.map((capability) => {
                     const detail = serviceForCapability(capability);
-                    return <li key={capability}>{detail ? <a href={servicePath(detail.slug)}>{capability}</a> : capability}</li>;
+                    return (
+                      <li key={capability}>
+                        {detail ? (
+                          <a href={servicePath(detail.slug)} aria-describedby={titleId}>{capability}</a>
+                        ) : capability}
+                      </li>
+                    );
                   })}
                 </ul>
                 <Button

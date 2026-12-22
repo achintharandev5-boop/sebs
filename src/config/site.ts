@@ -2,6 +2,8 @@ import { productionOrigin } from './seo-origin.mjs';
 
 export const siteConfig = {
   brandName: 'SEBS Labs',
+  alternateNames: ['SEBS', 'SEBS LABS'],
+  companyProfile: 'https://techbehemoths.com/company/sebs',
   legalName: 'SEBS (Private) Limited',
   name: 'SEBS LABS',
   fullName: 'SEBS LABS',

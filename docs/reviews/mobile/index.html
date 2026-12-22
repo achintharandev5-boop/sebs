@@ -1,0 +1,17 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEBS Labs responsive review</title>
+<style>body{margin:0;background:#09080d;color:white;font:16px/1.5 system-ui}main{margin:auto;max-width:1024px;padding:1rem}header{position:sticky;top:0;background:#09080df5;padding:12px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}select,button{padding:10px;border-radius:10px;background:#191523;color:white;border:1px solid #594779;font:inherit}h1{font-size:24px}a{color:#dcff50}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0}img{display:block;width:100%;height:auto;margin-top:10px}figcaption{font-weight:600}p{color:#ccc}@media(max-width:600px){section{grid-template-columns:1fr}}</style>
+<main><h1>SEBS Labs &middot; responsive review</h1><p>Compare the original working copy with the local update. Select an image to inspect its natural size. Optional cookies were declined.</p>
+<header><label for="page">View</label><select id="page"></select><label><input type="checkbox" id="desktop"> Desktop comparison</label></header><section></section></main>
+<script>
+const pages={'hero':'Hero','footer':'Footer','home':'Homepage and portfolio','about':'About and leadership','services':'Services','services-custom-software-development':'Individual service','insights':'Insights','insights-category-ai-automation':'Insights category','contact':'Contact','careers':'Careers','privacy-policy':'Privacy Policy','terms-and-conditions':'Terms and Conditions','cookie-policy':'Cookie Policy','menu':'Menu','chat':'Chat','sizes':'Footer sizes'}
+const select=document.querySelector('select'),desktop=document.querySelector('input')
+for(const [key,name] of Object.entries(pages))select.add(new Option(name,key))
+function render(){
+const key=select.value, png=['hero','footer'].includes(key), extras=['menu','chat','sizes'].includes(key)
+desktop.disabled=png||extras
+const rows=extras?[320,390,820,844].map(w=>[w+'px updated','after/'+(key==='sizes'?'footer':key)+'-'+w+'.png']):['before','after'].map(mode=>[mode==='before'?'Before':'After',mode+'/'+(desktop.checked&&!png?'desktop-':'')+key+(png?'.png':'.jpg')])
+document.querySelector('section').innerHTML=rows.map(([label,path])=>'<figure><figcaption>'+label+'</figcaption><a href="'+path+'"><img alt="'+pages[key]+' '+label+'" src="'+path+'"></a></figure>').join('')
+window.scrollTo(0,0)
+}
+select.onchange=desktop.onchange=render;render()
+</script></html>

@@ -89,6 +89,25 @@
   --radius-pill: var(--button-radius);
 }
 
+@media (max-width: 767px) {
+  :root {
+    --enterprise-gutter: clamp(16px, 5vw, 28px);
+    --section-space: clamp(48px, 12vw, 64px);
+    --card-padding: clamp(16px, 5vw, 24px);
+    --card-gap: 16px;
+    --heading-content-gap: clamp(28px, 8vw, 40px);
+    --type-section: clamp(28px, 8vw, 36px);
+    --type-hero: clamp(32px, 9vw, 44px);
+  }
+}
+
+@media (max-width: 1024px) {
+  :is(a, button, summary) { touch-action: manipulation; }
+  :is(h1, h2, h3, h4) { text-wrap: balance; overflow-wrap: anywhere; }
+  :is(input, textarea, select) { font-size: max(1rem, 16px); }
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
 @media (min-width: 768px) {
   :root {
     --enterprise-gutter: 32px;

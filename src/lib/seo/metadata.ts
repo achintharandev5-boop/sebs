@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { canonicalUrl, resolveSeoEnvironment } from '@/config/seo-origin.mjs';
 
-export const homeTitle = 'SEBS Labs | Software Development, AI & IT Services';
-export const homeDescription = 'Based in Colombo, Sri Lanka, SEBS Labs builds custom software, AI automation and cloud infrastructure for startups, small businesses and enterprises worldwide.';
+export const homeTitle = 'SEBS Labs – Technology Drives Growth';
+export const homeDescription = 'SEBS Labs builds intelligent software, AI automation and enterprise technology solutions for ambitious businesses in Sri Lanka and worldwide.';
 export const locale = 'en_LK';
 export const socialImage = {
   url: canonicalUrl('/images/seo/sebs-labs-social.png'),
   width: 1200,
   height: 630,
   type: 'image/png',
-  alt: 'SEBS LABS. Technology for enterprises.',
+  alt: 'SEBS LABS. Technology drives growth.',
 };
 
 export function indexing(eligible = true): NonNullable<Metadata['robots']> {

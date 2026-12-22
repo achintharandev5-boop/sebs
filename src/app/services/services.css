@@ -73,6 +73,11 @@
   .service-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
+  .service-page__answers > details { padding-block: 10px; }
+  .service-page__answers summary { min-height: 44px; padding-block: 10px; }
+  .service-page__related { display: grid; gap: 8px; }
+  .service-page__item { width: 100%; justify-content: space-between; }
+  .service-page__comparison { font-size: clamp(14px, 3.6vw, 16px); }
   .service-page__grid { grid-template-columns: minmax(0, 1fr); }
   .service-breadcrumb { margin-bottom: 18px; }
 }

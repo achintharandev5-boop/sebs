@@ -24,8 +24,10 @@ export function ChatbotPanel({ open, expanded, channels, onClose, onExpand, onRe
 }) {
   const reducedMotion = useReducedMotion();
   function keyDown(event: KeyboardEvent) {
-    if (event.key === 'Tab' && window.matchMedia('(max-width: 600px)').matches) {
-      const items = event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:enabled, textarea, [tabindex="0"]');
+    if (event.key === 'Tab' && window.matchMedia('(max-width: 600px), (max-height: 500px)').matches) {
+      const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+        'a[href], button:enabled, textarea:enabled, input:enabled, select:enabled, [tabindex="0"]'
+      )).filter(item => item.getClientRects().length > 0);
       const first = items[0];
       const last = items[items.length - 1];
       if (event.target === (event.shiftKey ? first : last)) {
