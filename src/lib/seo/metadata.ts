@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site';
 import { canonicalUrl, resolveSeoEnvironment } from '@/config/seo-origin.mjs';
 
 export const homeTitle = 'SEBS Labs – Technology Drives Growth';
-export const homeDescription = 'SEBS Labs builds intelligent software, AI automation and enterprise technology solutions for ambitious businesses in Sri Lanka and worldwide.';
+export const homeDescription = 'SEBS Labs builds intelligent software, AI automation and technology solutions for businesses of all sizes in Sri Lanka and worldwide.';
 export const locale = 'en_LK';
 export const socialImage = {
   url: canonicalUrl('/images/seo/sebs-labs-social.png'),

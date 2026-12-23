@@ -25,7 +25,7 @@ function organization() {
     }),
     url: canonicalUrl('/'),
     logo: {
-      '@type': 'ImageObject', url: canonicalUrl('/images/seo/sebs-labs-brand.png'),
+      '@type': 'ImageObject', url: canonicalUrl('/favicon-512x512.png'),
       width: 512, height: 512, caption: siteConfig.brandName,
     },
     ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && { email }),

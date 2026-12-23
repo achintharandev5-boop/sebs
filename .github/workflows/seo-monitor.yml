@@ -1,0 +1,25 @@
+name: SEO Monitor
+
+on:
+  schedule:
+    # Runs Mondays at 03:00 UTC (08:30 IST). Uses free GitHub Actions minutes.
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Run read-only production SEO checks
+        run: node scripts/seo/monitor.mjs
